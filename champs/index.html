@@ -88,13 +88,55 @@ textarea{resize:none;height:64px}
 .f8 .step{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1.5px solid var(--t);box-shadow:0 0 0 4px rgb(0 120 121/.14);border-radius:16px;padding:8px}
 .f8 .step b{font-size:34px;font-weight:800;letter-spacing:-.02em}.f8 .step .pm{width:48px;height:48px;border-radius:12px;background:var(--tint);color:var(--t8);display:grid;place-items:center;font-size:26px;font-weight:800}
 .f8 .fl{margin-bottom:14px}
+
+.ref{display:flex;gap:8px;align-items:center;margin:0 0 8px 4px;font-size:12px;font-weight:700;color:#4a5454}.ref a{color:var(--t)}
+.refimg{display:block;width:100%;border-radius:12px;margin:0 0 10px;border:1px solid var(--line)}
+/* 9 inspection terrain */
+.f9 .prog{display:flex;gap:4px;margin:-4px 0 6px}.f9 .prog i{flex:1;height:4px;border-radius:4px;background:#cfdedd}.f9 .prog i.on{background:var(--t)}
+.f9 .saved{font-size:12px;font-weight:700;color:#1f7a3d;margin-bottom:12px}
+.f9 .q{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid #dbe5e4}
+.f9 .q label{display:block;font-size:14px;font-weight:800;margin-bottom:8px}
+.f9 .box{display:flex;align-items:center;gap:8px;height:48px;border:1.5px solid #c5d3d2;border-radius:10px;padding:0 12px;background:#fff}
+.f9 .box.focus{border:2px solid var(--t)}
+.f9 .help{font-size:12px;color:var(--ink3);font-weight:600;margin-top:6px}
+.f9 .chips{display:flex;gap:8px}.f9 .chips span{flex:1;height:44px;border:1.5px solid #c5d3d2;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:14px}
+.f9 .chips span.on{border:2px solid var(--t);background:#e3f2f0;color:var(--t8)}
+.f9 .two{display:flex;gap:10px;margin-top:6px}.f9 .two span{flex:1;height:50px;border-radius:12px;display:grid;place-items:center;font-weight:800}
+/* 10 devis */
+.f10 .card{background:#fff;border-radius:16px;padding:14px;border:1px solid #dbe5e4}
+.f10 .sec{font-size:15px;font-weight:800;margin:0 0 10px}
+.f10 .fl{margin-bottom:12px}.f10 label{display:block;font-size:13px;font-weight:600;color:var(--ink3);margin-bottom:5px}
+.f10 .box{display:flex;align-items:stretch;height:46px;border:1px solid #c9d5d4;border-radius:10px;overflow:hidden;background:#fff}
+.f10 .box .v{flex:1;display:flex;align-items:center;padding:0 12px}
+.f10 .box .suf{flex:none;width:46px;display:grid;place-items:center;border-left:1px solid #c9d5d4;background:#f4f7f7;font-weight:700;color:var(--ink3)}
+.f10 .box.focus{border:1.5px solid var(--t);box-shadow:0 0 0 3px rgb(0 120 121/.14)}.f10 .box.focus .suf{border-left-color:var(--t);color:var(--t8);background:#e3f2f0}
+.f10 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f10 .lnk{font-size:13px;font-weight:700;color:var(--t)}
+/* 11 focus */
+.f11 .list .it{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:14px;padding:0 14px;height:56px;margin-bottom:8px;border:1.5px solid #c5d3d2}
+.f11 .list .it b{font-size:15px}.f11 .list .it span{color:var(--ink3);font-weight:600}
+.f11 .focusv{background:#003b3d;border-radius:20px;padding:18px 18px 14px;color:#fff;margin-top:4px}
+.f11 .focusv .top2{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:#9fd4cf}
+.f11 .focusv .lab{font-size:24px;font-weight:800;margin:18px 0 6px}
+.f11 .focusv .big{font-size:40px;font-weight:800;letter-spacing:-.02em;border-bottom:2px solid #2aa69e;padding-bottom:6px}
+.f11 .focusv .sug{display:flex;gap:8px;margin-top:14px}.f11 .focusv .sug span{flex:1;height:40px;border-radius:10px;background:rgb(255 255 255/.12);display:grid;place-items:center;font-weight:700}
+/* 12 facture */
+.f12 .card{background:#fff;border-radius:16px;padding:12px;border:1px solid #dbe5e4}
+.f12 .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f12 label{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 0 4px 2px}
+.f12 .box{display:flex;align-items:center;gap:6px;height:44px;background:#f3f6f6;border:1px solid #dbe3e3;border-radius:10px;padding:0 10px;font-size:15px}
+.f12 .box.focus{background:#fff;border:1.5px solid var(--t)}
+.f12 .sel{justify-content:space-between}.f12 .sel:after{content:"⌄";color:var(--ink3);font-weight:800;margin-top:-6px}
+.f12 .tot{display:flex;justify-content:space-between;align-items:center;background:#e3f2f0;border-radius:14px;padding:12px 14px;margin-top:12px}
+.f12 .tot b{font-size:22px;font-weight:800;color:var(--t8)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>Champs de saisie · 8 propositions</h1>
+  <h1>Champs de saisie · 12 propositions</h1>
   <p>Même feuille « Vehicle », mêmes données. Le champ « Max load » est montré en cours de saisie (curseur). Titre centré. <a href="../">← Charte</a></p>
   <div class="pick" role="tablist"><button class="on" data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button></div>
+  <div class="pick" role="tablist" style="margin-top:6px"><button data-k="9">9</button><button data-k="10">10</button><button data-k="11">11</button><button data-k="12">12</button></div>
   <p class="desc" id="desc"></p>
 </div>
 <template id="head"><span class="grab"></span><div class="hd"><b>Vehicle</b><span>Plate, max load</span><span class="x">✕</span></div></template>
@@ -185,6 +227,48 @@ textarea{resize:none;height:64px}
   <div class="save">Save vehicle</div>
 </div></div></div>
 
+<div class="col" data-k="9" data-d="9 · Inspection terrain (Dribbble : Field Service) — une question par carte, gros choix au pouce (boutons cochés plutôt que liste), aide sous le champ, barre d'étapes et « Saved » en haut. Fait pour une saisie sur le terrain.">
+<h2>9 · Inspection terrain</h2><div class="ref">Réf. Dribbble : <a href="https://dribbble.com/shots/27923393-Field-Service-App-Step-by-Step-Inspection-Checklist-Form">Field Service — Inspection Checklist</a></div><a href="https://dribbble.com/shots/27923393-Field-Service-App-Step-by-Step-Inspection-Checklist-Form"><img class="refimg" src="ref/27923393.jpg" alt=""></a>
+<div class="phone"><div class="sheet f9"><div data-h></div>
+  <div class="prog"><i class="on"></i><i class="on"></i><i></i></div><div class="saved">✓ Saved on this phone · 14:52</div>
+  <div class="q"><label>Plate</label><div class="box"><input value="BM 0000 TE"></div></div>
+  <div class="q"><label>Max load</label><div class="box focus"><span style="flex:1;font-weight:600;font-size:16px">34<span class="caret"></span></span><span class="unit">t</span></div><div class="help">Used as ≈ load of every DO until unloaded weight is entered</div></div>
+  <div class="q"><label>Body type</label><div class="chips"><span class="on">✓ Dump</span><span>Flatbed</span><span>Other</span></div></div>
+  <div class="two"><span style="background:#e3ecec;color:#1d2424">Back</span><span style="background:var(--t);color:#fff">Save vehicle</span></div>
+</div></div></div>
+
+<div class="col" data-k="10" data-d="10 · Devis (Dribbble : Jump) — formulaire « papier » sobre : libellé gris au-dessus, champ blanc à filet fin, unité dans une case accolée au champ (t), deux champs côte à côte, lien d'action tosca.">
+<h2>10 · Devis</h2><div class="ref">Réf. Dribbble : <a href="https://dribbble.com/shots/26493275-Jump-Quotes-creation">Jump — Quotes creation</a></div><a href="https://dribbble.com/shots/26493275-Jump-Quotes-creation"><img class="refimg" src="ref/26493275.jpg" alt=""></a>
+<div class="phone"><div class="sheet f10"><div data-h></div>
+  <div class="card">
+    <div class="sec">Identification</div>
+    <div class="row2"><div class="fl"><label>Plate</label><div class="box"><span class="v"><input value="BM 0000 TE"></span></div></div><div class="fl"><label>Name</label><div class="box"><span class="v"><input value="Truck"></span></div></div></div>
+    <div class="sec">Load</div>
+    <div class="fl"><label>Max load</label><div class="box focus"><span class="v"><span style="font-weight:600;font-size:16px">34<span class="caret"></span></span></span><span class="suf">t</span></div></div>
+    <span class="lnk">+ Add a note</span>
+  </div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
+<div class="col" data-k="11" data-d="11 · Un champ à la fois (Dribbble : Field input modal) — la feuille liste les valeurs ; toucher une ligne ouvre un grand champ plein écran (fond tosca très foncé au lieu du noir du shot), valeur en très gros, suggestions au pouce, puis Done.">
+<h2>11 · Un champ à la fois</h2><div class="ref">Réf. Dribbble : <a href="https://dribbble.com/shots/25308967-Field-input-modal">Field input modal</a></div><a href="https://dribbble.com/shots/25308967-Field-input-modal"><img class="refimg" src="ref/25308967.jpg" alt=""></a>
+<div class="phone"><div class="sheet f11"><div data-h></div>
+  <div class="list"><div class="it"><b>Plate</b><span>BM 0000 TE ›</span></div><div class="it"><b>Name</b><span>Truck ›</span></div></div>
+  <div class="focusv"><div class="top2"><span>✕</span><span>Done</span></div><div class="lab">Max load</div><div class="big">34<span class="caret" style="background:#2aa69e;height:34px"></span><span style="font-size:20px;color:#9fd4cf"> t</span></div><div class="sug"><span>30 t</span><span>34 t</span><span>40 t</span></div></div>
+</div></div></div>
+
+<div class="col" data-k="12" data-d="12 · Facture (Dribbble : Create Invoice) — dense et efficace : petits libellés, champs gris clair deux par ligne, listes déroulantes avec chevron, total mis en avant dans une barre tosca pâle en bas.">
+<h2>12 · Facture</h2><div class="ref">Réf. Dribbble : <a href="https://dribbble.com/shots/27274066-Create-Invoice-UI-Invoice-App-Form-Design-Fintech-Mobile-UI">Create Invoice UI</a></div><a href="https://dribbble.com/shots/27274066-Create-Invoice-UI-Invoice-App-Form-Design-Fintech-Mobile-UI"><img class="refimg" src="ref/27274066.jpg" alt=""></a>
+<div class="phone"><div class="sheet f12"><div data-h></div>
+  <div class="card">
+    <div class="g"><div><label>Plate</label><div class="box">BM 0000 TE</div></div><div><label>Name</label><div class="box">Truck</div></div></div>
+    <div class="g" style="margin-top:10px"><div><label>Max load</label><div class="box focus"><span style="flex:1;font-weight:600">34<span class="caret"></span></span><span class="unit">t</span></div></div><div><label>Body</label><div class="box sel">Dump</div></div></div>
+    <div style="margin-top:10px"><label>Notes</label><div class="box" style="color:#8a9494">Anything to remember</div></div>
+  </div>
+  <div class="tot"><span style="font-weight:700;color:var(--ink3)">Theoretical DO load</span><b>≈ 34 t</b></div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
 </div>
 <script>
 document.querySelectorAll('[data-h]').forEach(e=>e.outerHTML=document.getElementById('head').innerHTML);
@@ -192,7 +276,7 @@ document.querySelectorAll('[data-p]').forEach(e=>e.outerHTML=document.getElement
 const cols=[...document.querySelectorAll('.col')],btns=[...document.querySelectorAll('.pick button')],desc=document.getElementById('desc');
 function pick(k){cols.forEach(c=>c.classList.toggle('show',c.dataset.k===k));btns.forEach(b=>b.classList.toggle('on',b.dataset.k===k));desc.textContent=cols.find(c=>c.dataset.k===k).dataset.d;history.replaceState(null,'','#'+k)}
 btns.forEach(b=>b.onclick=()=>pick(b.dataset.k));
-pick(/^#[1-8]$/.test(location.hash)?location.hash.slice(1):'1');
+pick(/^#([1-9]|1[0-2])$/.test(location.hash)?location.hash.slice(1):'1');
 </script>
 </body>
 </html>
