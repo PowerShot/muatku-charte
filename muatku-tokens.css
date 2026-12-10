@@ -7,19 +7,22 @@
   --color-tint-strong: #b9e8e2;
   --color-on-primary: #ffffff;
   --color-on-tint: #004f51;
-  --color-canvas: #f6f3ef;
+  --color-pale: #e3f2f0;
+  --color-canvas: #eef5f4;
   --color-surface: #ffffff;
-  --color-fill: #f3efea;
-  --color-band: #ebe3d8;
-  --color-line: #e8e3dd;
-  --color-border: #c9bfb2;
-  --color-ink: #211b16;
-  --color-ink-2: #57504a;
-  --color-ink-3: #6b625a;
+  --color-fill: #e4eded;
+  --color-line: #e3eaea;
+  --color-row-line: #edf1f1;
+  --color-field-border: #c5d3d2;
+  --color-field-disabled: #f3f6f6;
+  --color-placeholder: #8a9494;
+  --color-ink: #1d2424;
+  --color-ink-2: #4b5656;
+  --color-ink-3: #5f6a6a;
   --color-money-in: #1f7a3d;
   --color-money-in-bg: #e5f4ea;
   --color-money-out: #8a3f14;
-  --color-margin: #211b16;
+  --color-margin: #1d2424;
   --color-todo: #8f520c;
   --color-todo-bg: #fbf0db;
   --color-empty-run: #85461b;
@@ -41,6 +44,10 @@
   --font-label: "Plus Jakarta Sans";
   --font-city-caps: "Plus Jakarta Sans";
   --font-button: "Plus Jakarta Sans";
+  --font-field-label: "Plus Jakarta Sans";
+  --font-section-caps: "Plus Jakarta Sans";
+  --font-tip-title: "Plus Jakarta Sans";
+  --font-combobox-row: "Plus Jakarta Sans";
   --font-input: "Plus Jakarta Sans";
   --text-screen-title: 23px;
   --text-screen-title-desk: 28px;
@@ -49,11 +56,26 @@
   --text-body: 14.5px;
   --text-label: 12.5px;
   --text-city-caps: 11.5px;
-  --text-button: 15px;
+  --text-button: 15.5px;
+  --text-field-label: 13px;
+  --text-section-caps: 11.5px;
+  --text-tip-title: 15.5px;
+  --text-combobox-row: 15.5px;
   --text-input: 16px;
+  --leading-screen-title: 1.15;
+  --leading-screen-title-desk: 1.1;
+  --leading-sheet-title: 1.2;
+  --leading-key-figure: 1.1;
+  --leading-body: 1.45;
+  --leading-label: 1.3;
+  --leading-button: 1;
+  --leading-field-label: 1.3;
+  --leading-tip-title: 1.3;
+  --leading-combobox-row: 1.2;
   --tracking-screen-title: -0.025em;
   --tracking-screen-title-desk: -0.025em;
   --tracking-city-caps: 0.08em;
+  --tracking-section-caps: 0.08em;
   --font-weight-screen-title: 800;
   --font-weight-screen-title-desk: 800;
   --font-weight-sheet-title: 800;
@@ -61,13 +83,20 @@
   --font-weight-body: 500;
   --font-weight-label: 600;
   --font-weight-city-caps: 700;
-  --font-weight-button: 700;
-  --font-weight-input: 500;
+  --font-weight-button: 800;
+  --font-weight-field-label: 800;
+  --font-weight-section-caps: 800;
+  --font-weight-tip-title: 800;
+  --font-weight-combobox-row: 600;
+  --font-weight-input: 600;
   --radius-chip: 8px;
   --radius-row: 12px;
-  --radius-button: 14px;
-  --radius-card: 16px;
-  --radius-sheet: 22px;
+  --radius-field: 13px;
+  --radius-menu: 14px;
+  --radius-button: 9999px;
+  --radius-card: 18px;
+  --radius-tip: 16px;
+  --radius-sheet: 30px;
   --radius-full: 9999px;
   --spacing-xs: 4px;
   --spacing-sm: 8px;
@@ -77,4 +106,65 @@
   --spacing-page-phone: 16px;
   --spacing-page-desk: 24px;
   --spacing-target: 44px;
+  --spacing-field-height: 48px;
+  --spacing-combobox-row: 38px;
+  --spacing-sheet-margin: 8px;
+}
+
+/* Composants v2 (10/12) : jetons field-*, combobox-*, tip-* à utiliser tels quels dans le CSS de l'app. */
+:root {
+  /* Champ « Encadré » (src/ui/formsEncadre.css) */
+  --field-bg: #ffffff;
+  --field-border: #c5d3d2;
+  --field-border-width: 1.5px;
+  --field-radius: 13px;
+  --field-height: 48px;
+  --field-padding-x: 14px;
+  --field-font-size: 16px;
+  --field-font-weight: 600;
+  --field-text: #1d2424;
+  --field-placeholder: #8a9494;
+  --field-label-size: 13px;
+  --field-label-weight: 800;
+  --field-label-color: #1d2424;
+  --field-label-gap: 6px;
+  --field-unit-color: #5f6a6a;
+  --field-focus-border: #007879;
+  --field-focus-ring: 0 0 0 4px rgb(0 120 121 / 0.16);
+  --field-invalid-border: #c2410c;
+  --field-disabled-bg: #f3f6f6;
+
+  /* Autocomplétion (CargoCombo, KindCombo) */
+  --combobox-bg: #ffffff;
+  --combobox-radius: 14px;
+  --combobox-shadow: 0 1px 2px rgb(0 40 40 / 0.08), 0 8px 24px -6px rgb(0 40 40 / 0.28);
+  --combobox-row-height: 38px;
+  --combobox-row-padding-x: 14px;
+  --combobox-row-font-size: 15.5px;
+  --combobox-row-font-weight: 600;
+  --combobox-row-divider: #edf1f1;
+  --combobox-row-active-bg: #e3f2f0;
+  --combobox-match-weight: 800;
+  --combobox-check-color: #007879;
+  --combobox-add-color: #007879;
+  --combobox-offset: 6px;
+
+  /* Encart d'info */
+  --tip-bg: #ffffff;
+  --tip-radius: 16px;
+  --tip-padding: 14px 16px;
+  --tip-shadow: 0 1px 2px rgb(0 40 40 / 0.06), 0 8px 20px -10px rgb(0 40 40 / 0.22);
+  --tip-icon-color: #007879;
+  --tip-title-size: 15.5px;
+  --tip-title-weight: 800;
+  --tip-title-color: #1d2424;
+  --tip-text-size: 14px;
+  --tip-text-color: #5f6a6a;
+  --tip-item-gap: 8px;
+
+  /* Surfaces */
+  --canvas-brume: #eef5f4;
+  --card-shadow: 0 1px 2px rgb(0 40 40 / 0.06), 0 8px 20px -10px rgb(0 40 40 / 0.22);
+  --glass-bg: rgb(255 255 255 / 0.88);
+  --sheet-margin: 8px;
 }

@@ -4,156 +4,165 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Charte Muatku · v1</title>
+<title>Charte Muatku · v2</title>
 <link rel="icon" href="assets/logo-tile.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --tosca:#007879; --tosca-900:#003b3d; --tosca-800:#004f51; --tosca-700:#006264; --tosca-500:#0a8d89; --tosca-400:#2aa69e; --tint:#d6f2ef; --tosca-50:#eaf9f7;
-  --sable:#f6f3ef; --fill:#f3efea; --bande:#ebe3d8; --filet:#e8e3dd; --bord:#c9bfb2;
-  --ink:#211b16; --ink-2:#57504a; --ink-3:#6b625a; --blanc:#fff;
-  --in:#1f7a3d; --in-bg:#e5f4ea; --out:#8a3f14; --out-bg:#f6e7dc; --warn:#8f520c; --warn-bg:#fbf0db; --empty:#85461b; --empty-bg:#f7ebdf; --danger:#b3261e;
+  --tosca:#007879; --tosca-900:#003b3d; --tosca-800:#004f51; --tosca-400:#2aa69e; --tint:#d6f2ef; --pale:#e3f2f0;
+  --brume:#eef5f4; --fill:#e4eded; --line:#e3eaea; --row-line:#edf1f1; --field-bd:#c5d3d2;
+  --ink:#1d2424; --ink-2:#4b5656; --ink-3:#5f6a6a; --blanc:#fff;
+  --in:#1f7a3d; --in-bg:#e5f4ea; --out:#8a3f14; --warn:#8f520c; --warn-bg:#fbf0db; --empty:#85461b; --empty-bg:#f7ebdf; --danger:#b3261e;
   --v-slow:#d7263d; --v-mid:#f29e0c; --v-fast:#1a9e4b; --idle:#776b9c; --off:#7a7068;
-  --r-chip:8px; --r-row:12px; --r-card:16px; --r-sheet:22px;
-  --sh-card:0 1px 2px rgb(33 27 22/.05),0 4px 12px -6px rgb(33 27 22/.10);
-  --sh-float:0 1px 2px rgb(33 27 22/.08),0 6px 18px -4px rgb(33 27 22/.18);
+  --sh-card:0 1px 2px rgb(0 40 40/.06),0 8px 20px -10px rgb(0 40 40/.22);
+  --sh-float:0 1px 2px rgb(0 40 40/.08),0 8px 24px -6px rgb(0 40 40/.28);
   --ease:cubic-bezier(.32,.72,0,1);
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sable);color:var(--ink);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--brume);color:var(--ink);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .num{font-variant-numeric:tabular-nums}
 a{color:var(--tosca)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+img{max-width:100%}
 /* couverture */
 .cover{background:linear-gradient(150deg,#007273 0%,#00605f 50%,#00474a 100%);color:#fff;position:relative;overflow:hidden}
-.cover .wrap{padding-top:56px;padding-bottom:64px;position:relative;z-index:1}
+.cover .wrap{padding-top:48px;padding-bottom:52px;position:relative;z-index:1}
 .cover .contours{position:absolute;inset:0;opacity:.16}
-.cover h1{font-size:clamp(40px,9vw,84px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:28px 0 14px}
-.cover p.lead{font-size:clamp(17px,2.4vw,21px);max-width:620px;margin:0;color:#d6f2ef;font-weight:500}
-.cover .meta{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}
+.cover h1{font-size:clamp(40px,9vw,80px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:24px 0 14px}
+.cover p.lead{font-size:clamp(17px,2.4vw,21px);max-width:640px;margin:0;color:#d6f2ef;font-weight:500}
+.cover .meta{margin-top:28px;display:flex;gap:8px;flex-wrap:wrap}
 .cover .meta span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgb(255 255 255/.12);border:1px solid rgb(255 255 255/.22)}
 .brandrow{display:flex;align-items:center;gap:12px}
 .brandrow b{font-size:22px;font-weight:800;letter-spacing:-.02em}
 /* sommaire */
-nav.toc{position:sticky;top:0;z-index:5;background:rgb(246 243 239/.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--filet)}
-nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
-nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:13px;font-weight:600;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;background:#fff;border:1px solid var(--filet)}
-nav.toc .wrap{mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav.toc{position:sticky;top:0;z-index:5;background:rgb(238 245 244/.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none;mask-image:linear-gradient(90deg,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav.toc a{flex:none;text-decoration:none;color:var(--ink-2);font-size:13px;font-weight:700;padding:0 13px;min-height:44px;display:inline-flex;align-items:center;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgb(0 40 40/.06)}
 @media (min-width:900px){nav.toc .wrap{flex-wrap:wrap;overflow:visible;mask-image:none;-webkit-mask-image:none}}
-nav.toc a:hover{color:var(--tosca-800);border-color:var(--tosca-400)}
+nav.toc a:hover{color:var(--tosca)}
 /* sections */
-section{padding:56px 0 8px;scroll-margin-top:110px}
+section{padding:52px 0 8px;scroll-margin-top:110px}
 .sh{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
 .sh .n{font-size:13px;font-weight:800;color:var(--tosca);letter-spacing:.04em}
 h2{font-size:clamp(26px,4vw,34px);line-height:1.1;letter-spacing:-.025em;font-weight:800;margin:0}
-.intro{color:var(--ink-2);max-width:700px;margin:10px 0 24px;font-size:15.5px}
-h3{font-size:16px;font-weight:700;margin:0 0 10px;letter-spacing:-.01em}
-.card{background:#fff;border:1.5px solid var(--bord);border-radius:var(--r-card);overflow:hidden}
-.card .band{background:var(--bande);padding:9px 16px;font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:.02em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.intro{color:var(--ink-2);max-width:720px;margin:10px 0 22px;font-size:15.5px}
+h3{font-size:16px;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+.card{background:#fff;border-radius:18px;box-shadow:var(--sh-card);overflow:hidden}
 .card .body{padding:16px}
+.gh{font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tosca);margin:0 0 8px}
 .grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
 .g4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:560px){.retired{grid-template-columns:22px minmax(0,1fr) 14px 22px minmax(0,1fr)}.g4{grid-template-columns:1fr 1fr;gap:10px}.swatch .c{height:56px}}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px}
-.keep{background:var(--tint);color:var(--tosca-800)}
-.stop{background:var(--warn-bg);color:var(--warn)}
+@media (max-width:560px){.g4{grid-template-columns:1fr 1fr;gap:10px}.swatch .c{height:56px}}
 ul.clean{margin:0;padding:0;list-style:none}
-ul.clean li{padding:9px 0;border-top:1px solid var(--filet);display:flex;gap:10px;font-size:14.5px}
+ul.clean li{padding:9px 0;border-top:1px solid var(--line);display:flex;gap:10px;font-size:14.5px}
 ul.clean li:first-child{border-top:0}
 ul.clean li i{font-style:normal;flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:800}
 .ok i{background:var(--tint);color:var(--tosca-800)}
 .no i{background:#f9e3e1;color:var(--danger)}
 .small{font-size:13px;color:var(--ink-3)}
-/* manifeste */
-.manif{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.manif .card .body{min-height:150px}
-.manif .k{font-size:34px;font-weight:800;color:var(--tosca);letter-spacing:-.03em;line-height:1}
-.manif p{margin:8px 0 0;color:var(--ink-2);font-size:14.5px}
-.big-quote{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0;max-width:820px}
+.big-quote{font-size:clamp(24px,4vw,36px);font-weight:800;letter-spacing:-.025em;line-height:1.12;margin:0 0 6px;max-width:860px}
 .big-quote em{font-style:normal;color:var(--tosca)}
-/* diag */
-.stat{display:flex;align-items:baseline;gap:8px}
-.stat b{font-size:30px;font-weight:800;letter-spacing:-.03em}
-.sw{width:14px;height:14px;border-radius:4px;display:inline-block;vertical-align:-2px;border:1px solid rgb(0 0 0/.08)}
-.cap{background:#fff;border:1.5px solid var(--bord);border-radius:var(--r-card);padding:10px}
-.cap img{width:100%;display:block;border-radius:10px}
-.cap figcaption{font-size:13px;color:var(--ink-2);padding:8px 4px 2px}
-/* logo */
-.logo-stage{display:grid;place-items:center;min-height:190px;border-radius:12px}
-.clear{position:relative;padding:22px;outline:1.5px dashed var(--tosca-400);outline-offset:-1px;border-radius:6px}
+.note{font-size:13.5px;background:#fff;border-radius:14px;padding:12px 14px;color:var(--ink-2);box-shadow:var(--sh-card)}
+/* captures */
+figure.shot{margin:0;background:#fff;border-radius:18px;box-shadow:var(--sh-card);padding:10px;display:flex;flex-direction:column}
+figure.shot img{width:100%;display:block;border-radius:12px;background:var(--brume)}
+figure.shot figcaption{font-size:13px;color:var(--ink-2);padding:9px 4px 2px}
+figure.shot figcaption b{color:var(--ink)}
+.shots{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start}
 /* couleurs */
-.swatch{border-radius:14px;overflow:hidden;border:1.5px solid var(--bord);background:#fff}
-.swatch .c{height:78px;display:flex;align-items:flex-end;padding:8px 10px;font-size:12px;font-weight:700}
+.swatch{border-radius:14px;overflow:hidden;background:#fff;box-shadow:var(--sh-card)}
+.swatch .c{height:74px;display:flex;align-items:flex-end;padding:8px 10px;font-size:12px;font-weight:700}
 .swatch .t{padding:9px 10px 11px}
 .swatch .t b{display:block;font-size:13.5px}
 .swatch .t span{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
-.ramp{display:flex;border-radius:12px;overflow:hidden;height:56px;border:1.5px solid var(--bord)}
+.ramp{display:flex;border-radius:12px;overflow:hidden;height:54px;box-shadow:var(--sh-card)}
 .ramp div{flex:1;display:flex;align-items:flex-end;padding:6px;font-size:10.5px;font-weight:700}
-.prop{display:flex;height:22px;border-radius:99px;overflow:hidden;border:1.5px solid var(--bord)}
-.retired{display:grid;grid-template-columns:22px 210px 14px 22px 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--filet);font-size:14px}
+.prop{display:flex;height:22px;border-radius:99px;overflow:hidden;box-shadow:inset 0 0 0 1px rgb(0 40 40/.08)}
+.retired{display:grid;grid-template-columns:22px minmax(0,1fr) 14px 22px minmax(0,1fr);align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
 .retired:first-child{border-top:0}
-.retired .sw{width:22px;height:22px;border-radius:6px;position:relative}
-.retired .sw.x::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:var(--danger);transform:rotate(-40deg)}
+.sw{width:22px;height:22px;border-radius:6px;display:inline-block;position:relative;box-shadow:inset 0 0 0 1px rgb(0 0 0/.08)}
+.sw.x::after{content:"";position:absolute;left:-3px;right:-3px;top:50%;height:2px;background:var(--danger);transform:rotate(-40deg)}
 .arrow{color:var(--ink-3)}
 /* typo */
-.specimen{font-size:clamp(54px,12vw,120px);font-weight:800;letter-spacing:-.04em;line-height:.9;margin:0}
-.scale-row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--filet)}
+.scale-row{display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline;padding:10px 0;border-top:1px solid var(--line)}
 .scale-row:first-child{border-top:0}
 .scale-row .lbl{font-size:12px;color:var(--ink-3);font-weight:600}
 .unit{font-size:.62em;color:var(--ink-3);font-weight:600;margin-left:1px}
-.caps{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-/* composants */
-.phone{width:100%;max-width:340px;margin:0 auto;border-radius:34px;background:#1b1714;padding:9px;box-shadow:0 20px 40px -18px rgb(33 27 22/.5)}
-.screen{border-radius:26px;overflow:hidden;position:relative;background:var(--sable);height:600px}
-.mapbg{position:absolute;inset:0;background:#3d4a2f}
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:14px;border:0;font:700 15px/1 "Plus Jakarta Sans",sans-serif;padding:0 18px;cursor:pointer;width:100%}
+/* composants maquette */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:99px;border:0;font:800 15.5px/1 "Plus Jakarta Sans",sans-serif;padding:0 18px;width:100%}
 .btn-p{background:var(--tosca);color:#fff}
-.btn-p:active{background:var(--tosca-800);transform:scale(.97)}
-.btn-s{background:var(--tint);color:var(--tosca-800)}
-.btn-g{background:#fff;color:var(--ink);border:1.5px solid var(--bord)}
-.btn-d{background:#fff;color:var(--danger);border:1.5px solid #ecc9c5}
-.btn{transition:transform 160ms var(--ease),background-color 160ms}
-.seg{display:flex;background:var(--bande);border-radius:11px;padding:3px;position:relative}
-.seg button{flex:1;height:32px;border:0;background:none;font:600 13.5px "Plus Jakarta Sans";color:var(--ink-2);border-radius:9px;position:relative;z-index:1}
-.seg button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgb(33 27 22/.12),0 3px 8px -3px rgb(33 27 22/.18)}
-.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font-size:12.5px;font-weight:700}
-.dot{width:8px;height:8px;border-radius:50%}
-.glass{background:rgb(255 255 255/.94);border:1px solid rgb(255 255 255/.7);box-shadow:var(--sh-float)}
-.row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-top:1px solid var(--filet)}
-.row:first-child{border-top:0}
-.row .grow{flex:1;min-width:0}
-.row .l1{font-size:14.5px;font-weight:700}
-.row .l2{font-size:12.5px;color:var(--ink-3)}
-.amt{font-weight:800;font-variant-numeric:tabular-nums;font-size:15px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:560px){.cmp{grid-template-columns:1fr}}
-.cmp .side{border-radius:14px;padding:12px;background:#fff;border:1.5px solid var(--bord)}
-.cmp .side .h{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-.ios .h{color:var(--danger)} .mk .h{color:var(--tosca)}
-/* iOS-like recreation (avant) */
-.iosfont{font-family:-apple-system,"SF Pro Text",system-ui,sans-serif}
-/* motion */
-.track{height:46px;background:#fff;border:1.5px solid var(--bord);border-radius:12px;position:relative;overflow:hidden}
+.btn-q{background:var(--fill);color:var(--ink)}
+.fl{display:grid;gap:6px}
+.fl label{font-size:13px;font-weight:800;color:var(--ink);margin:0 2px}
+.box{height:48px;background:#fff;border:1.5px solid var(--field-bd);border-radius:13px;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:16px;font-weight:600;color:var(--ink);min-width:0}
+.box .ph{color:#8a9494;font-weight:500}
+.box .u{margin-left:auto;color:var(--ink-3);font-weight:700}
+.box.focus{border-color:var(--tosca);box-shadow:0 0 0 4px rgb(0 120 121/.16)}
+.box .chev{margin-left:auto;color:var(--ink-3)}
+.sheetbg{background:var(--brume);border-radius:16px;padding:14px}
+.menu{background:#fff;border-radius:14px;box-shadow:var(--sh-float);overflow:hidden}
+.menu .r{height:38px;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15.5px;font-weight:600;border-top:1px solid var(--row-line)}
+.menu .r:first-child{border-top:0}
+.menu .r.on{background:var(--pale)}
+.menu .r .ck{margin-left:auto;color:var(--tosca);font-weight:800}
+.menu .r.add{color:var(--tosca);font-weight:600}
+.seg{display:flex;background:var(--fill);border-radius:12px;padding:3px}
+.seg span{flex:1;height:38px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink-2);border-radius:10px}
+.seg span.on{background:#fff;color:var(--tosca);font-weight:800;box-shadow:0 1px 2px rgb(0 40 40/.12),0 3px 8px -3px rgb(0 40 40/.18)}
+/* maquette iOS */
+.mock{position:relative;width:100%;max-width:360px;aspect-ratio:390/760;border-radius:36px;overflow:hidden;background:#3d4a2f url('assets/sat.jpg') center/cover;box-shadow:0 22px 44px -20px rgb(0 40 40/.55);margin:0 auto}
+.gl{background:rgb(255 255 255/.88);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 1px 2px rgb(0 0 0/.08),0 6px 16px -6px rgb(0 0 0/.28)}
+.mock .cap{position:absolute;display:flex;align-items:center;gap:8px;border-radius:99px;font-size:13px;font-weight:800;color:var(--ink)}
+.mock .pin{position:absolute;left:50%;top:27%;transform:translate(-50%,-100%)}
+.mock .ring{position:absolute;left:50%;top:27%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;border:2.5px solid var(--tosca);background:rgb(0 120 121/.16)}
+.mock .sheet{position:absolute;left:8px;right:8px;bottom:8px;border-radius:30px;background:rgb(238 245 244/.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 -4px 24px -8px rgb(0 0 0/.35);padding:6px 14px 14px}
+.mock .grab{width:36px;height:5px;border-radius:9px;background:rgb(29 36 36/.28);margin:0 auto 6px}
+.mock .hd{position:relative;text-align:center;padding:0 40px}
+.mock .hd b{display:block;font-size:17px;font-weight:800}
+.mock .hd span{display:block;font-size:12.5px;color:var(--ink-3);font-weight:600}
+.mock .x{position:absolute;right:0;top:0;width:32px;height:32px;border-radius:50%;background:#dde8e7;display:grid;place-items:center;font-weight:700;color:var(--ink-2);font-size:14px}
+.mark{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;color:var(--tosca);border:2px solid var(--tosca);font-size:12px;font-weight:800;display:grid;place-items:center;z-index:3;box-shadow:0 1px 4px rgb(0 0 0/.25)}
+.legend{counter-reset:n;margin:0;padding:0;list-style:none}
+.legend li{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.legend li:first-child{border-top:0}
+.legend li span{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--tosca);color:var(--tosca);font-size:12px;font-weight:800;display:grid;place-items:center}
+.phil{display:grid;gap:18px;grid-template-columns:minmax(0,360px) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.phil{grid-template-columns:1fr}}
+/* encart */
+.tip{background:#fff;border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:22px 1fr;gap:4px 10px;box-shadow:var(--sh-card)}
+.tip .ic{grid-row:span 2;color:var(--tosca)}
+.tip b{font-size:15.5px;font-weight:800}
+.tip p{margin:0;color:var(--ink-3);font-size:14px}
+.tip .it{grid-column:2;display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:14.5px}
+.tip .it b{font-size:14.5px}
+.tip .it span{color:var(--ink-3);white-space:nowrap}
+/* bulle */
+.bub{display:inline-flex;gap:6px;padding:6px;border-radius:99px;position:relative}
+.bub span{height:42px;display:grid;place-items:center;padding:0 18px;border-radius:99px;font-size:15px;font-weight:800}
+.bub .c{background:#e9eceb;color:var(--ink)}
+.bub .s{background:var(--tosca);color:#fff}
+.bub svg.tail{position:absolute;left:50%;bottom:-9px;transform:translateX(-50%)}
+.files a.file{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.files a.file:first-child{border-top:0}
+.files .ext{flex:none;width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--tosca-800);display:grid;place-items:center;font-size:11px;font-weight:800}
+.log li{align-items:flex-start}
+.log li b.d{flex:none;width:22px;color:var(--tosca);font-weight:800}
+footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
+.track{height:46px;background:#fff;border-radius:12px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1.5px var(--line)}
 .track .ball{position:absolute;top:9px;left:10px;width:26px;height:26px;border-radius:8px;background:var(--tosca);animation:slide 2.4s var(--ease) infinite alternate}
 .track.q .ball{background:var(--tosca-400);animation-timing-function:cubic-bezier(.22,1,.36,1);animation-duration:1.6s}
 @keyframes slide{to{left:calc(100% - 36px)}}
 @media (prefers-reduced-motion:reduce){.track .ball{animation:none}}
-.files a.file{display:flex;align-items:center;gap:12px;padding:13px 14px;border-top:1px solid var(--filet);text-decoration:none;color:var(--ink)}
-.files a.file:first-child{border-top:0}
-.files .ext{flex:none;width:40px;height:40px;border-radius:10px;background:var(--tint);color:var(--tosca-800);display:grid;place-items:center;font-size:11px;font-weight:800}
-footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
-.pill-note{font-size:12.5px;background:var(--fill);border:1px solid var(--filet);border-radius:10px;padding:10px 12px;color:var(--ink-2)}
-@media print{nav.toc{display:none}section{break-inside:avoid-page}.track .ball{animation:none}.cover{-webkit-print-color-adjust:exact;print-color-adjust:exact}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{nav.toc{display:none}figure,.card,.tip,.mock{break-inside:avoid}.track .ball{animation:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.gl,.mock .sheet{backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>
 </head>
 <body>
 
-<!-- ============ COUVERTURE ============ -->
 <header class="cover">
   <svg class="contours" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g fill="none" stroke="#fff" stroke-width="1.2">
@@ -162,406 +171,384 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
       <path d="M-20 320C160 260 280 370 440 300S710 180 880 230 1110 330 1240 260"/>
       <path d="M-20 270C170 210 290 320 450 250S720 130 890 180 1120 280 1240 210"/>
       <path d="M-20 220C180 160 300 270 460 200S730 80 900 130 1130 230 1240 160"/>
-      <path d="M-20 170C190 110 310 220 470 150S740 30 910 80 1140 180 1240 110"/>
     </g>
     <path d="M80 470 C260 420 300 300 470 300 S 640 380 760 300 S 900 150 1120 140" fill="none" stroke="#f29e0c" stroke-width="5" stroke-linecap="round" opacity=".9"/>
   </svg>
   <div class="wrap">
-    <div class="brandrow">
-      <img src="assets/logo-tile-white.svg" width="44" height="44" alt="">
-      <b>muatku</b>
-    </div>
-    <h1>Charte<br>graphique v1</h1>
-    <p class="lead">On garde les gestes d'Apple. On rend la peau à Muatku : le tosca, le sable de la piste, la typo de Jakarta et les dessins du métier.</p>
-    <div class="meta"><span>Décembre 2026</span><span>Téléphone · ordinateur · app</span><span>Proposition à valider</span></div>
+    <div class="brandrow"><img src="assets/logo-tile-white.svg" width="44" height="44" alt=""><b>muatku</b></div>
+    <h1>Charte<br>graphique v2</h1>
+    <p class="lead">iOS pour le geste et la place des choses, Muatku pour l'apparence : le tosca, le fond Brume, la police de Jakarta et les dessins du métier.</p>
+    <div class="meta"><span>10 décembre 2026</span><span>Téléphone · ordinateur</span><span>Décisions validées par Mario</span></div>
   </div>
 </header>
 
 <nav class="toc"><div class="wrap">
-  <a href="#voir">Aperçu</a><a href="#idee">Idée</a><a href="#diag">Diagnostic</a><a href="#regle">Garder / arrêter</a><a href="#logo">Logo</a><a href="#couleurs">Couleurs</a><a href="#typo">Typo</a><a href="#icones">Icônes</a><a href="#matiere">Formes</a><a href="#composants">Composants</a><a href="#carte">Carte</a><a href="#avap">Avant / après</a><a href="#mouvement">Mouvement</a><a href="#ton">Ton</a><a href="#fichiers">Fichiers</a>
+  <a href="#philo">Philosophie</a><a href="#couleurs">Couleurs</a><a href="#typo">Typo</a><a href="#champs">Champs Encadré</a><a href="#menus">Autocomplétion et menus</a><a href="#feuilles">Feuilles et placement</a><a href="#bulles">Bulles de carte</a><a href="#messages">Messages</a><a href="#donnees">Données</a><a href="#marque">Logo et dessins</a><a href="#mouvement">Mouvement et ton</a><a href="#journal">Décisions du 10/12</a><a href="#fichiers">Fichiers</a>
 </div></nav>
 
 <main class="wrap">
 
-<section id="voir" style="padding-top:36px">
-  <div class="sh"><span class="n">00</span><h2>À quoi ça ressemble</h2></div>
-  <p class="intro">Le même écran du test, au même instant. À droite : couleurs et police de la charte, rien d'autre ne bouge. Touche une image pour l'agrandir.</p>
-  <div class="cmp" style="grid-template-columns:1fr 1fr;gap:10px;max-width:760px">
-    <a href="avap/settings-before.jpg" style="text-decoration:none"><div class="caps" style="color:var(--danger);margin-bottom:6px">Aujourd'hui · bleu Apple</div><img src="avap/settings-before.jpg" alt="" style="width:100%;border-radius:14px;display:block;border:1px solid var(--filet)"></a>
-    <a href="avap/settings-after.jpg" style="text-decoration:none"><div class="caps" style="color:var(--tosca);margin-bottom:6px">Charte · tosca Muatku</div><img src="avap/settings-after.jpg" alt="" style="width:100%;border-radius:14px;display:block;border:1px solid var(--filet)"></a>
-  </div>
-  <a href="vues/" class="btn btn-s" style="margin-top:14px;max-width:760px;text-decoration:none">Toutes les vues de l'app (71) et les lots proposés →</a>
-  <a href="fiche-do/" class="btn btn-p" style="margin-top:14px;max-width:760px;text-decoration:none">Voir la fiche DO en 4 propositions →</a>
-  <div class="pill-note" style="margin-top:14px;max-width:760px"><b>Décision à prendre :</b> le bleu iOS #0058C0 des feuilles et boutons a été validé le 07/12 (« façon Plans »). Cette charte propose de le remplacer par le tosca partout. Le reste (gestes, crans, vibrations, verre sur la carte) ne change pas.</div>
-</section>
-
-<!-- ============ 01 IDÉE ============ -->
-<section id="idee">
-  <div class="sh"><span class="n">01</span><h2>L'idée en une phrase</h2></div>
-  <p class="intro">Muatku vient de la route : un camion-benne, de la latérite, du sable et du gravier, autour de Pekanbaru. L'identité doit sentir le terrain, pas l'iPhone.</p>
-  <p class="big-quote">Le comportement d'<em>iOS</em>, la peau de <em>Muatku</em>.</p>
-  <div class="manif" style="margin-top:26px">
-    <div class="card"><div class="body"><div class="k">Tosca</div><p>« Warna tosca » : le mot indonésien pour ce bleu-vert. C'est NOTRE couleur d'action, partout. Le bleu d'Apple disparaît.</p></div></div>
-    <div class="card"><div class="body"><div class="k">Sable</div><p>Le fond de l'app est chaud comme la piste, les textes sont des encres brunes. Jamais les gris froids d'iOS.</p></div></div>
-    <div class="card"><div class="body"><div class="k">Jakarta</div><p>Plus Jakarta Sans, dessinée en Indonésie pour la ville de Jakarta (Tokotype, 2020). Une police d'ici, pas celle d'Apple.</p></div></div>
-    <div class="card"><div class="body"><div class="k">Métier</div><p>Les pictos Muat / Bongkar, l'octogone d'arrêt, la comète colorée par la vitesse : des dessins qui n'existent que chez nous.</p></div></div>
-  </div>
-</section>
-
-<!-- ============ 02 DIAGNOSTIC ============ -->
-<section id="diag">
-  <div class="sh"><span class="n">02</span><h2>Diagnostic : où on copie iOS</h2></div>
-  <p class="intro">Compté dans le code de l'app (branche du test, 10/12). Depuis le passage au « style Plans » du 07/12, des couleurs système d'Apple ont remplacé les nôtres sur les feuilles, menus et boutons.</p>
-  <div class="grid g3">
-    <div class="card"><div class="band">Accent</div><div class="body">
-      <div class="stat"><b class="num">42</b><span class="small">fois le bleu d'Apple <span class="sw" style="background:#0058c0"></span> #0058c0</span></div>
-      <div class="stat"><b class="num" style="color:var(--tosca)">19</b><span class="small">fois notre tosca écrit en dur <span class="sw" style="background:#007879"></span></span></div>
-      <p class="small" style="margin:8px 0 0">Les boutons principaux des feuilles (Save, Add) sont bleus : c'est le premier signe « app Apple ».</p>
-    </div></div>
-    <div class="card"><div class="band">Gris et encres</div><div class="body">
-      <div class="stat"><b class="num">55</b><span class="small">gris iOS : <span class="sw" style="background:#1c1c1e"></span> #1c1c1e, <span class="sw" style="background:#3c3c43"></span> rgb(60 60 67)…</span></div>
-      <p class="small" style="margin:8px 0 0">Ils côtoient nos encres brunes (#211b16) : deux familles de gris dans le même écran, le regard ne sait plus lequel est « nous ».</p>
-    </div></div>
-    <div class="card"><div class="band">État du camion</div><div class="body">
-      <div class="stat"><b class="num">4</b><span class="small">couleurs système Apple pour les états (#34C759, #8E8E93, #AEAEB2…)</span></div>
-      <p class="small" style="margin:8px 0 0">Seul l'Idle mauve <span class="sw" style="background:#776b9c"></span> est à nous. Le vert « En route » devrait être celui de nos routes.</p>
+<!-- ============ 00 PHILOSOPHIE ============ -->
+<section id="philo" style="padding-top:34px">
+  <div class="sh"><span class="n">00</span><h2>Philosophie : iOS pour le geste, Muatku pour l'apparence</h2></div>
+  <p class="small" style="margin:8px 0 12px">Exemple : l'écran « New zone ». Les lettres = ce qui vient d'iOS ; le reste est à Muatku.</p>
+  <div class="phil">
+    <div class="mock" role="img" aria-label="Maquette de l'écran New zone : carte plein écran, capsules de verre, feuille flottante">
+      <div class="ring"></div>
+      <svg class="pin" width="34" height="44" viewBox="0 0 34 44"><path d="M17 43C17 43 2 27 2 16.5A15 15 0 0 1 32 16.5C32 27 17 43 17 43Z" fill="#007879" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>
+      <div class="cap gl" style="left:10px;right:60px;top:14px;padding:8px 12px 8px 8px;font-size:12.5px;line-height:1.25"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:var(--tosca);color:#fff;display:grid;place-items:center;font-size:11.5px">1</span>Move the map until the pin is on the spot</div>
+      <div class="cap gl" style="right:10px;top:14px;width:42px;height:42px;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#007879" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z M2 12.5l10 5 10-5 M2 17l10 5 10-5"/></svg></div>
+      <div class="cap gl" style="left:12px;bottom:47%;height:36px;padding:0 13px">Truck now</div>
+      <div class="cap gl" style="left:118px;bottom:47%;height:36px;padding:0 13px">Last stop</div>
+      <div class="sheet" style="top:55%">
+        <div class="grab"></div>
+        <div class="hd"><b>New zone</b><span>Check the details, then Save</span><span class="x">✕</span></div>
+        <div class="fl" style="margin-top:10px"><label>Place name</label><div class="box" style="height:42px"><span class="ph">e.g. Port X</span></div></div>
+        <div class="btn btn-p" style="position:absolute;left:14px;right:14px;bottom:14px;height:44px">✓ Save</div>
+      </div>
+      <span class="mark" style="left:4px;top:62px">A</span>
+      <span class="mark" style="left:4px;bottom:calc(47% + 26px)">B</span>
+      <span class="mark" style="left:2px;top:calc(55% - 8px)">C</span>
+      <span class="mark" style="left:18px;top:calc(55% + 22px)">D</span>
+      <span class="mark" style="left:2px;bottom:22px">E</span>
+    </div>
+    <div class="card"><div class="body">
+      <p class="gh">Ce qu'iOS donne : la place et le geste</p>
+      <ol class="legend">
+        <li><span>A</span><div><b>Carte plein écran</b>, consigne et bouton de fond en <b>capsules de verre clair</b> en haut (jamais noires).</div></li>
+        <li><span>B</span><div>Raccourcis (Truck now, Last stop) qui flottent juste au-dessus de la feuille.</div></li>
+        <li><span>C</span><div><b>Feuille de verre clair flottante qui monte du bas</b> : marges 8 px, coins arrondis partout, poignée, crans et petite vibration à chaque cran.</div></li>
+        <li><span>D</span><div><b>Titre centré</b>, sous-titre court dessous, <b>✕ rond à droite</b>.</div></li>
+        <li><span>E</span><div><b>Action principale en bas</b>, à portée de pouce.</div></li>
+      </ol>
+      <p class="gh" style="margin-top:16px">Ce que Muatku donne : la peau</p>
+      <ul class="clean ok">
+        <li><i>✓</i><span>Tosca #007879 pour l'action et le choix (à la place du bleu iOS)</span></li>
+        <li><i>✓</i><span>Fond Brume tosca #EEF5F4, cartes blanches sans bord</span></li>
+        <li><i>✓</i><span>Plus Jakarta Sans, champs Encadré, pictos du métier</span></li>
+      </ul>
     </div></div>
   </div>
-  <div class="grid g3" style="margin-top:14px">
-    <figure class="cap" style="margin:0"><img loading="lazy" src="captures/phone-settings.jpg" alt=""><figcaption><b>Carte</b> : interrupteurs verts iOS, icônes et onglet actif en bleu Apple.</figcaption></figure>
-    <figure class="cap" style="margin:0"><img loading="lazy" src="captures/phone-do-sheet.jpg" alt=""><figcaption><b>Fiche DO</b> : liens et gros bouton en bleu Apple, police système.</figcaption></figure>
-    <figure class="cap" style="margin:0"><img loading="lazy" src="captures/phone-profile.jpg" alt=""><figcaption><b>Menu du profil</b> : liste groupée iOS, icônes bleues, chevrons et interrupteur gris système.</figcaption></figure>
-  </div>
-  <p class="small" style="margin-top:10px">Captures réelles de test.muatku.com (anglais, données de test). Le logo rouge = marque de l'environnement de test, pas un défaut.</p>
-</section>
-
-<!-- ============ 03 RÈGLE ============ -->
-<section id="regle">
-  <div class="sh"><span class="n">03</span><h2>Ce qu'on garde, ce qu'on arrête</h2></div>
-  <p class="intro">La règle : iOS donne les gestes et l'ergonomie (ce que la main apprend), Muatku donne tout ce que l'œil voit.</p>
-  <div class="grid g2">
-    <div class="card"><div class="band"><span>On garde d'iOS</span><span class="tag keep">comportement</span></div><div class="body"><ul class="clean ok">
-      <li><i>✓</i>Feuilles à crans qui montent du bas, poignée, vibration à chaque cran</li>
-      <li><i>✓</i>Contrôle segmenté où la pastille suit le doigt</li>
-      <li><i>✓</i>Barre d'onglets en capsule, appui long et glisser</li>
-      <li><i>✓</i>Menus contextuels, appui long, « Done », tirer pour rafraîchir</li>
-      <li><i>✓</i>Verre clair pour ce qui flotte sur la carte</li>
-      <li><i>✓</i>Chiffres « valeur + unité petite grise » (façon Santé)</li>
+  <p class="big-quote" style="margin-top:26px">Le <em>comportement</em> et le <em>placement</em> d'iOS, la <em>peau</em> de Muatku.</p>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><div class="body"><p class="gh">Gestes iOS gardés</p><ul class="clean ok">
+      <li><i>✓</i><span>Feuilles à crans : relâcher lent = cran le plus proche, geste vif = cran suivant, vibration à chaque cran</span></li>
+      <li><i>✓</i><span>Contrôle segmenté qu'on glisse au doigt, l'option sous le doigt s'allume, tic à chaque changement</span></li>
+      <li><i>✓</i><span>Menus posés par-dessus le contenu, coche ✓ sur le choix, ouverts vers le haut s'il n'y a pas la place</span></li>
+      <li><i>✓</i><span>Langue choisie dans le menu du profil, une seule fois</span></li>
     </ul></div></div>
-    <div class="card"><div class="band"><span>On arrête de copier</span><span class="tag stop">apparence</span></div><div class="body"><ul class="clean no">
-      <li><i>✕</i>Le bleu système #0058c0 → tosca #007879</li>
-      <li><i>✕</i>Les gris froids iOS → encres brunes et sable</li>
-      <li><i>✕</i>Le fond gris iOS #f2f2f7 des listes → sable #f6f3ef</li>
-      <li><i>✕</i>Vert / gris système pour l'état du camion → nos couleurs de route</li>
-      <li><i>✕</i>Filets gris 0,5 px → filet chaud 1 px entre lignes, bord de carte 1,5 px, groupes à bande sable</li>
+    <div class="card"><div class="body"><p class="gh">Refusé</p><ul class="clean no">
+      <li><i>✕</i><span>Bleu iOS #0058C0, gris iOS, fond #F2F2F7, police système d'Apple</span></li>
+      <li><i>✕</i><span>Fond sable #EBE3D8 (« ne fit pas du tout ») et toute surface sombre ou fumée</span></li>
+      <li><i>✕</i><span>Barre de titre « Cancel · titre · Save » en haut, formulaire collé sous une carte coupée</span></li>
+      <li><i>✕</i><span>Bouton de langue (EN / ID) dans un écran</span></li>
+      <li><i>✕</i><span>Menu qui s'ouvre sous un bouton ou se fait couper par le bouton Save</span></li>
     </ul></div></div>
   </div>
 </section>
 
-<!-- ============ 04 LOGO ============ -->
-<section id="logo">
-  <div class="sh"><span class="n">04</span><h2>Logo</h2></div>
-  <p class="intro">La tuile tosca à dégradé et le camion blanc (icône de l'app actuelle), avec le mot « muatku » en Plus Jakarta Sans ExtraBold, tout en minuscules, approche −2 %.</p>
-  <div class="grid g3">
-    <div class="card"><div class="band">Sur sable</div><div class="logo-stage" style="background:var(--sable)"><div class="clear"><div class="brandrow"><img src="assets/logo-tile.svg" width="48" height="48" alt=""><b style="font-size:28px">muatku</b></div></div></div></div>
-    <div class="card"><div class="band">Sur tosca</div><div class="logo-stage" style="background:var(--tosca-800)"><div class="brandrow" style="color:#fff"><img src="assets/logo-tile-white.svg" width="48" height="48" alt=""><b style="font-size:28px">muatku</b></div></div></div>
-    <div class="card"><div class="band">Sur la carte (capsule)</div><div class="logo-stage" style="background:#3d4a2f url('assets/sat.jpg') center/cover"><div class="glass" style="border-radius:99px;padding:6px 14px 6px 6px"><div class="brandrow"><img src="assets/logo-tile.svg" width="30" height="30" alt=""><b style="font-size:17px">muatku</b></div></div></div></div>
-  </div>
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card"><div class="body"><h3>Zone de protection</h3><p class="small" style="margin:0">Autour du logo, un vide égal à la moitié de la tuile (pointillé tosca ci-dessus). Rien ne s'y pose.</p></div></div>
-    <div class="card"><div class="body"><h3>Tailles mini</h3><p class="small" style="margin:0">Tuile seule ≥ 20 px (favicon, onglet). Tuile + mot ≥ 24 px de haut. En dessous : la tuile seule.</p></div></div>
-    <div class="card"><div class="body"><h3>Interdits</h3><p class="small" style="margin:0">Pas de tuile bleue, noire ou en verre ; pas de contour ; pas de « Muatku » en Majuscule dans le logo ; pas d'ombre portée colorée.</p></div></div>
-  </div>
-  <p class="pill-note" style="margin-top:14px"><b>Piste (non faite) :</b> le camion de l'icône est un fourgon. Le redessiner en <b>benne</b>, avec le même trait que le picto Muat, rendrait le logo propre à notre métier.</p>
-</section>
-
-<!-- ============ 05 COULEURS ============ -->
+<!-- ============ 01 COULEURS ============ -->
 <section id="couleurs">
-  <div class="sh"><span class="n">05</span><h2>Couleurs</h2></div>
-  <p class="intro">Une couleur d'action (tosca), un monde neutre chaud (sable + encres), puis UNE couleur par type d'information, tenue partout. Proportion visée : 70 % sable / blanc, 20 % encres, 10 % tosca.</p>
-  <div class="prop" aria-label="Proportions"><div style="flex:7;background:var(--sable)"></div><div style="flex:2;background:var(--ink)"></div><div style="flex:1;background:var(--tosca)"></div></div>
-  <p class="small" style="margin:6px 0 20px">70 · 20 · 10 — le tosca reste rare, donc il signifie « touche-moi ».</p>
+  <div class="sh"><span class="n">01</span><h2>Couleurs</h2></div>
+  <p class="intro">Un fond Brume tosca, des cartes blanches, le tosca pour tout ce qui se touche ou se choisit, puis UNE couleur par type d'information. Proportion visée : 70 % Brume et blanc, 20 % encres, 10 % tosca.</p>
+  <div class="prop" aria-label="Proportions"><div style="flex:7;background:var(--brume)"></div><div style="flex:2;background:var(--ink)"></div><div style="flex:1;background:var(--tosca)"></div></div>
+  <p class="small" style="margin:6px 0 20px">70 · 20 · 10 : le tosca reste rare, donc il veut dire « touche-moi » ou « c'est choisi ».</p>
 
-  <h3>Tosca — l'action</h3>
-  <div class="ramp">
-    <div style="background:var(--tosca-50);color:var(--tosca-800)">50</div><div style="background:var(--tint);color:var(--tosca-800)">tint</div><div style="background:#b9e8e2;color:var(--tosca-800)">tint-2</div><div style="background:var(--tosca-400);color:var(--ink)">400</div><div style="background:var(--tosca-500);color:var(--ink)">500</div><div style="background:var(--tosca);color:#fff">700 ★</div><div style="background:var(--tosca-700);color:#fff">750</div><div style="background:var(--tosca-800);color:#fff">800</div><div style="background:var(--tosca-900);color:#fff">900</div>
-  </div>
-  <p class="small" style="margin:6px 0 4px">Jetons : tint #D6F2EF · tint-strong #B9E8E2 · primary-soft #2AA69E · <b>primary #007879</b> · primary-pressed #004F51 · primary-deep #003B3D. Les nuances 50, 500 et 750 sont celles de l'app actuelle, non reprises comme jetons.</p>
-  <p class="small" style="margin:0 0 22px">★ #007879 = boutons principaux, onglet actif, liens, interrupteurs allumés, suivi du camion. Texte tosca sur blanc : 5,3:1, sur sable : 4,8:1 (AA).</p>
-
-  <h3>Sable et encres — le fond et le texte</h3>
+  <h3>Fond et surfaces</h3>
   <div class="grid g4">
-    <div class="swatch"><div class="c" style="background:var(--sable)"></div><div class="t"><b>Sable</b><span>#F6F3EF · fond de page</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--bande)"></div><div class="t"><b>Bande</b><span>#EBE3D8 · en-tête de groupe, segmenté</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--bord)"></div><div class="t"><b>Bord</b><span>#C9BFB2 · contour de carte</span></div></div>
-    <div class="swatch"><div class="c" style="background:#fff"></div><div class="t"><b>Blanc</b><span>#FFFFFF · surfaces, cartes</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--ink);color:#fff">Aa</div><div class="t"><b>Encre</b><span>#211B16 · titres, chiffres</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--ink-2);color:#fff">Aa</div><div class="t"><b>Encre 2</b><span>#57504A · texte courant</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--ink-3);color:#fff">Aa</div><div class="t"><b>Encre 3</b><span>#6B625A · libellés, unités (6:1 sur blanc)</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--filet)"></div><div class="t"><b>Filet</b><span>#E8E3DD · séparateurs</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--brume);box-shadow:inset 0 -1px 0 var(--line)"></div><div class="t"><b>Brume tosca</b><span>#EEF5F4 · fond des écrans et feuilles</span></div></div>
+    <div class="swatch"><div class="c" style="background:#fff;box-shadow:inset 0 -1px 0 var(--line)"></div><div class="t"><b>Blanc</b><span>#FFFFFF · cartes sans bord, ombre douce</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--fill)"></div><div class="t"><b>Remplissage</b><span>#E4EDED · rail du segmenté, rond ✕</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--field-bd)"></div><div class="t"><b>Bord de champ</b><span>#C5D3D2 · cases Encadré</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--ink);color:#fff">Aa</div><div class="t"><b>Encre</b><span>#1D2424 · titres, chiffres, libellés</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--ink-3);color:#fff">Aa</div><div class="t"><b>Gris</b><span>#5F6A6A · sous-titres, unités (5,7:1)</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--line)"></div><div class="t"><b>Filet</b><span>#E3EAEA · séparateurs</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--pale);color:var(--tosca-800)">Load ✓</div><div class="t"><b>Tosca pâle</b><span>#E3F2F0 · ligne choisie d'un menu</span></div></div>
+  </div>
+
+  <h3 style="margin-top:26px">Tosca : action et choix</h3>
+  <div class="ramp">
+    <div style="background:var(--pale);color:var(--tosca-800)">pâle</div><div style="background:var(--tint);color:var(--tosca-800)">tint</div><div style="background:var(--tosca-400);color:var(--ink)">soft</div><div style="background:var(--tosca);color:#fff">★ 007879</div><div style="background:var(--tosca-800);color:#fff">pressé</div><div style="background:var(--tosca-900);color:#fff">profond</div>
+  </div>
+  <p class="small" style="margin:8px 0 0">★ #007879, partout à la place du bleu iOS #0058C0 : bouton principal (Save, Save vehicle), choix sélectionné (segment, coche ✓), liens d'action (Change, + Add), bouton « Save this place » de la bulle, bouton de suivi du camion, halo de focus. Texte tosca sur blanc 5,3:1, sur Brume 4,9:1.</p>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><div class="body" style="display:grid;gap:10px">
+      <div class="btn btn-p">Save</div>
+      <div class="seg"><span class="on">t tonne</span><span>m³ cubic</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:15px"><span style="font-weight:700">Budi Santoso</span><b style="color:var(--tosca)">Change</b></div>
+    </div></div>
   </div>
 
   <h3 style="margin-top:26px">Une couleur par type d'info</h3>
   <div class="grid g4">
-    <div class="swatch"><div class="c" style="background:var(--in);color:#fff">+ 4 032 990</div><div class="t"><b>Argent qui entre</b><span>#1F7A3D · facturé, reçu</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--out);color:#fff">− 650 000</div><div class="t"><b>Argent qui sort</b><span>#8A3F14 · dépenses (jamais rouge)</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--ink);color:#fff">= 1 382 990</div><div class="t"><b>Marge / résultat</b><span>#211B16 gras, bloc sombre (le tosca reste pour l'action)</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--in);color:#fff">+ 4 032 990</div><div class="t"><b>Argent qui entre</b><span>#1F7A3D</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--out);color:#fff">− 650 000</div><div class="t"><b>Argent qui sort</b><span>#8A3F14 · jamais rouge</span></div></div>
     <div class="swatch"><div class="c" style="background:var(--warn-bg);color:var(--warn)">No proof yet</div><div class="t"><b>À faire</b><span>#8F520C sur #FBF0DB</span></div></div>
+    <div class="swatch"><div class="c" style="background:#fff;color:var(--danger);box-shadow:inset 0 -1px 0 var(--line)">Delete</div><div class="t"><b>Supprimer</b><span>#B3261E · seul rouge</span></div></div>
     <div class="swatch"><div class="c" style="background:var(--v-fast);color:#fff;font-size:18px;font-weight:800">› 50</div><div class="t"><b>Vitesse rapide</b><span>#1A9E4B · aussi « En route »</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--v-mid);color:#211b16">20–50</div><div class="t"><b>Vitesse moyenne</b><span>#F29E0C</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--v-slow);color:#fff">‹ 20</div><div class="t"><b>Vitesse lente</b><span>#D7263D · traînée et bulle de vitesse</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--idle);color:#fff">Idle</div><div class="t"><b>Moteur au ralenti</b><span>#776B9C</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--off);color:#fff">Engine off</div><div class="t"><b>Moteur coupé</b><span>#7A7068 · gris chaud (remplace #8E8E93)</span></div></div>
-    <div class="swatch"><div class="c" style="background:var(--empty-bg);color:var(--empty)">Empty run</div><div class="t"><b>Trajet à vide</b><span>#85461B sur #F7EBDF</span></div></div>
-    <div class="swatch"><div class="c" style="background:#fff;color:var(--danger);border-bottom:1.5px solid var(--filet)">Delete</div><div class="t"><b>Supprimer</b><span>#B3261E · seul rouge de l'interface</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--v-mid);color:#1d2424">20–50</div><div class="t"><b>Vitesse moyenne</b><span>#F29E0C</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--v-slow);color:#fff">‹ 20</div><div class="t"><b>Vitesse lente</b><span>#D7263D · traînée, bulle</span></div></div>
+    <div class="swatch"><div class="c" style="background:var(--idle);color:#fff">Idle</div><div class="t"><b>Ralenti</b><span>#776B9C · moteur coupé #7A7068</span></div></div>
   </div>
 
   <h3 style="margin-top:26px">Couleurs retirées</h3>
   <div class="card"><div class="body">
-    <div class="retired"><span class="sw x" style="background:#0058c0"></span><span>#0058C0 bleu iOS</span><span class="arrow">→</span><span class="sw" style="background:#007879;border-radius:6px"></span><b>#007879 tosca</b></div>
-    <div class="retired"><span class="sw x" style="background:#1c1c1e"></span><span>#1C1C1E noir iOS</span><span class="arrow">→</span><span class="sw" style="background:#211b16"></span><b>#211B16 encre</b></div>
-    <div class="retired"><span class="sw x" style="background:#3c3c43"></span><span>rgb(60 60 67) gris iOS</span><span class="arrow">→</span><span class="sw" style="background:#6b625a"></span><b>#6B625A encre 3</b></div>
-    <div class="retired"><span class="sw x" style="background:#f2f2f7"></span><span>#F2F2F7 fond de liste</span><span class="arrow">→</span><span class="sw" style="background:#f6f3ef"></span><b>#F6F3EF sable</b></div>
-    <div class="retired"><span class="sw x" style="background:#34c759"></span><span>#34C759 vert système</span><span class="arrow">→</span><span class="sw" style="background:#1a9e4b"></span><b>#1A9E4B vert route</b></div>
-    <div class="retired"><span class="sw x" style="background:#8e8e93"></span><span>#8E8E93 gris système</span><span class="arrow">→</span><span class="sw" style="background:#7a7068"></span><b>#7A7068 gris chaud</b></div>
+    <div class="retired"><span class="sw x" style="background:#0058c0"></span><span>#0058C0 bleu iOS</span><span class="arrow">→</span><span class="sw" style="background:#007879"></span><b>#007879 tosca</b></div>
+    <div class="retired"><span class="sw x" style="background:#ebe3d8"></span><span>#EBE3D8 sable (fond, bandes)</span><span class="arrow">→</span><span class="sw" style="background:#eef5f4"></span><b>#EEF5F4 Brume</b></div>
+    <div class="retired"><span class="sw x" style="background:#f6f3ef"></span><span>#F6F3EF sable clair (v1)</span><span class="arrow">→</span><span class="sw" style="background:#eef5f4"></span><b>#EEF5F4 Brume</b></div>
+    <div class="retired"><span class="sw x" style="background:#f2f2f7"></span><span>#F2F2F7 fond de liste iOS</span><span class="arrow">→</span><span class="sw" style="background:#eef5f4"></span><b>#EEF5F4 Brume</b></div>
+    <div class="retired"><span class="sw x" style="background:#1c1c1e"></span><span>#1C1C1E noir iOS</span><span class="arrow">→</span><span class="sw" style="background:#1d2424"></span><b>#1D2424 encre</b></div>
+    <div class="retired"><span class="sw x" style="background:#3c3c43"></span><span>rgb(60 60 67) gris iOS</span><span class="arrow">→</span><span class="sw" style="background:#5f6a6a"></span><b>#5F6A6A gris</b></div>
+    <div class="retired"><span class="sw x" style="background:rgb(30 30 30/.7)"></span><span>Verre fumé / sombre</span><span class="arrow">→</span><span class="sw" style="background:rgb(255 255 255/.9)"></span><b>Verre clair</b></div>
   </div></div>
+  <p class="small" style="margin-top:8px">Le sable et les encres brunes de la v1 sont abandonnés. La v1 reste consultable en PDF (section Fichiers), pour l'historique seulement.</p>
 </section>
 
-<!-- ============ 06 TYPO ============ -->
+<!-- ============ 02 TYPO ============ -->
 <section id="typo">
-  <div class="sh"><span class="n">06</span><h2>Typographie</h2></div>
-  <p class="intro">Plus Jakarta Sans, seule police de l'interface (licence libre OFL). Jamais la police système d'Apple, même dans les feuilles.</p>
+  <div class="sh"><span class="n">02</span><h2>Typographie</h2></div>
+  <p class="intro">Plus Jakarta Sans (Tokotype, 2020, licence OFL), seule police de l'interface, même dans les feuilles et menus. Chiffres tabulaires. Rien plus gros que le reste du site sous prétexte de « façon iOS ».</p>
   <div class="card"><div class="body">
-    <p class="specimen">Aa 34,47 t</p>
-    <p class="small" style="margin:10px 0 0">Spécimen (affiche seulement). Plus Jakarta Sans — Tokotype (Gumpita Rahayu) pour « +Jakarta City of Collaboration », 2020. Graisses utilisées : 500, 600, 700, 800.</p>
+    <div class="scale-row"><span class="lbl">Titre de feuille<br>17 / 800, centré</span><span style="font-size:17px;font-weight:800">New zone</span></div>
+    <div class="scale-row"><span class="lbl">Sous-titre<br>13 / 600 gris</span><span style="font-size:13px;font-weight:600;color:var(--ink-3)">Check the details, then Save</span></div>
+    <div class="scale-row"><span class="lbl">Nom de champ<br>13 / 800</span><span style="font-size:13px;font-weight:800">Max load</span></div>
+    <div class="scale-row"><span class="lbl">Champ<br>16 min. / 600</span><span style="font-size:16px;font-weight:600">34 <span class="unit" style="font-size:16px;font-weight:700">t</span></span></div>
+    <div class="scale-row"><span class="lbl">Chiffre clé<br>20 / 800</span><span class="num" style="font-size:20px;font-weight:800">300&nbsp;m</span></div>
+    <div class="scale-row"><span class="lbl">Bouton<br>15,5 / 800</span><span style="font-size:15.5px;font-weight:800;color:var(--tosca)">Save</span></div>
+    <div class="scale-row"><span class="lbl">Titre de bloc<br>11,5 / 800 capitales</span><span class="gh" style="margin:0">DO payments</span></div>
   </div></div>
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><div class="band">Échelle (téléphone)</div><div class="body">
-      <div class="scale-row"><span class="lbl">Titre d'écran<br>23 / 800 / −2,5 %</span><span style="font-size:23px;font-weight:800;letter-spacing:-.025em">DOs · December</span></div>
-      <div class="scale-row"><span class="lbl">Titre de feuille<br>17 / 800</span><span style="font-size:17px;font-weight:800">Add cost</span></div>
-      <div class="scale-row"><span class="lbl">Chiffre clé<br>20 / 800 tabulaire</span><span class="num" style="font-size:20px;font-weight:800">4 032 990<span class="unit"> Rp</span></span></div>
-      <div class="scale-row"><span class="lbl">Corps<br>14,5 / 500</span><span style="font-size:14.5px;font-weight:500">Padang Bulan → Tandun</span></div>
-      <div class="scale-row"><span class="lbl">Libellé<br>12,5 / 600</span><span style="font-size:12.5px;font-weight:600;color:var(--ink-3)">Unloaded · 34,47 t</span></div>
-      <div class="scale-row"><span class="lbl">Ville<br>11,5 / 700 capitales</span><span class="caps">Pekanbaru</span></div>
-      <div class="scale-row"><span class="lbl">Bouton<br>15 / 700</span><span style="font-size:15px;font-weight:700;color:var(--tosca)">Save</span></div>
-      <p class="small" style="margin:8px 0 0">Ordinateur : titre 28. Champs de saisie : 16 (sinon l'iPhone zoome). Rien au-dessus de ces tailles.</p>
+  <p class="small" style="margin-top:8px">Une durée s'écrit « 15h 40m », unités petites et grises ; une heure d'horloge suit « since » et porte « WIB ». Champ de saisie : 16 px minimum, sinon l'iPhone zoome.</p>
+</section>
+
+<!-- ============ 03 CHAMPS ============ -->
+<section id="champs">
+  <div class="sh"><span class="n">03</span><h2>Champs « Encadré »</h2></div>
+  <p class="intro">Nom du champ au-dessus, case blanche à bord net, texte à gauche. Remplace la ligne iOS « libellé à gauche · valeur à droite ». Référence de code : <code>src/ui/formsEncadre.css</code>.</p>
+  <div class="grid g2">
+    <div class="card"><div class="body sheetbg" style="display:grid;gap:12px;border-radius:0">
+      <div class="fl"><label>Plate</label><div class="box">BM 0000 TE</div></div>
+      <div class="fl"><label>Max load</label><div class="box focus">34<span class="u">t</span></div></div>
+      <div class="fl"><label>Price per t</label><div class="box"><span style="color:var(--ink-3);font-weight:700">Rp</span>167.000<span class="u">/t</span></div></div>
+      <div class="fl"><label>Place name</label><div class="box"><span class="ph">e.g. Port X</span></div></div>
     </div></div>
-    <div class="card"><div class="band">Chiffres et durées</div><div class="body">
-      <div style="display:grid;gap:14px">
-        <div><span class="caps">Parked for</span><div class="num" style="font-size:20px;font-weight:800">15<span class="unit">h</span> 40<span class="unit">m</span></div><p class="small" style="margin:2px 0 0">Une durée n'a jamais l'air d'une heure : unités petites et grises.</p></div>
-        <div><span class="caps">Since</span><div class="num" style="font-size:20px;font-weight:800">06:12 <span class="unit">WIB</span></div><p class="small" style="margin:2px 0 0">Une heure d'horloge suit toujours « since » et porte son fuseau.</p></div>
-        <div><span class="caps">Margin</span><div class="num" style="font-size:20px;font-weight:800;color:var(--ink)">1 382 990<span class="unit"> Rp</span></div><p class="small" style="margin:2px 0 0">Chiffres tabulaires : les colonnes s'alignent, rien ne « danse » quand ça défile.</p></div>
-        <div><span class="caps">Speed</span><div class="num" style="font-size:20px;font-weight:800">35<span class="unit"> km/h</span></div></div>
+    <div class="card"><div class="body">
+      <p class="gh">La règle</p>
+      <ul class="clean ok">
+        <li><i>✓</i><span><b>Nom du champ au-dessus</b> : 13 px, gras 800, #1D2424, sans majuscules forcées</span></li>
+        <li><i>✓</i><span><b>Case</b> : blanche #FFF, bord 1,5 px #C5D3D2, rayon 13 px, ~48 px de haut, texte à gauche, 16 px minimum</span></li>
+        <li><i>✓</i><span><b>Focus</b> : bord #007879 + halo <code>0 0 0 4px rgb(0 120 121/.16)</code></span></li>
+        <li><i>✓</i><span><b>Unité</b> (t, Rp, m³) en gris #5F6A6A dans la case</span></li>
+        <li><i>✓</i><span>Les cases sont posées sur la Brume de la feuille</span></li>
+      </ul>
+      <ul class="clean no" style="margin-top:6px">
+        <li><i>✕</i><span><b>Jamais une case blanche dans une carte blanche</b> : le groupe d'un formulaire ne fait plus carte</span></li>
+      </ul>
+    </div></div>
+  </div>
+  <div class="shots" style="margin-top:14px">
+    <figure class="shot"><img loading="lazy" src="assets/v2/vehicle-encadre.jpg" alt="Feuille Vehicle en champs Encadré"><figcaption><b>Vehicle</b> : champ « Max load » au focus (bord et halo tosca), unité « t » grise, bouton « Save vehicle » en bas.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/newdo-encadre.jpg" alt="Formulaire New DO en champs Encadré"><figcaption><b>New DO</b> : noms au-dessus, cases blanches sur la Brume, segmenté « t tonne / m³ cubic » choisi en tosca.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/add-cost.jpg" alt="Feuille Add cost"><figcaption><b>Add cost</b> : montant en case Encadré, « L » en unité grise, choix rapides en dessous.</figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:8px">Captures réelles de l'app de test (10/12), données de test.</p>
+</section>
+
+<!-- ============ 04 MENUS ============ -->
+<section id="menus">
+  <div class="sh"><span class="n">04</span><h2>Autocomplétion et menus</h2></div>
+  <p class="intro">Une liste de choix où l'on peut aussi écrire = une <b>autocomplétion</b> (combobox), pas un menu déroulant. Exemples : « Cargo » du DO (<code>CargoCombo</code>, src/ui/CargoPicker.tsx), « Kind of place » (<code>KindCombo</code>, src/screens/ZoneLinkScreen.tsx).</p>
+  <div class="grid g2">
+    <div class="card"><div class="body sheetbg" style="border-radius:0;display:grid;gap:6px">
+      <div class="fl"><label>Cargo</label><div class="box focus">Ba<span class="chev">⌄</span></div></div>
+      <div class="menu">
+        <div class="r"><b>Ba</b>tu</div>
+        <div class="r on"><b>Ba</b>tu bara<span class="ck">✓</span></div>
+        <div class="r add">+ Add "Ba" as new cargo</div>
       </div>
     </div></div>
+    <div class="card"><div class="body">
+      <p class="gh">Comportement</p>
+      <ol class="legend">
+        <li><span>1</span><div>Au toucher : <b>la liste entière</b>.</div></li>
+        <li><span>2</span><div>En tapant : la liste se filtre, <b>lettres tapées en gras</b>.</div></li>
+        <li><span>3</span><div>S'il n'y a pas de correspondance exacte : <b>« + Add "x" as new … »</b> en dernière ligne, en tosca. Pas de ligne d'ajout pour une liste fermée (les 6 types de lieu).</div></li>
+        <li><span>4</span><div>Lignes de <b>38 px</b>, choix surligné <b>tosca pâle #E3F2F0</b> avec ✓ tosca, menu collé au champ sans marge blanche au-dessus de la ligne surlignée.</div></li>
+        <li><span>5</span><div>Menu <b>posé par-dessus</b> le contenu (jamais sous un bouton ni coupé par Save), <b>ouvert vers le haut</b> s'il ne tient pas dessous.</div></li>
+      </ol>
+    </div></div>
+  </div>
+  <div class="shots" style="margin-top:14px">
+    <figure class="shot"><img loading="lazy" src="assets/v2/cargo-list.jpg" alt="Cargo : liste entière au toucher"><figcaption><b>Cargo, au toucher</b> : la liste entière, le choix actuel surligné avec ✓. Aucun prix à côté des marchandises.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/cargo-filter.jpg" alt="Cargo : liste filtrée en tapant Ba"><figcaption><b>Cargo, en tapant « Ba »</b> : Batu, Batu bara, puis « + Add "Ba" as new cargo ».</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/zone-menu.jpg" alt="Kind of place ouvert vers le haut"><figcaption><b>Kind of place</b> ouvert vers le haut, par-dessus la feuille, chaque type avec son icône et sa couleur, coche ✓ sur « Load ».</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/kind-filter.jpg" alt="Kind of place filtré par wo"><figcaption><b>Kind of place, en tapant « wo »</b> : seul « Workshop » reste. Liste fermée : pas de ligne « + Add ».</figcaption></figure>
   </div>
 </section>
 
-<!-- ============ 07 ICÔNES ============ -->
-<section id="icones">
-  <div class="sh"><span class="n">07</span><h2>Icônes et dessins du métier</h2></div>
-  <p class="intro">Trait fin 1,5 px, bouts arrondis, sans fond teinté. Les deux pictos métier sont le seul dessin, partout, jamais simplifiés.</p>
-  <div class="grid g4">
+<!-- ============ 05 FEUILLES ============ -->
+<section id="feuilles">
+  <div class="sh"><span class="n">05</span><h2>Feuilles et placement</h2></div>
+  <p class="intro">Le placement est celui d'iOS (Plans), partout : la carte d'abord, ce qu'on remplit dans une feuille qui monte du bas.</p>
+  <div class="grid g2">
+    <div class="card"><div class="body"><p class="gh">Téléphone</p><ul class="clean ok">
+      <li><i>✓</i><span>Carte plein écran ; consigne et bouton de fond en capsules de verre clair en haut</span></li>
+      <li><i>✓</i><span>Feuille de verre clair <b>flottante</b> qui monte du bas : marges 8 px, coins arrondis partout, poignée</span></li>
+      <li><i>✓</i><span>Titre centré, sous-titre court dessous, ✕ rond à droite</span></li>
+      <li><i>✓</i><span>Action principale en bas, pleine largeur, à portée de pouce</span></li>
+      <li><i>✓</i><span>Ouverture : la feuille monte du bas (jamais un zoom depuis la ligne touchée)</span></li>
+    </ul></div></div>
+    <div class="card"><div class="body"><p class="gh">Ordinateur et règles communes</p><ul class="clean ok">
+      <li><i>✓</i><span>Ordinateur : formulaire en panneau à gauche, carte à droite</span></li>
+      <li><i>✓</i><span>Chaque section garde son bloc blanc arrondi dans la feuille ; titres de bloc en petites capitales tosca</span></li>
+      <li><i>✓</i><span>Langue : dans le menu du profil seulement</span></li>
+    </ul><ul class="clean no" style="margin-top:6px">
+      <li><i>✕</i><span>Barre « Cancel · titre · Save » en haut d'écran</span></li>
+      <li><i>✕</i><span>Bandeau d'étape plein, formulaire collé sous une carte coupée</span></li>
+      <li><i>✕</i><span>Bouton EN / ID dans la feuille</span></li>
+    </ul></div></div>
+  </div>
+  <div class="shots" style="margin-top:14px;max-width:760px">
+    <figure class="shot"><img loading="lazy" src="assets/v2/zone-sheet.jpg" alt="New zone sur carte plein écran"><figcaption><b>New zone</b> : carte plein écran, capsules « Truck now » et « Last stop » au-dessus de la feuille, ✕ rond, « Save » tosca en bas.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v2/vehicle-encadre.jpg" alt="Feuille Vehicle"><figcaption><b>Vehicle</b> : même feuille flottante au-dessus de la carte, titre centré et sous-titre « Plate, max load ».</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ 06 BULLES ============ -->
+<section id="bulles">
+  <div class="sh"><span class="n">06</span><h2>Bulles de carte</h2></div>
+  <p class="intro">Ce qui se pose sur la carte est une capsule de verre clair. La pointe est un petit triangle arrondi de la couleur de la bulle, sans bord ni ombre.</p>
+  <div class="grid g2">
+    <div class="card"><div class="body" style="padding:0">
+      <div style="height:200px;background:#3d4a2f url('assets/sat.jpg') center/cover;display:grid;place-items:center">
+        <div style="display:grid;justify-items:center;gap:8px">
+          <div class="bub gl" style="box-shadow:none"><span class="c">Cancel</span><span class="s">Save this place</span>
+            <svg class="tail" width="22" height="10" viewBox="0 0 22 10" aria-hidden="true"><path d="M0 0H22L13.4 8.6Q11 10.6 8.6 8.6Z" fill="rgb(255 255 255/.88)"/></svg>
+          </div>
+          <svg width="30" height="40" viewBox="0 0 34 44" style="margin-top:6px"><path d="M17 43C17 43 2 27 2 16.5A15 15 0 0 1 32 16.5C32 27 17 43 17 43Z" fill="#007879" stroke="#fff" stroke-width="2.5"/><circle cx="17" cy="16" r="5.5" fill="#fff"/></svg>
+        </div>
+      </div>
+      <p class="small" style="margin:0;padding:10px 16px">Maquette : capsule de verre clair, « Save this place » en tosca, pointe arrondie vers l'épingle.</p>
+    </div></div>
+    <div class="card"><div class="body"><p class="gh">La règle</p><ul class="clean ok">
+      <li><i>✓</i><span>Capsule de verre clair (voile blanc ≥ 0,86, flou), lisible sur satellite et plan</span></li>
+      <li><i>✓</i><span>Pointe : petit triangle aux coins arrondis, même couleur que la bulle, sans bord ni ombre</span></li>
+      <li><i>✓</i><span>Action principale de la bulle en tosca (« Save this place »)</span></li>
+    </ul><ul class="clean no" style="margin-top:6px">
+      <li><i>✕</i><span>Pointe en losange carré</span></li>
+      <li><i>✕</i><span>Bulle ou capsule noire, sombre ou fumée</span></li>
+      <li><i>✕</i><span>Bouton bleu iOS</span></li>
+    </ul></div></div>
+  </div>
+  <figure class="shot" style="margin-top:14px"><img loading="lazy" src="assets/v2/lp-bubble.jpg" alt="Bulle Save this place sur satellite"><figcaption><b>Bulle « Save this place »</b> dans l'app, au-dessus et au-dessous de l'épingle : la pointe suit la bulle.</figcaption></figure>
+</section>
+
+<!-- ============ 07 MESSAGES ============ -->
+<section id="messages">
+  <div class="sh"><span class="n">07</span><h2>Messages</h2></div>
+  <p class="intro">Un encart d'info se lit d'un coup d'œil : un titre clair, un conseil court, puis une ligne par élément.</p>
+  <div class="grid g2">
+    <div class="card"><div class="body sheetbg" style="border-radius:0">
+      <div class="tip">
+        <svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6 M12 7.5v.01"/></svg>
+        <b>There is already a zone here</b>
+        <p>Make sure it is not the same place.</p>
+        <div class="it"><b>Pool Panam</b><span>8&nbsp;m from the pin</span></div>
+      </div>
+    </div></div>
+    <div class="card"><div class="body"><p class="gh">La règle</p><ul class="clean ok">
+      <li><i>✓</i><span><b>Titre clair</b> (15,5 / 800) qui dit ce qui se passe</span></li>
+      <li><i>✓</i><span><b>Conseil court</b> en gris, une phrase</span></li>
+      <li><i>✓</i><span><b>Une ligne par élément</b> : nom à gauche, détail gris à droite</span></li>
+      <li><i>✓</i><span>Nombre et unité jamais séparés : espace insécable (<code>8&amp;nbsp;m</code>)</span></li>
+      <li><i>✓</i><span>Encart blanc sur la Brume, icône ⓘ tosca</span></li>
+    </ul><ul class="clean no" style="margin-top:6px">
+      <li><i>✕</i><span>Tout sur une ligne « Touches an existing zone: Pool Panam (8 m) » qui se coupe entre « 8 » et « m »</span></li>
+    </ul></div></div>
+  </div>
+  <figure class="shot" style="margin-top:14px;max-width:560px"><img loading="lazy" src="assets/v2/zone-near.jpg" alt="Encart There is already a zone here"><figcaption><b>New zone</b> : l'encart dans l'app.</figcaption></figure>
+</section>
+
+<!-- ============ 08 DONNÉES ============ -->
+<section id="donnees">
+  <div class="sh"><span class="n">08</span><h2>Données</h2></div>
+  <div class="grid g2">
+    <div class="card"><div class="body"><h3>Pas de prix « par défaut » à côté d'une marchandise</h3><p class="small" style="margin:0">Le prix change d'un DO à l'autre : la liste « Cargo » montre seulement les noms (Sirtu, Batu, Batu bara…). Le prix se saisit dans le DO (« Price per t »).</p></div></div>
+    <div class="card"><div class="body"><h3>Jamais de champ inventé</h3><p class="small" style="margin:0">Maquettes et propositions n'utilisent que les champs qui existent dans l'app. Un champ nouveau se propose à part, jamais glissé dans une maquette.</p></div></div>
+    <div class="card"><div class="body"><h3>Données de test</h3><p class="small" style="margin:0">Plaque fictive (BM 0000 TE) et noms de test ; jamais la vraie plaque du camion ni un vrai prénom dans une capture publique.</p></div></div>
+  </div>
+</section>
+
+<!-- ============ 09 LOGO ============ -->
+<section id="marque">
+  <div class="sh"><span class="n">09</span><h2>Logo et dessins du métier</h2></div>
+  <p class="intro">La tuile tosca et le camion blanc, avec « muatku » en Plus Jakarta Sans ExtraBold, en minuscules. Pictos métier en trait 1,5 px, bouts arrondis.</p>
+  <div class="grid g3">
+    <div class="card"><div style="display:grid;place-items:center;min-height:150px;background:var(--brume)"><div class="brandrow"><img src="assets/logo-tile.svg" width="48" height="48" alt=""><b style="font-size:28px">muatku</b></div></div><p class="small" style="margin:0;padding:10px 16px">Sur Brume</p></div>
+    <div class="card"><div style="display:grid;place-items:center;min-height:150px;background:var(--tosca-800)"><div class="brandrow" style="color:#fff"><img src="assets/logo-tile-white.svg" width="48" height="48" alt=""><b style="font-size:28px">muatku</b></div></div><p class="small" style="margin:0;padding:10px 16px">Sur tosca</p></div>
+    <div class="card"><div style="display:grid;place-items:center;min-height:150px;background:#3d4a2f url('assets/sat.jpg') center/cover"><div class="gl" style="border-radius:99px;padding:6px 14px 6px 6px"><div class="brandrow"><img src="assets/logo-tile.svg" width="30" height="30" alt=""><b style="font-size:17px">muatku</b></div></div></div><p class="small" style="margin:0;padding:10px 16px">Sur la carte : capsule de verre clair</p></div>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
     <div class="card"><div class="body" style="text-align:center">
-      <div style="width:64px;height:64px;border-radius:50%;background:var(--tosca);display:grid;place-items:center;margin:4px auto 10px;border:2px solid #fff;box-shadow:var(--sh-float)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h13v6H3Z M15 12h3.6l2.9 3.2V16H15 M4 10l3-3.5 2 1.5 2.5-2.5 2.5 4.5 M7 1.8l2.4 2.2 2.4-2.2 M7.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--tosca);display:grid;place-items:center;margin:2px auto 8px;border:2px solid #fff;box-shadow:var(--sh-float)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h13v6H3Z M15 12h3.6l2.9 3.2V16H15 M4 10l3-3.5 2 1.5 2.5-2.5 2.5 4.5 M7 1.8l2.4 2.2 2.4-2.2 M7.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></div>
       <b>Muat</b><div class="small">chargement</div></div></div>
     <div class="card"><div class="body" style="text-align:center">
-      <div style="width:64px;height:64px;border-radius:50%;background:var(--out);display:grid;place-items:center;margin:4px auto 10px;border:2px solid #fff;box-shadow:var(--sh-float)"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15.5 13.2 9.1 10 5.3 2.3 11.7Z M15 12h3.6l2.9 3.2V16H5.5 M1 21.6c.5-2.6 3.6-3.4 4.6 0Z M2.4 15.4h.01 M11.2 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></div>
+      <div style="width:56px;height:56px;border-radius:50%;background:var(--out);display:grid;place-items:center;margin:2px auto 8px;border:2px solid #fff;box-shadow:var(--sh-float)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15.5 13.2 9.1 10 5.3 2.3 11.7Z M15 12h3.6l2.9 3.2V16H5.5 M1 21.6c.5-2.6 3.6-3.4 4.6 0Z M2.4 15.4h.01 M11.2 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></div>
       <b>Bongkar</b><div class="small">déchargement</div></div></div>
     <div class="card"><div class="body" style="text-align:center">
-      <svg width="64" height="64" viewBox="0 0 64 64" style="display:block;margin:4px auto 10px"><polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" fill="#7a7068" stroke="#fff" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="16" fill="#fff">2h</text></svg>
-      <b>Arrêt</b><div class="small">octogone gris chaud, jamais d'alerte</div></div></div>
+      <svg width="56" height="56" viewBox="0 0 64 64" style="display:block;margin:2px auto 8px"><polygon points="22,6 42,6 58,22 58,42 42,58 22,58 6,42 6,22" fill="#7a7068" stroke="#fff" stroke-width="3"/><text x="32" y="38" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="16" fill="#fff">2h</text></svg>
+      <b>Arrêt</b><div class="small">octogone gris, jamais d'alerte</div></div></div>
     <div class="card"><div class="body" style="text-align:center">
-      <svg width="120" height="64" viewBox="0 0 120 64" style="display:block;margin:4px auto 10px"><path d="M6 54 C30 50 40 30 60 30 S 90 16 114 10" fill="none" stroke="#211b16" stroke-opacity=".35" stroke-width="9" stroke-linecap="round"/><path d="M6 54 C30 50 40 30 60 30" fill="none" stroke="#e9a0aa" stroke-width="3" stroke-linecap="round"/><path d="M60 30 S 80 22 90 19" fill="none" stroke="#f29e0c" stroke-width="5" stroke-linecap="round"/><path d="M90 19 C100 15 106 12 114 10" fill="none" stroke="#1a9e4b" stroke-width="7" stroke-linecap="round"/></svg>
-      <b>Comète</b><div class="small">trajet en cours, s'affine vers le départ</div></div></div>
+      <svg width="110" height="56" viewBox="0 0 120 64" style="display:block;margin:2px auto 8px"><path d="M6 54 C30 50 40 30 60 30 S 90 16 114 10" fill="none" stroke="#1d2424" stroke-opacity=".3" stroke-width="9" stroke-linecap="round"/><path d="M6 54 C30 50 40 30 60 30" fill="none" stroke="#e9a0aa" stroke-width="3" stroke-linecap="round"/><path d="M60 30 S 80 22 90 19" fill="none" stroke="#f29e0c" stroke-width="5" stroke-linecap="round"/><path d="M90 19 C100 15 106 12 114 10" fill="none" stroke="#1a9e4b" stroke-width="7" stroke-linecap="round"/></svg>
+      <b>Comète</b><div class="small">trajet en cours</div></div></div>
   </div>
-  <p class="small" style="margin-top:10px">Pastille de lieu : couleur pleine du TYPE de lieu, liseré blanc, picto blanc. Icônes d'interface : même trait 1,5 px, couleur encre 2, tosca quand actif.</p>
+  <p class="small" style="margin-top:10px">Pastille de lieu = couleur pleine du TYPE de lieu (la même que dans « Kind of place »), liseré blanc, picto blanc. Satellite jamais recoloré.</p>
 </section>
 
-<!-- ============ 08 FORMES ============ -->
-<section id="matiere">
-  <div class="sh"><span class="n">08</span><h2>Formes, surfaces, matière</h2></div>
-  <p class="intro">Le contenu vit dans des cartes blanches à bord chaud, posées sur le sable. Le verre est réservé à ce qui flotte au-dessus de la carte.</p>
-  <div class="grid g3">
-    <div class="card"><div class="band">Groupe Muatku</div><div class="body" style="padding:0">
-      <div class="row"><div class="grow"><div class="l1">Fuel</div><div class="l2">Tue 9 Dec · Pertamina Rumbai</div></div><span class="amt" style="color:var(--out)">− 650 000</span></div>
-      <div class="row"><div class="grow"><div class="l1">Driver meals</div><div class="l2">Tue 9 Dec</div></div><span class="amt" style="color:var(--out)">− 75 000</span></div>
-    </div></div>
-    <div class="card"><div class="body">
-      <h3>Rayons</h3>
-      <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-        <div style="width:44px;height:44px;border:2px solid var(--tosca);border-radius:8px"></div>
-        <div style="width:54px;height:54px;border:2px solid var(--tosca);border-radius:12px"></div>
-        <div style="width:64px;height:64px;border:2px solid var(--tosca);border-radius:16px"></div>
-        <div style="width:74px;height:74px;border:2px solid var(--tosca);border-radius:22px"></div>
-      </div>
-      <p class="small" style="margin:10px 0 0">8 pastilles · 12 champs et lignes · 14 boutons · 16 cartes · 22 feuilles et capsules (onglet actif = capsule, rayon plein). Coins concentriques : rayon intérieur = extérieur − marge.</p>
-    </div></div>
-    <div class="card"><div class="body">
-      <h3>Ombres et verre</h3>
-      <p class="small" style="margin:0 0 10px">Ombres teintées brun (rgb 33 27 22), jamais noires. Verre = blanc 0,94 + filet blanc, seulement sur la carte, jamais verre sur verre.</p>
-      <div style="height:92px;border-radius:14px;background:#3d4a2f url('assets/sat.jpg') center/cover;display:grid;place-items:center">
-        <span class="glass chip" style="color:var(--ink)"><span class="dot" style="background:var(--v-fast)"></span>Driving · 35 km/h</span>
-      </div>
-    </div></div>
+<!-- ============ 10 MOUVEMENT ET TON ============ -->
+<section id="mouvement">
+  <div class="sh"><span class="n">10</span><h2>Mouvement et ton</h2></div>
+  <div class="grid g2">
+    <div class="card"><div class="body"><h3>Feuille · 400 ms</h3><div class="track"><span class="ball"></span></div><p class="small" style="margin:8px 0 0">cubic-bezier(.32,.72,0,1) : feuilles et panneau, sur ressort, qui suivent le doigt.</p></div></div>
+    <div class="card"><div class="body"><h3>Réponse · 160–220 ms</h3><div class="track q"><span class="ball"></span></div><p class="small" style="margin:8px 0 0">cubic-bezier(.22,1,.36,1) : bouton enfoncé, pastille du segmenté, menus (léger zoom + fondu).</p></div></div>
   </div>
   <div class="grid g3" style="margin-top:14px">
-    <div class="card"><div class="body"><h3>Espacement</h3><p class="small" style="margin:0">Grille de 4 : 4 · 8 · 12 · 16 · 24. Marge de page 16 au téléphone, 24 à l'ordinateur.</p></div></div>
-    <div class="card"><div class="body"><h3>Cibles</h3><p class="small" style="margin:0">Tout ce qui se touche fait ≥ 44 px. Rien d'utile au survol seul.</p></div></div>
-    <div class="card"><div class="body"><h3>Poignée</h3><p class="small" style="margin:0">Poignée des feuilles en encre 0,30 (brun), pas en gris iOS.</p></div></div>
+    <div class="card"><div class="body"><h3>Deux langues</h3><p class="small" style="margin:0">Anglais et indonésien, toujours les deux. Jamais de français dans l'app.</p></div></div>
+    <div class="card"><div class="body"><h3>Les mots du terrain</h3><p class="small" style="margin:0">DO, Muat, Bongkar, Sirtu, Ritase : les mots de l'équipe, sans jargon.</p></div></div>
+    <div class="card"><div class="body"><h3>Court et concret</h3><p class="small" style="margin:0">« No proof yet », « Parked for 15h 40m ». Pas d'emoji, pas de prénom en dur.</p></div></div>
   </div>
 </section>
 
-<!-- ============ 09 COMPOSANTS ============ -->
-<section id="composants">
-  <div class="sh"><span class="n">09</span><h2>Composants signés Muatku</h2></div>
-  <p class="intro">Même ergonomie qu'iOS, habillage à nous. Ce sont les briques que le code devra réutiliser.</p>
-  <div class="grid g3">
-    <div class="card"><div class="band">Boutons</div><div class="body" style="display:grid;gap:10px">
-      <button class="btn btn-p">Save</button>
-      <button class="btn btn-s">+ Add cost</button>
-      <button class="btn btn-g">Cancel</button>
-      <button class="btn btn-d">Delete DO</button>
-      <p class="small" style="margin:0">Un seul bouton tosca plein par écran : l'action principale.</p>
-    </div></div>
-    <div class="card"><div class="band">Contrôle segmenté</div><div class="body" style="display:grid;gap:14px">
-      <div class="seg" role="radiogroup"><button>2 h</button><button>6 h</button><button>12 h</button><button class="on">24 h</button><button>48 h</button></div>
-      <div class="seg"><button class="on">Money</button><button>Status</button><button>Trip</button></div>
-      <p class="small" style="margin:0">Rail sable #EBE3D8, pastille blanche à ombre chaude, choisi en encre gras. La pastille suit le doigt.</p>
-    </div></div>
-    <div class="card"><div class="band">États et pastilles</div><div class="body" style="display:flex;flex-wrap:wrap;gap:8px">
-      <span class="chip" style="background:#e3f3e8;color:#14693a"><span class="dot" style="background:var(--v-fast)"></span>Driving</span>
-      <span class="chip" style="background:#eeebf5;color:#5d5384"><span class="dot" style="background:var(--idle)"></span>Idle</span>
-      <span class="chip" style="background:var(--fill);color:var(--ink-2)"><span class="dot" style="background:var(--off)"></span>Engine off</span>
-      <span class="chip" style="background:var(--warn-bg);color:var(--warn)">No proof yet</span>
-      <span class="chip" style="background:var(--in-bg);color:var(--in)">Settled ✓</span>
-      <span class="chip keep">Loaded</span>
-      <span class="chip" style="background:var(--empty-bg);color:var(--empty)">Empty run</span>
-      <p class="small" style="margin:6px 0 0;width:100%">Fond pâle de la couleur du type, texte foncé de la même famille. Jamais de pastille décorative sans info.</p>
-    </div></div>
-  </div>
-
-  <div class="grid g2" style="margin-top:14px">
-    <div class="card"><div class="band">Feuille (exemple : Add cost)</div><div class="body" style="background:var(--sable)">
-      <div style="background:#fff;border-radius:22px;box-shadow:var(--sh-float);overflow:hidden;max-width:360px;margin:0 auto">
-        <div style="display:flex;justify-content:center;padding-top:7px"><span style="width:36px;height:5px;border-radius:9px;background:rgb(33 27 22/.30)"></span></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 16px 12px">
-          <b style="font-size:17px;font-weight:800">Add cost</b>
-          <span style="width:30px;height:30px;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--ink-2);font-weight:700">✕</span>
-        </div>
-        <div style="padding:0 16px 16px;display:grid;gap:12px">
-          <div class="seg"><button class="on">Fuel</button><button>Tolls</button><button>Meals</button><button>Other</button></div>
-          <div style="border:1.5px solid var(--bord);border-radius:14px;overflow:hidden">
-            <div style="background:var(--bande);padding:7px 12px" class="caps">Amount</div>
-            <div style="padding:10px 12px;font-size:20px;font-weight:800" class="num">650 000<span class="unit"> Rp</span></div>
-          </div>
-          <div style="border:1.5px solid var(--bord);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;font-size:14.5px"><span style="color:var(--ink-3)">Date</span><b>Tue 9 Dec</b></div>
-          <button class="btn btn-p">Save</button>
-        </div>
-      </div>
-    </div></div>
-    <div class="card"><div class="band">Barre d'onglets</div><div class="body" style="background:#3d4a2f url('assets/sat.jpg') center/cover;display:grid;place-items:center;min-height:300px">
-      <div class="glass" style="border-radius:30px;padding:4px;display:flex;gap:2px;width:100%;max-width:340px">
-        <div style="flex:1;height:52px;border-radius:26px;background:var(--tint);display:grid;place-items:center;color:var(--tosca-800);font-size:11px;font-weight:800">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Position</div>
-        <div style="flex:1;height:52px;display:grid;place-items:center;color:var(--ink-2);font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg>DOs</div>
-        <div style="flex:1;height:52px;display:grid;place-items:center;color:var(--ink-2);font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20V10 M10 20V4 M16 20v-7 M22 20H2"/></svg>Reports</div>
-        <div style="flex:1;height:52px;display:grid;place-items:center;color:var(--ink-2);font-size:11px;font-weight:700"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18 M7 15h4"/></svg>Accounting</div>
-      </div>
-    </div><p class="small" style="margin:0;padding:10px 16px">Pastille active tosca pâle, icône et mot en tosca foncé.</p></div>
-  </div>
-
-  <div class="card" style="margin-top:14px"><div class="band"><span>Ligne de DO</span><span>liste</span></div><div class="body" style="padding:0">
-    <div class="row"><div style="width:40px;text-align:center"><div style="font-size:18px;font-weight:800" class="num">9</div><div class="caps" style="font-size:10px">Tue</div></div>
-      <div class="grow"><div class="l1">Sirtu · Padang Bulan → Tandun</div><div class="l2">34,47 t · 2 costs</div></div>
-      <div style="text-align:right"><div class="amt" style="color:var(--in)">4 032 990</div><span class="chip" style="height:20px;font-size:11px;background:var(--warn-bg);color:var(--warn)">No proof</span></div></div>
-    <div class="row"><div style="width:40px;text-align:center"><div style="font-size:18px;font-weight:800" class="num">7</div><div class="caps" style="font-size:10px">Sun</div></div>
-      <div class="grow"><div class="l1">Sirtu · Kandis → Minas</div><div class="l2">≈ 34 t · estimated</div></div>
-      <div style="text-align:right"><div class="amt" style="color:var(--in)">≈ 4 080 000</div><span class="chip" style="height:20px;font-size:11px;background:var(--in-bg);color:var(--in)">Settled ✓</span></div></div>
-  </div></div>
-  <p class="small" style="margin-top:8px">Données d'exemple (noms de lieux réels de la région, montants fictifs).</p>
+<!-- ============ 11 JOURNAL ============ -->
+<section id="journal">
+  <div class="sh"><span class="n">11</span><h2>Décisions du 10/12</h2></div>
+  <p class="intro">Toutes validées par Mario.</p>
+  <div class="card"><div class="body"><ul class="clean log">
+    <li><b class="d">1</b><span><b>Philosophie</b> : iOS pour le comportement et le placement, Muatku pour l'apparence (« oriente-toi bien philosophie iOS »).</span></li>
+    <li><b class="d">2</b><span><b>Fond Brume tosca #EEF5F4</b>, cartes blanches sans bord à ombre douce, titres de bloc tosca. Sable #EBE3D8 refusé ; sombre et fumé refusés.</span></li>
+    <li><b class="d">3</b><span><b>Tosca #007879</b> pour l'action et le choix, à la place du bleu iOS #0058C0.</span></li>
+    <li><b class="d">4</b><span><b>Champs Encadré</b> : nom au-dessus, case blanche, bord #C5D3D2, halo tosca au focus.</span></li>
+    <li><b class="d">5</b><span><b>Autocomplétion</b> pour les listes ouvertes à l'écriture (Cargo, Kind of place).</span></li>
+    <li><b class="d">6</b><span><b>Données</b> : pas de prix par défaut à côté d'une marchandise, aucun champ inventé.</span></li>
+    <li><b class="d">7</b><span><b>Messages</b> : titre, conseil, une ligne par élément, nombre et unité insécables.</span></li>
+    <li><b class="d">8</b><span><b>Bulles</b> : capsule de verre clair, pointe arrondie de sa couleur.</span></li>
+  </ul></div></div>
 </section>
 
-<!-- ============ 10 CARTE ============ -->
-<section id="carte">
-  <div class="sh"><span class="n">10</span><h2>La carte</h2></div>
-  <p class="intro">La carte est la vue principale. Ce qu'on y pose suit trois règles.</p>
-  <div class="grid g3">
-    <div class="card"><div class="body"><h3>1. Jamais recolorer le satellite</h3><p class="small" style="margin:0">Aucun filtre, voile ni teinte sur l'imagerie. Plan : saturation 75 %.</p></div></div>
-    <div class="card"><div class="body"><h3>2. La couleur = la vitesse</h3><p class="small" style="margin:0">Rouge, orange, vert de la route, seulement pour la traînée et la bulle de vitesse. Les arrêts restent gris chaud.</p></div></div>
-    <div class="card"><div class="body"><h3>3. Boutons en verre, accent tosca</h3><p class="small" style="margin:0">Ronds de verre clair, icône encre. Suivi = rond tosca plein (comme la prod) ; réglages allumés (Satellite, Lieux) = interrupteur tosca.</p></div></div>
-  </div>
-  <div class="card" style="margin-top:14px"><div class="body" style="padding:0">
-    <div style="position:relative;height:300px;background:#3d4a2f url('assets/sat.jpg') center/cover">
-      <svg viewBox="0 0 800 300" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path d="M40 260 C150 240 210 170 330 170 S 520 120 600 90" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="9" stroke-linecap="round"/><path d="M40 260 C150 240 210 170 330 170" fill="none" stroke="#d7263d" stroke-width="4" stroke-linecap="round"/><path d="M330 170 S 470 132 520 118" fill="none" stroke="#f29e0c" stroke-width="5.5" stroke-linecap="round"/><path d="M520 118 C560 104 580 96 600 90" fill="none" stroke="#1a9e4b" stroke-width="7" stroke-linecap="round"/></svg>
-      <div style="position:absolute;left:50%;top:8%;transform:translateX(-50%);border-radius:12px;white-space:nowrap" class="glass"><div style="padding:7px 11px;font-size:12.5px"><b>BM 0000 TE</b> · <span style="color:#14693a;font-weight:700">35 km/h</span><div class="caps" style="font-size:10px">Rumbai · Pekanbaru</div></div></div>
-      <div style="position:absolute;right:12px;bottom:14px;display:grid;gap:8px">
-        <span class="glass" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#57504a" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M5 19l2-2 M17 7l2-2"/></svg></span>
-        <span style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tosca);box-shadow:var(--sh-float)"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M3 11 21 3l-8 18-2-8z"/></svg></span>
-      </div>
-    </div>
-  </div></div>
-  <p class="small" style="margin-top:8px">Schéma : la traînée et les boutons ne sont pas à l'échelle exacte de l'app.</p>
-</section>
-
-<!-- ============ 11 AVANT / APRÈS ============ -->
-<section id="avap">
-  <div class="sh"><span class="n">11</span><h2>Avant / après, sur les vrais écrans</h2></div>
-  <p class="intro">Mêmes écrans du test, même instant. À droite, j'ai seulement remplacé à la volée les couleurs et la police d'Apple par celles de la charte : la mise en page n'a pas bougé. C'est le premier lot possible, le plus sûr. Ça ressemble encore à iOS par la mise en page : le vrai lot ajoutera les cartes blanches sans bord ; le titre reste centré.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))">
-    <div class="card"><div class="band"><span>Carte + réglages</span></div><div class="body"><div class="cmp" style="grid-template-columns:1fr 1fr">
-      <figure style="margin:0"><div class="caps" style="color:var(--danger);margin-bottom:6px">Aujourd'hui</div><img loading="lazy" src="avap/settings-before.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-      <figure style="margin:0"><div class="caps" style="color:var(--tosca);margin-bottom:6px">Avec la charte</div><img loading="lazy" src="avap/settings-after.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-    </div><p class="small" style="margin:10px 0 0">Interrupteurs, icônes, onglet actif et bouton de suivi passent au tosca.</p></div></div>
-    <div class="card"><div class="band"><span>Fiche DO</span></div><div class="body"><div class="cmp" style="grid-template-columns:1fr 1fr">
-      <figure style="margin:0"><div class="caps" style="color:var(--danger);margin-bottom:6px">Aujourd'hui</div><img loading="lazy" src="avap/do-before.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-      <figure style="margin:0"><div class="caps" style="color:var(--tosca);margin-bottom:6px">Avec la charte</div><img loading="lazy" src="avap/do-after.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-    </div><p class="small" style="margin:10px 0 0">Bouton « Edit DO » et liens en tosca, titre en Jakarta. Le titre reste centré (choix de Mario du 10/12).</p></div></div>
-    <div class="card"><div class="band"><span>Menu du profil</span></div><div class="body"><div class="cmp" style="grid-template-columns:1fr 1fr">
-      <figure style="margin:0"><div class="caps" style="color:var(--danger);margin-bottom:6px">Aujourd'hui</div><img loading="lazy" src="avap/profile-before.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-      <figure style="margin:0"><div class="caps" style="color:var(--tosca);margin-bottom:6px">Avec la charte</div><img loading="lazy" src="avap/profile-after.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-    </div><p class="small" style="margin:10px 0 0">Icônes tosca, encres brunes, police Jakarta partout.</p></div></div>
-    <div class="card"><div class="band"><span>Liste des DOs</span></div><div class="body"><div class="cmp" style="grid-template-columns:1fr 1fr">
-      <figure style="margin:0"><div class="caps" style="color:var(--danger);margin-bottom:6px">Aujourd'hui</div><img loading="lazy" src="avap/dos-before.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-      <figure style="margin:0"><div class="caps" style="color:var(--tosca);margin-bottom:6px">Avec la charte</div><img loading="lazy" src="avap/dos-after.jpg" alt="" style="width:100%;border-radius:12px;display:block;border:1px solid var(--filet)"></figure>
-    </div><p class="small" style="margin:10px 0 0">Déjà très « Muatku » (bandeau tosca) : seuls quelques détails bougent. C'est l'écran modèle pour le reste.</p></div></div>
-  </div>
-</section>
-
-<!-- ============ 12 MOUVEMENT ============ -->
-<section id="mouvement">
-  <div class="sh"><span class="n">12</span><h2>Mouvement</h2></div>
-  <p class="intro">Tout bouge, rien ne « poppe ». Deux courbes seulement, tenues partout.</p>
-  <div class="grid g2">
-    <div class="card"><div class="body"><h3>Feuille · 400 ms</h3><div class="track"><span class="ball"></span></div><p class="small" style="margin:8px 0 0">cubic-bezier(.32,.72,0,1) — feuilles, panneau, barre d'onglets.</p></div></div>
-    <div class="card"><div class="body"><h3>Réponse · 160–220 ms</h3><div class="track q"><span class="ball"></span></div><p class="small" style="margin:8px 0 0">cubic-bezier(.22,1,.36,1) — bouton enfoncé (×0,94), pastille, menus.</p></div></div>
-  </div>
-  <p class="small" style="margin-top:10px">Ce qui suit des données (camion en direct, compteur) dure l'écart réel entre deux mises à jour, jamais une durée fixe.</p>
-</section>
-
-<!-- ============ 13 TON ============ -->
-<section id="ton">
-  <div class="sh"><span class="n">13</span><h2>Ton et langue</h2></div>
-  <div class="grid g3">
-    <div class="card"><div class="body"><h3>Deux langues</h3><p class="small" style="margin:0">Anglais et indonésien, toujours les deux. Jamais de français dans l'app ni dans les URL.</p></div></div>
-    <div class="card"><div class="body"><h3>Les mots du terrain</h3><p class="small" style="margin:0">DO, Muat, Bongkar, Sirtu, Ritase : on garde les mots de l'équipe, sans les traduire en jargon.</p></div></div>
-    <div class="card"><div class="body"><h3>Court et concret</h3><p class="small" style="margin:0">« No proof yet », « Parked for 15h 40m ». Pas de «&nbsp;Oops&nbsp;», pas d'emoji, pas de prénom en dur.</p></div></div>
-  </div>
-</section>
-
-<!-- ============ 14 FICHIERS ============ -->
+<!-- ============ 12 FICHIERS ============ -->
 <section id="fichiers">
-  <div class="sh"><span class="n">14</span><h2>Fichiers de la charte</h2></div>
+  <div class="sh"><span class="n">12</span><h2>Fichiers</h2></div>
   <div class="card files"><div class="body" style="padding:0">
+    <a class="file" href="charte-muatku-v2.pdf"><span class="ext">PDF</span><span><b>charte-muatku-v2.pdf</b><br><span class="small">Cette charte en PDF, une longue page au format téléphone</span></span></a>
     <a class="file" href="DESIGN.md"><span class="ext">MD</span><span><b>DESIGN.md</b><br><span class="small">Les valeurs de la charte, lisibles par le code et par les agents</span></span></a>
-    <a class="file" href="muatku-tokens.css"><span class="ext">CSS</span><span><b>muatku-tokens.css</b><br><span class="small">Les mêmes valeurs en bloc @theme (Tailwind v4), comme le code de l'app</span></span></a>
+    <a class="file" href="muatku-tokens.css"><span class="ext">CSS</span><span><b>muatku-tokens.css</b><br><span class="small">Les mêmes valeurs en @theme (Tailwind v4), avec les jetons field-*, combobox-*, tip-*</span></span></a>
     <a class="file" href="assets/logo-tile.svg" download><span class="ext">SVG</span><span><b>logo-tile.svg</b> · <b>logo-tile-white.svg</b> · <b>logo-horizontal.svg</b><br><span class="small">Logo en vectoriel</span></span></a>
-    <a class="file" href="charte-muatku-v1.pdf"><span class="ext">PDF</span><span><b>charte-muatku-v1.pdf</b><br><span class="small">La charte en PDF, une longue page au format téléphone</span></span></a>
+    <a class="file" href="fiche-do/blocs.html"><span class="ext">HTML</span><span><b>Fiche DO, blocs</b><br><span class="small">Page de travail : la proposition Brume retenue (choix 2)</span></span></a>
+    <a class="file" href="charte-muatku-v1.pdf"><span class="ext">PDF</span><span><b>charte-muatku-v1.pdf</b><br><span class="small">Archive : version du matin (sable), remplacée par celle-ci</span></span></a>
   </div></div>
 </section>
 
 </main>
-<footer><div class="wrap">Charte Muatku v1 · décembre 2026 · proposition, rien n'est encore appliqué dans l'app.<br>Imagerie satellite des exemples © Esri, Maxar. Police Plus Jakarta Sans © Tokotype, licence OFL.</div></footer>
+<footer><div class="wrap">Charte Muatku v2 · 10 décembre 2026.<br>Imagerie satellite des exemples © Esri, Maxar. Police Plus Jakarta Sans © Tokotype, licence OFL.</div></footer>
 
 </body>
 </html>
