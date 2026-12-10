@@ -263,14 +263,14 @@ sans fond teinté. Pictos Muat / Bongkar = seul dessin, jamais simplifié. Arrê
 
 Voir les jetons `components`. Bouton principal tosca plein ; secondaire tosca pâle ; discret blanc à bord ; danger
 blanc à texte rouge. Contrôle segmenté : rail sable #EBE3D8, pastille blanche, choix en encre gras. Barre d'onglets :
-capsule de verre, pastille active tosca pâle, icône et mot tosca foncé. Feuille : titre à gauche 17/800, rond ✕
+capsule de verre, pastille active tosca pâle, icône et mot tosca foncé. Feuille : titre CENTRÉ 17/800 (choix de Mario 10/12), rond ✕
 sable, groupes à bande sable, bouton principal tosca en bas. Poignée en encre 0,30.
 
 ## Do's and Don'ts
 
 - Do : garder les gestes et l'ergonomie d'iOS (crans, glisser, vibrations, menus contextuels).
 - Do : tosca pour toute action, encres brunes pour tout texte.
-- Don't : bleu système, gris système, fond #F2F2F7, police système Apple, titres centrés façon Réglages.
+- Don't : bleu système, gris système, fond #F2F2F7, police système Apple.
 - Don't : recolorer l'imagerie satellite ; rouge ou « ! » sur un arrêt ; emoji ; prénom en dur.
 - Don't : pastille décorative sans information ; cartes identiques empilées.
 
