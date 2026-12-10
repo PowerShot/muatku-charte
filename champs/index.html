@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Champs de saisie · 4 propositions · Charte Muatku</title>
+<link rel="icon" href="../assets/logo-tile.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#007879;--t8:#004f51;--tint:#d6f2ef;--mist:#eef5f4;--line:#dfe6e6;--ink:#1d2424;--ink3:#5f6a6a;--sh:0 1px 2px rgb(0 40 40/.06),0 8px 20px -10px rgb(0 40 40/.22)}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#dfe7e6;-webkit-font-smoothing:antialiased}
+.top{position:sticky;top:0;z-index:9;background:rgb(255 255 255/.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px 12px}
+.top h1{font-size:17px;font-weight:800;margin:0 0 2px}.top p{margin:0 0 10px;font-size:12.5px;color:var(--ink3);font-weight:600}.top a{color:var(--t)}
+.pick{display:flex;background:#e9eeee;border-radius:12px;padding:3px;max-width:520px}
+.pick button{flex:1;height:40px;border:0;background:none;font:700 14px "Plus Jakarta Sans";color:#4a5454;border-radius:10px}
+.pick button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgb(0 0 0/.1),0 3px 8px -3px rgb(0 0 0/.16)}
+.desc{max-width:520px;font-size:13px;color:#4a5454;margin:10px 0 0;min-height:36px}
+.stage{display:flex;gap:22px;justify-content:center;padding:18px 10px 60px;flex-wrap:wrap}
+.col{width:390px;flex:none}.col h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--t);margin:0 0 8px 4px}
+@media (max-width:860px){.col{display:none}.col.show{display:block}}@media (min-width:861px){.pick,.desc{display:none}}@media (max-width:400px){.col{width:100%}}
+.phone{border-radius:30px;overflow:hidden;background:#3d4a2f url('../assets/sat.jpg') center/cover;padding-top:120px;box-shadow:0 18px 40px -20px rgb(0 40 40/.55)}
+.sheet{background:var(--mist);border-radius:26px 26px 0 0;position:relative;padding:22px 16px 28px}
+.grab{position:absolute;left:50%;top:7px;width:36px;height:5px;border-radius:9px;transform:translateX(-50%);background:rgb(29 36 36/.28)}
+.hd{text-align:center;position:relative;margin-bottom:14px}.hd b{display:block;font-size:17px;font-weight:800}.hd span{font-size:12.5px;color:var(--ink3);font-weight:600}
+.x{position:absolute;right:0;top:-2px;width:32px;height:32px;border-radius:50%;background:#dfe9e8;display:grid;place-items:center;font-weight:800;color:#4a5454}
+.save{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--t);color:#fff;font-weight:800;font-size:15.5px;margin-top:16px}
+.hint{font-size:12.5px;color:var(--ink3);font-weight:600;margin:6px 2px 0}
+.unit{color:var(--ink3);font-weight:700}
+input,textarea{font:600 16px "Plus Jakarta Sans",sans-serif;color:var(--ink);border:0;outline:0;background:none;width:100%;padding:0;min-width:0}
+input::placeholder,textarea::placeholder{color:#8a9494;font-weight:500}
+textarea{resize:none;height:64px}
+.caret{display:inline-block;width:2px;height:19px;background:var(--t);vertical-align:-3px;margin-left:1px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+
+/* 1 encadré */
+.f1 .fl{margin-bottom:12px}.f1 label{display:block;font-size:13px;font-weight:800;color:var(--ink);margin:0 2px 6px}
+.f1 .box{display:flex;align-items:center;gap:8px;height:50px;background:#fff;border:1.5px solid #c5d3d2;border-radius:13px;padding:0 14px}
+.f1 .box.ta{height:auto;padding:12px 14px;align-items:flex-start}
+.f1 .box.focus{border-color:var(--t);box-shadow:0 0 0 4px rgb(0 120 121/.16)}
+/* 2 rempli */
+.f2 .card{background:#fff;border-radius:18px;box-shadow:var(--sh);padding:14px}
+.f2 .fl{margin-bottom:12px}.f2 .fl:last-child{margin-bottom:0}.f2 label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t);margin:0 2px 6px}
+.f2 .box{display:flex;align-items:center;gap:8px;height:48px;background:#eef3f3;border-radius:12px;padding:0 14px;border-bottom:2px solid #b9cbca}
+.f2 .box.ta{height:auto;padding:12px 14px;align-items:flex-start}
+.f2 .box.focus{background:#e3f2f0;border-bottom-color:var(--t)}
+/* 3 libellé flottant */
+.f3 .fl{position:relative;margin-bottom:12px}
+.f3 .box{display:flex;align-items:flex-end;gap:8px;height:58px;background:#fff;border:1.5px solid #c5d3d2;border-radius:14px;padding:0 14px 9px;position:relative}
+.f3 .box label{position:absolute;left:14px;top:8px;font-size:12px;font-weight:700;color:var(--ink3)}
+.f3 .box.ta{height:auto;padding:28px 14px 10px;align-items:flex-start}
+.f3 .box.focus{border-color:var(--t);box-shadow:0 0 0 4px rgb(0 120 121/.16)}.f3 .box.focus label{color:var(--t)}
+/* 4 liste + champ visible */
+.f4 .card{background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.f4 .row{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 16px;border-top:1px solid #e6eaea;min-height:62px}.f4 .row:first-child{border-top:0}
+.f4 .row label{flex:none;width:96px;font-weight:700;font-size:14.5px}
+.f4 .box{flex:1;display:flex;align-items:center;gap:6px;height:44px;background:#f2f6f6;border:1.5px dashed #b9cbca;border-radius:11px;padding:0 12px}
+.f4 .box.focus{border-style:solid;border-color:var(--t);background:#fff;box-shadow:0 0 0 4px rgb(0 120 121/.14)}
+.f4 .pen{flex:none;width:16px;height:16px;color:var(--t)}
+.f4 .ta-wrap{margin-top:14px}.f4 .ta-wrap label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--t);margin:0 4px 6px}
+.f4 .box.ta{height:auto;padding:12px;align-items:flex-start;background:#fff}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Champs de saisie · 4 propositions</h1>
+  <p>Même feuille « Vehicle », mêmes données. Le champ « Max load » est montré en cours de saisie (curseur). Titre centré. <a href="../">← Charte</a></p>
+  <div class="pick" role="tablist"><button class="on" data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button></div>
+  <p class="desc" id="desc"></p>
+</div>
+<template id="head"><span class="grab"></span><div class="hd"><b>Vehicle</b><span>Plate, max load</span><span class="x">✕</span></div></template>
+<template id="pen"><svg class="pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></template>
+<div class="stage">
+
+<div class="col show" data-k="1" data-d="1 · Encadré — libellé au-dessus, champ blanc à bord net, comme un vrai formulaire. Le champ en cours de saisie s'entoure d'un halo tosca.">
+<h2>1 · Encadré</h2>
+<div class="phone"><div class="sheet f1"><div data-h></div>
+  <div class="fl"><label>Plate</label><div class="box"><input value="BM 0000 TE"></div></div>
+  <div class="fl"><label>Name</label><div class="box"><input value="Truck"></div></div>
+  <div class="fl"><label>Max load</label><div class="box focus"><span style="flex:1;font-weight:600;font-size:16px">34<span class="caret"></span></span><span class="unit">t</span></div><p class="hint">Used as the theoretical load (≈) of every DO until the unloaded weight is entered.</p></div>
+  <div class="fl"><label>Notes</label><div class="box ta"><textarea placeholder="Anything to remember about this truck"></textarea></div></div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
+<div class="col" data-k="2" data-d="2 · Rempli — les champs sont des cases grisées-tosca avec un trait en bas, regroupées dans une carte blanche (Brume). Le champ actif s'éclaire et son trait passe en tosca.">
+<h2>2 · Rempli</h2>
+<div class="phone"><div class="sheet f2"><div data-h></div>
+  <div class="card">
+    <div class="fl"><label>Plate</label><div class="box"><input value="BM 0000 TE"></div></div>
+    <div class="fl"><label>Name</label><div class="box"><input value="Truck"></div></div>
+    <div class="fl"><label>Max load</label><div class="box focus"><span style="flex:1;font-weight:600;font-size:16px">34<span class="caret"></span></span><span class="unit">t</span></div><p class="hint">Theoretical load (≈) of every DO until the unloaded weight is entered.</p></div>
+    <div class="fl"><label>Notes</label><div class="box ta"><textarea placeholder="Anything to remember about this truck"></textarea></div></div>
+  </div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
+<div class="col" data-k="3" data-d="3 · Libellé dans le champ — chaque champ est une case blanche bordée, le libellé en petit en haut DANS la case, la valeur en dessous. Compact et sans ambiguïté.">
+<h2>3 · Libellé dans le champ</h2>
+<div class="phone"><div class="sheet f3"><div data-h></div>
+  <div class="fl"><div class="box"><label>Plate</label><input value="BM 0000 TE"></div></div>
+  <div class="fl"><div class="box"><label>Name</label><input value="Truck"></div></div>
+  <div class="fl"><div class="box focus"><label>Max load</label><span style="flex:1;font-weight:600;font-size:16px">34<span class="caret"></span></span><span class="unit">t</span></div><p class="hint">Theoretical load (≈) of every DO until the unloaded weight is entered.</p></div>
+  <div class="fl"><div class="box ta"><label>Notes</label><textarea placeholder="Anything to remember about this truck"></textarea></div></div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
+<div class="col" data-k="4" data-d="4 · Liste + case — garde la liste d'aujourd'hui (libellé à gauche), mais la valeur est dans une case pointillée avec un crayon tosca : on voit qu'on peut écrire. La case devient pleine au toucher.">
+<h2>4 · Liste + case</h2>
+<div class="phone"><div class="sheet f4"><div data-h></div>
+  <div class="card">
+    <div class="row"><label>Plate</label><div class="box"><input value="BM 0000 TE"><span data-p></span></div></div>
+    <div class="row"><label>Name</label><div class="box"><input value="Truck"><span data-p></span></div></div>
+    <div class="row"><label>Max load</label><div class="box focus"><span style="flex:1;font-weight:600;font-size:16px">34<span class="caret"></span></span><span class="unit">t</span></div></div>
+  </div>
+  <p class="hint" style="margin:8px 4px 0">Theoretical load (≈) of every DO until the unloaded weight is entered.</p>
+  <div class="ta-wrap"><label>Notes</label><div class="box ta" style="display:flex;border:1.5px dashed #b9cbca;border-radius:13px"><textarea placeholder="Anything to remember about this truck"></textarea></div></div>
+  <div class="save">Save vehicle</div>
+</div></div></div>
+
+</div>
+<script>
+document.querySelectorAll('[data-h]').forEach(e=>e.outerHTML=document.getElementById('head').innerHTML);
+document.querySelectorAll('[data-p]').forEach(e=>e.outerHTML=document.getElementById('pen').innerHTML);
+const cols=[...document.querySelectorAll('.col')],btns=[...document.querySelectorAll('.pick button')],desc=document.getElementById('desc');
+function pick(k){cols.forEach(c=>c.classList.toggle('show',c.dataset.k===k));btns.forEach(b=>b.classList.toggle('on',b.dataset.k===k));desc.textContent=cols.find(c=>c.dataset.k===k).dataset.d;history.replaceState(null,'','#'+k)}
+btns.forEach(b=>b.onclick=()=>pick(b.dataset.k));
+pick(/^#[1-4]$/.test(location.hash)?location.hash.slice(1):'1');
+</script>
+</body>
+</html>
