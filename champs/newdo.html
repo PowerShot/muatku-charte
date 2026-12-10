@@ -35,19 +35,23 @@ body{margin:0;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:v
 .save{display:flex;align-items:center;justify-content:center;height:50px;border-radius:14px;background:var(--t);color:#fff;font-weight:800;font-size:15.5px}
 .caret{display:inline-block;width:2px;height:19px;background:var(--t);vertical-align:-3px;margin-left:1px;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
 .fade{position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(rgb(238 245 244/0),var(--mist) 70%);display:flex;align-items:flex-end;padding:0 16px 30px}
+.ac{position:relative}.dd{background:#fff;border-radius:13px;box-shadow:0 10px 28px -8px rgb(0 40 40/.35),0 0 0 1px #d4dfde;margin-top:6px;overflow:hidden}
+.dd .it{display:flex;justify-content:space-between;align-items:center;min-height:46px;padding:0 14px;border-top:1px solid #edf1f1;font-size:15.5px;font-weight:600}.dd .it:first-child{border-top:0}
+.dd .it span{font-size:12.5px;color:var(--ink3)}.dd .it.on{background:#e3f2f0}.dd .it.add{color:var(--t);font-weight:800}
 </style>
 </head>
 <body>
 <div class="top"><h1>New DO · style 1 « Encadré »</h1><p>Mêmes champs, dans le même ordre que l'app aujourd'hui, avec les données du DO-20261125-01 du test. Fond Brume, titre centré. À gauche ce qu'on voit à l'ouverture, à droite toute la feuille dépliée. <a href="./#1">← Champs</a> · <a href="../">Charte</a></p></div>
 <div class="stage">
 <template id="form">
-  <span class="grab"></span><div class="hd"><b>New DO</b><span>Wed 25 Nov · Sirtu</span><span class="x">✕</span></div>
-  <div class="fl"><label>Cargo</label><div class="chips"><span class="on">✓ Sirtu</span><span>Batu</span><span>Batu bara</span><span>Pasir</span><span>+ Other</span></div></div>
+  <span class="grab"></span><div class="hd"><b>New DO</b><span>Wed 25 Nov</span><span class="x">✕</span></div>
+  <div class="fl ac"><label>Cargo</label><div class="box focus"><span style="flex:1">Ba<span class="caret"></span></span><span style="color:var(--ink3);font-weight:800">⌄</span></div>
+    <div class="dd"><div class="it on"><b>Ba</b>tu bara<span>167.000 / t</span></div><div class="it"><b>Ba</b>tu<span>—</span></div><div class="it add">+ Add « Ba » as new cargo</div></div></div>
   <div class="fl"><label>Client</label><div class="box">Budi Santoso</div></div>
   <div class="fl"><label>DO date</label><div class="box">Wed 25 Nov 2026</div></div>
   <div class="fl"><label>Trip <em>optional</em></label><div class="row2"><div class="box">Sungai Pinang</div><div class="box">Lintas Timur</div></div></div>
   <div class="fl"><label>Unit</label><div class="seg"><span class="on">t</span><span>m³</span></div></div>
-  <div class="fl"><label>Final unloaded volume (t)</label><div class="box focus"><span style="flex:1">32.98<span class="caret"></span></span><span class="unit">t</span></div><p class="hint">Billed on this weight. Until it is entered, the truck's max load (≈ 34 t) is used.</p></div>
+  <div class="fl"><label>Final unloaded volume (t)</label><div class="box"><span style="flex:1">32.98</span><span class="unit">t</span></div><p class="hint">Billed on this weight. Until it is entered, the truck's max load (≈ 34 t) is used.</p></div>
   <div class="fl"><label>Loaded volume (t) <em>optional</em></label><div class="box"><span style="flex:1">33.69</span><span class="unit">t</span></div></div>
   <div class="fl"><label>DO number <em>optional</em></label><div class="box">DO-20261125-01</div></div>
   <div class="fl"><label>Price per t</label><div class="box"><span style="flex:1">120.000</span><span class="unit">Rp</span></div></div>
