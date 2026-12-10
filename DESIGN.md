@@ -19,11 +19,11 @@ colors:
   border: "#c9bfb2"
   ink: "#211b16"
   ink-2: "#57504a"
-  ink-3: "#5c5650"
+  ink-3: "#6b625a"
   money-in: "#1f7a3d"
   money-in-bg: "#e5f4ea"
   money-out: "#8a3f14"
-  margin: "#007879"
+  margin: "#211b16"
   todo: "#8f520c"
   todo-bg: "#fbf0db"
   empty-run: "#85461b"
@@ -153,7 +153,7 @@ components:
   tab-active:
     backgroundColor: "{colors.tint}"
     textColor: "{colors.on-tint}"
-    rounded: 26px
+    rounded: "{rounded.full}"
   chip-todo:
     backgroundColor: "{colors.todo-bg}"
     textColor: "{colors.todo}"
@@ -229,8 +229,8 @@ dessins du métier. App pro, dense, lisible d'un coup d'œil, utilisable au pouc
 - **Tosca (#007879)** : la seule couleur d'action. Bouton principal (un seul par écran), onglet actif, liens,
   interrupteurs allumés, suivi du camion. Remplace le bleu iOS #0058c0 partout.
 - **Sable (#F6F3EF) et blanc** : fond de page et surfaces. Aucun contenu posé à même le sable, sauf les titres de page.
-- **Encres brunes (#211B16, #57504A, #5C5650)** : texte. Remplacent #1C1C1E, rgb(60 60 67) et #8E8E93.
-- **Une couleur par type d'info** : argent qui entre #1F7A3D, argent qui sort #8A3F14 (jamais rouge), marge tosca,
+- **Encres brunes (#211B16, #57504A, #5C5650)** : texte. Remplacent #1C1C1E et rgb(60 60 67) ; #8E8E93 devient le gris chaud #7A7068.
+- **Une couleur par type d'info** : argent qui entre #1F7A3D, argent qui sort #8A3F14 (jamais rouge), marge en encre gras sur bloc sombre (le tosca reste pour l'action),
   à faire #8F520C sur #FBF0DB, trajet à vide #85461B, suppression #B3261E (seul rouge de l'interface).
 - **Carte** : vitesse rouge #D7263D / orange #F29E0C / vert #1A9E4B, uniquement traînée et bulle de vitesse.
   États du camion : En route = vert route #1A9E4B, Idle #776B9C, moteur coupé gris chaud #7A7068.
@@ -255,7 +255,7 @@ flotte sur la carte ; jamais de verre sur du verre, jamais de verre sombre.
 
 ## Shapes
 
-Rayons : 8 pastilles, 12 lignes et champs, 14 boutons, 16 cartes, 22 feuilles et capsules. Coins concentriques.
+Rayons : 8 pastilles, 12 lignes et champs, 14 boutons, 16 cartes, 22 feuilles et capsules ; onglet actif = rayon plein. Coins concentriques.
 Cartes blanches à bord #C9BFB2 1,5 px et bande d'en-tête #EBE3D8. Pictogrammes trait 1,5 px, bouts arrondis,
 sans fond teinté. Pictos Muat / Bongkar = seul dessin, jamais simplifié. Arrêt = octogone gris chaud.
 
