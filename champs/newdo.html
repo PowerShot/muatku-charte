@@ -45,8 +45,7 @@ body{margin:0;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:v
 <div class="stage">
 <template id="form">
   <span class="grab"></span><div class="hd"><b>New DO</b><span>Wed 25 Nov</span><span class="x">✕</span></div>
-  <div class="fl ac"><label>Cargo</label><div class="box focus"><span style="flex:1">Ba<span class="caret"></span></span><span style="color:var(--ink3);font-weight:800">⌄</span></div>
-    <div class="dd"><div class="it on"><i style="font-style:normal"><b>Ba</b>tu bara</i><span>167.000 / t</span></div><div class="it"><i style="font-style:normal"><b>Ba</b>tu</i><span></span></div><div class="it add">+ Add « Ba » as new cargo</div></div></div>
+  <div data-cargo></div></div>
   <div class="fl"><label>Client</label><div class="box">Budi Santoso</div></div>
   <div class="fl"><label>DO date</label><div class="box">Wed 25 Nov 2026</div></div>
   <div class="fl"><label>Trip <em>optional</em></label><div class="row2"><div class="box">Sungai Pinang</div><div class="box">Lintas Timur</div></div></div>
@@ -59,11 +58,14 @@ body{margin:0;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:v
   <div class="fl"><label>Proof of transfer (photo or PDF) <em>optional</em></label><div class="drop">+ Add photo or PDF</div></div>
   <div class="save">Save DO</div>
 </template>
-<div class="col"><h2>À l'ouverture (écran iPhone)</h2><div class="phone screen"><div class="sheet" data-f style="overflow:hidden"></div></div></div>
-<div class="col"><h2>Toute la feuille</h2><div class="phone"><div class="sheet" data-f></div></div></div>
+<div class="col"><h2>Toucher le champ Cargo : toute la liste</h2><div class="phone screen"><div class="sheet" data-f style="overflow:hidden"></div></div></div>
+<div class="col"><h2>Taper « Ba » : liste filtrée · feuille entière</h2><div class="phone"><div class="sheet" data-f></div></div></div>
 </div>
 <script>
-const f=document.getElementById('form').innerHTML;document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=f);
+const TAP=`<div class="fl ac"><label>Cargo</label><div class="box focus"><span style="flex:1" class="ph">Type or pick<span class="caret"></span></span><span style="color:var(--ink3);font-weight:800">⌄</span></div>
+    <div class="dd"><div class="it on"><i style="font-style:normal">Sirtu</i><span>last used</span></div><div class="it"><i style="font-style:normal">Batu bara</i></div><div class="it"><i style="font-style:normal">Batu</i></div><div class="it"><i style="font-style:normal">Pasir</i></div><div class="it"><i style="font-style:normal">Tanah timbun</i></div><div class="it add">+ New cargo</div></div></div>`,TYP=`<div class="fl ac"><label>Cargo</label><div class="box focus"><span style="flex:1">Ba<span class="caret"></span></span><span style="color:var(--ink3);font-weight:800">⌄</span></div>
+    <div class="dd"><div class="it on"><i style="font-style:normal"><b>Ba</b>tu bara</i></div><div class="it"><i style="font-style:normal"><b>Ba</b>tu</i></div><div class="it add">+ Add « Ba » as new cargo</div></div></div>`;
+const f=document.getElementById('form').innerHTML;document.querySelectorAll('[data-f]').forEach((e,i)=>{e.innerHTML=f;e.querySelector('[data-cargo]').outerHTML=i===0?TAP:TYP});
 const s=document.querySelector('.phone.screen .sheet');const sv=s.querySelector('.save');sv.remove();const fd=document.createElement('div');fd.className='fade';fd.appendChild(sv);fd.firstChild.style.flex='1';s.appendChild(fd);
 </script>
 </body>
