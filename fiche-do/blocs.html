@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Fiche DO · blocs sans sable · Charte Muatku</title>
+<link rel="icon" href="../assets/logo-tile.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tosca:#007879;--t700:#006264;--t800:#004f51;--t900:#003b3d;--tint:#d6f2ef;--mist:#eef5f4;--line:#e6eaea;--ink:#1d2424;--ink2:#4a5454;--ink3:#5f6a6a;--in:#1f7a3d;--inbg:#e5f4ea;--out:#9a4a17;--outbg:#fbece2;--warn:#8f520c;--warnbg:#fbf0db;--muat:#007879;--bongkar:#9a4a17;--sh:0 1px 2px rgb(0 40 40/.06),0 8px 20px -10px rgb(0 40 40/.22)}
+*{box-sizing:border-box}
+body{margin:0;font:500 15px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#dfe7e6;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:9;background:rgb(255 255 255/.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px 14px 12px}
+.top h1{font-size:17px;font-weight:800;margin:0 0 2px}
+.top p{margin:0 0 10px;font-size:12.5px;color:var(--ink3);font-weight:600}
+.top a{color:var(--tosca)}
+.pick{display:flex;background:#e9eeee;border-radius:12px;padding:3px;max-width:520px}
+.pick button{flex:1;height:40px;border:0;background:none;font:700 14px "Plus Jakarta Sans";color:var(--ink2);border-radius:10px}
+.pick button.on{background:#fff;color:var(--ink);font-weight:800;box-shadow:0 1px 2px rgb(0 0 0/.1),0 3px 8px -3px rgb(0 0 0/.16)}
+.desc{max-width:520px;font-size:13px;color:var(--ink2);margin:10px 0 0;min-height:36px}
+.stage{display:flex;gap:22px;justify-content:center;padding:18px 10px 60px;flex-wrap:wrap}
+.col{width:390px;flex:none}
+.col h2{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tosca);margin:0 0 8px 4px}
+@media (max-width:860px){.col{display:none}.col.show{display:block}}
+@media (min-width:861px){.pick,.desc{display:none}}
+@media (max-width:400px){.col{width:100%}}
+.sheet{border-radius:26px;overflow:hidden;box-shadow:0 18px 40px -20px rgb(0 40 40/.55);position:relative}
+.grab{position:absolute;left:50%;top:6px;width:36px;height:5px;border-radius:9px;transform:translateX(-50%);background:rgb(255 255 255/.55)}
+.head{background:linear-gradient(150deg,#007273,#00474a);color:#fff;padding:20px 16px 16px}
+.rb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;font:800 15px "Plus Jakarta Sans";background:rgb(255 255 255/.16);color:#fff}
+.caps{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.unit{font-size:.62em;font-weight:700;opacity:.75;margin-left:2px}
+.grow{flex:1;min-width:0}
+.l1{font-weight:700;font-size:14.5px}
+.l2{font-size:12.5px;color:var(--ink3);font-weight:600;margin-top:2px}
+.link{color:var(--tosca);font-weight:800;font-size:14px}
+.chip{display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:99px;font-size:12px;font-weight:800}
+.btn{display:flex;align-items:center;justify-content:center;height:48px;border-radius:14px;border:0;font:800 15.5px "Plus Jakarta Sans";width:100%;background:var(--tosca);color:#fff}
+.ic{width:20px;height:20px;flex:none}
+.pin{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none}
+.row{display:flex;gap:12px;align-items:center;padding:12px 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Fiche DO · blocs sans sable</h1>
+  <p>Seuls les blocs Trip / Costs / Payment changent. Bandeau du haut identique. <a href="./">← 4 fiches</a> · <a href="../">Charte</a></p>
+  <div class="pick" role="tablist"><button class="on" data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button></div>
+  <p class="desc" id="desc"></p>
+</div>
+<template id="hd">
+  <span class="grab"></span>
+  <div class="head">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="grow"><div style="font-size:12px;font-weight:700;color:#bfe9e4">Wed 25 Nov · Sirtu</div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15">Budi Santoso</div></div>
+      <button class="rb">⋯</button><button class="rb">✕</button>
+    </div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-top:14px">
+      <div><div class="caps" style="color:#bfe9e4;font-size:10.5px">Value</div><div class="num" style="font-size:28px;font-weight:800;letter-spacing:-.02em">3.957.600<span class="unit">Rp</span></div></div>
+      <div style="text-align:right"><div class="caps" style="color:#bfe9e4;font-size:10.5px">Unloaded</div><div class="num" style="font-size:20px;font-weight:800">32.98<span class="unit">t</span></div></div>
+    </div>
+  </div>
+</template>
+<template id="muat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h13v6H3Z M15 12h3.6l2.9 3.2V16H15 M4 10l3-3.5 2 1.5 2.5-2.5 2.5 4.5 M7 1.8l2.4 2.2 2.4-2.2 M7.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></template>
+<template id="bong"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 15.5 13.2 9.1 10 5.3 2.3 11.7Z M15 12h3.6l2.9 3.2V16H5.5 M1 21.6c.5-2.6 3.6-3.4 4.6 0Z M11.2 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z M19.7 18.7a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0Z"/></svg></template>
+<template id="fuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16 M3 21h12 M7 8h4 M14 9h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V8l-3-3"/></svg></template>
+<template id="wal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13v4 M3 7v11a2 2 0 0 0 2 2h15V9H5a2 2 0 0 1-2-2Z M16 14.5h.01"/></svg></template>
+
+<div class="stage">
+
+<!-- 1 · BLANC NET -->
+<div class="col show" data-k="1" data-d="1 · Blanc net — plus de cartes ni de bandes : tout sur blanc, chaque section ouverte par un titre tosca gras et son total, lignes séparées par un filet fin. Le plus calme.">
+<h2>1 · Blanc net</h2>
+<div class="sheet" style="background:#fff"><div data-hd></div>
+  <div style="padding:6px 16px 0">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px"><span style="font-size:17px;font-weight:800;color:var(--tosca)">Trip</span><span class="num l2" style="font-weight:800">117.2 km</span></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--muat)" data-i="muat"></span><div class="grow"><div class="l1">Sungai Pinang</div><div class="l2">Loaded 06:41 – 07:26</div></div><b class="num">33.69 t</b></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--bongkar)" data-i="bong"></span><div class="grow"><div class="l1">Lokasi bongkar Lintas Timur</div><div class="l2">Unloaded 10:39 – 11:09</div></div><b class="num">32.98 t</b></div>
+    <div style="display:flex;gap:20px;padding:12px 0"><span class="link">Show on map</span><span class="link">Change</span><span class="grow"></span><span class="l2" style="margin:0;font-size:14px">Unlink</span></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px"><span style="font-size:17px;font-weight:800;color:var(--tosca)">Costs</span><b class="num" style="color:var(--out)">−2.314.500</b></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--ink2)" data-i="fuel"></span><div class="grow"><div class="l1">Fuel · 61 L</div><div class="l2">SPBU Panam · 13:34</div></div><b class="num" style="color:var(--out)">−414.500</b></div>
+    <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--ink2)" data-i="wal"></span><div class="grow"><div class="l1">Trip allowance</div><div class="l2">Transfer to driver · 15:45</div></div><b class="num" style="color:var(--out)">−1.900.000</b></div>
+    <div style="padding:12px 0"><span class="link">+ Add cost</span></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px"><span style="font-size:17px;font-weight:800;color:var(--tosca)">Payment</span><span class="chip" style="background:var(--warnbg);color:var(--warn)">No proof</span></div>
+    <div class="row"><div class="grow"><div class="l1">Nothing received yet</div><div class="l2">Remaining Rp 3.957.600</div></div><span class="link">+ Received</span></div>
+  </div>
+  <div style="padding:10px 16px 26px"><button class="btn">Edit DO</button></div>
+</div></div>
+
+<!-- 2 · BRUME TOSCA -->
+<div class="col" data-k="2" data-d="2 · Brume tosca — le fond sable devient un voile tosca très pâle (la couleur de la marque, pas du beige). Cartes blanches sans bord, ombre douce, titre de section dans la carte.">
+<h2>2 · Brume tosca</h2>
+<div class="sheet" style="background:var(--mist)"><div data-hd></div>
+  <div style="padding:14px;display:grid;gap:12px">
+    <div style="background:#fff;border-radius:18px;box-shadow:var(--sh);padding:4px 14px">
+      <div style="display:flex;justify-content:space-between;padding:12px 0 2px"><span class="caps" style="color:var(--tosca)">Trip</span><span class="num caps" style="color:var(--ink2)">117.2 km</span></div>
+      <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--muat)" data-i="muat"></span><div class="grow"><div class="l1">Sungai Pinang</div><div class="l2">Loaded 06:41 – 07:26 · 33.69 t</div></div></div>
+      <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--bongkar)" data-i="bong"></span><div class="grow"><div class="l1">Lokasi bongkar Lintas Timur</div><div class="l2">Unloaded 10:39 – 11:09 · 32.98 t</div></div></div>
+      <div style="display:flex;gap:20px;padding:12px 0"><span class="link">Show on map</span><span class="link">Change</span><span class="grow"></span><span class="l2" style="margin:0;font-size:14px">Unlink</span></div>
+    </div>
+    <div style="background:#fff;border-radius:18px;box-shadow:var(--sh);padding:4px 14px">
+      <div style="display:flex;justify-content:space-between;padding:12px 0 2px"><span class="caps" style="color:var(--tosca)">Costs · 2</span><b class="num" style="color:var(--out);font-size:13px">−2.314.500</b></div>
+      <div class="row" style="border-bottom:1px solid var(--line)"><div class="grow"><div class="l1">Fuel · 61 L</div><div class="l2">SPBU Panam · 13:34</div></div><b class="num" style="color:var(--out)">−414.500</b></div>
+      <div class="row" style="border-bottom:1px solid var(--line)"><div class="grow"><div class="l1">Trip allowance</div><div class="l2">Transfer to driver · 15:45</div></div><b class="num" style="color:var(--out)">−1.900.000</b></div>
+      <div style="padding:12px 0"><span class="link">+ Add cost</span></div>
+    </div>
+    <div style="background:#fff;border-radius:18px;box-shadow:var(--sh);padding:4px 14px">
+      <div style="padding:12px 0 2px"><span class="caps" style="color:var(--tosca)">Payment</span></div>
+      <div class="row"><div class="grow"><div class="l1">Nothing received yet</div><div class="l2">Remaining Rp 3.957.600</div></div><span class="chip" style="background:var(--warnbg);color:var(--warn)">No proof</span></div>
+    </div>
+  </div>
+  <div style="padding:0 14px 26px"><button class="btn">Edit DO</button></div>
+</div></div>
+
+<!-- 3 · FRISE -->
+<div class="col" data-k="3" data-d="3 · Frise — le trajet se lit comme un trajet : Muat en haut, Bongkar en bas, reliés par un trait, km et tonnes perdues sur le trait. Coûts avec pastilles colorées, paiement en barre reçu / facturé.">
+<h2>3 · Frise</h2>
+<div class="sheet" style="background:#fff"><div data-hd></div>
+  <div style="padding:16px 16px 0">
+    <div style="display:grid;grid-template-columns:40px 1fr auto;column-gap:12px">
+      <span class="pin" style="background:var(--muat);color:#fff;width:40px;height:40px"><span class="ic" data-i="muat" style="width:24px;height:24px"></span></span>
+      <div style="padding-top:2px"><div class="l1">Sungai Pinang</div><div class="l2">Loaded 06:41 – 07:26</div></div><b class="num" style="padding-top:2px">33.69 t</b>
+      <div style="display:flex;justify-content:center"><div style="width:4px;height:46px;border-radius:4px;background:linear-gradient(var(--muat),var(--bongkar));margin:4px 0"></div></div>
+      <div style="align-self:center" class="num"><span class="chip" style="background:#eef5f4;color:var(--t800)">117.2 km · 3h 13m</span> <span class="chip" style="background:var(--warnbg);color:var(--warn)">−0.71 t</span></div><span></span>
+      <span class="pin" style="background:var(--bongkar);color:#fff;width:40px;height:40px"><span class="ic" data-i="bong" style="width:24px;height:24px"></span></span>
+      <div style="padding-top:2px"><div class="l1">Lokasi bongkar Lintas Timur</div><div class="l2">Unloaded 10:39 – 11:09</div></div><b class="num" style="padding-top:2px">32.98 t</b>
+    </div>
+    <div style="display:flex;gap:20px;padding:14px 0 16px;border-bottom:1px solid var(--line)"><span class="link">Show on map</span><span class="link">Change</span><span class="grow"></span><span class="l2" style="margin:0;font-size:14px">Unlink</span></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 2px"><span class="caps" style="color:var(--ink2)">Costs · 2</span><b class="num" style="color:var(--out)">−2.314.500</b></div>
+    <div class="row"><span class="pin" style="background:var(--outbg);color:var(--out)"><span class="ic" data-i="fuel"></span></span><div class="grow"><div class="l1">Fuel · 61 L</div><div class="l2">SPBU Panam · 13:34</div></div><b class="num" style="color:var(--out)">−414.500</b></div>
+    <div class="row"><span class="pin" style="background:var(--outbg);color:var(--out)"><span class="ic" data-i="wal"></span></span><div class="grow"><div class="l1">Trip allowance</div><div class="l2">Transfer to driver · 15:45</div></div><b class="num" style="color:var(--out)">−1.900.000</b></div>
+    <div class="row"><span class="pin" style="border:1.5px dashed #9fcfcb;color:var(--tosca);font-weight:800">+</span><span class="link">Add cost</span></div>
+
+    <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 8px;border-top:1px solid var(--line);margin-top:4px"><span class="caps" style="color:var(--ink2)">Payment</span><span class="chip" style="background:var(--warnbg);color:var(--warn)">No proof</span></div>
+    <div style="height:10px;border-radius:9px;background:#eef1f1;overflow:hidden"><div style="width:2%;height:100%;background:var(--in)"></div></div>
+    <div style="display:flex;justify-content:space-between;padding:6px 0 4px" class="num l2"><span>Received 0</span><span style="color:var(--ink);font-weight:800">Remaining 3.957.600</span></div>
+  </div>
+  <div style="padding:12px 16px 26px"><button class="btn">Edit DO</button></div>
+</div></div>
+
+<!-- 4 · EN-TÊTES TOSCA -->
+<div class="col" data-k="4" data-d="4 · En-têtes tosca — la bande sable devient une bande tosca pleine, texte blanc : chaque bloc porte la couleur de la marque, comme le bandeau. Le plus coloré, KPI de chaque bloc en blanc dans l'en-tête.">
+<h2>4 · En-têtes tosca</h2>
+<div class="sheet" style="background:#f4f6f6"><div data-hd></div>
+  <div style="padding:14px;display:grid;gap:12px">
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh)">
+      <div style="background:var(--t700);color:#fff;padding:9px 14px;display:flex;justify-content:space-between"><span class="caps">Trip</span><b class="num" style="font-size:13px">117.2 km</b></div>
+      <div style="padding:0 14px">
+        <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--muat)" data-i="muat"></span><div class="grow"><div class="l1">Sungai Pinang</div><div class="l2">Loaded 06:41 – 07:26 · 33.69 t</div></div></div>
+        <div class="row" style="border-bottom:1px solid var(--line)"><span class="ic" style="color:var(--bongkar)" data-i="bong"></span><div class="grow"><div class="l1">Lokasi bongkar Lintas Timur</div><div class="l2">Unloaded 10:39 – 11:09 · 32.98 t</div></div></div>
+        <div style="display:flex;gap:20px;padding:12px 0"><span class="link">Show on map</span><span class="link">Change</span><span class="grow"></span><span class="l2" style="margin:0;font-size:14px">Unlink</span></div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh)">
+      <div style="background:var(--t700);color:#fff;padding:9px 14px;display:flex;justify-content:space-between"><span class="caps">Costs · 2</span><b class="num" style="font-size:13px">−2.314.500</b></div>
+      <div style="padding:0 14px">
+        <div class="row" style="border-bottom:1px solid var(--line)"><div class="grow"><div class="l1">Fuel · 61 L</div><div class="l2">SPBU Panam · 13:34</div></div><b class="num" style="color:var(--out)">−414.500</b></div>
+        <div class="row" style="border-bottom:1px solid var(--line)"><div class="grow"><div class="l1">Trip allowance</div><div class="l2">Transfer to driver · 15:45</div></div><b class="num" style="color:var(--out)">−1.900.000</b></div>
+        <div style="padding:12px 0"><span class="link">+ Add cost</span></div>
+      </div>
+    </div>
+    <div style="background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--sh)">
+      <div style="background:var(--t700);color:#fff;padding:9px 14px;display:flex;justify-content:space-between"><span class="caps">Payment</span><b class="num" style="font-size:13px">0 / 3.957.600</b></div>
+      <div style="padding:0 14px"><div class="row"><div class="grow"><div class="l1">Nothing received yet</div><div class="l2">Remaining Rp 3.957.600</div></div><span class="chip" style="background:var(--warnbg);color:var(--warn)">No proof</span></div></div>
+    </div>
+  </div>
+  <div style="padding:0 14px 26px"><button class="btn">Edit DO</button></div>
+</div></div>
+
+</div>
+<script>
+const hd=document.getElementById('hd').innerHTML;
+document.querySelectorAll('[data-hd]').forEach(e=>e.outerHTML=hd);
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=document.getElementById(e.dataset.i).innerHTML);
+document.querySelectorAll('[data-i] svg').forEach(s=>{s.style.width='100%';s.style.height='100%';s.style.display='block'});
+const cols=[...document.querySelectorAll('.col')],btns=[...document.querySelectorAll('.pick button')],desc=document.getElementById('desc');
+function pick(k){cols.forEach(c=>c.classList.toggle('show',c.dataset.k===k));btns.forEach(b=>b.classList.toggle('on',b.dataset.k===k));desc.textContent=cols.find(c=>c.dataset.k===k).dataset.d;history.replaceState(null,'','#'+k)}
+btns.forEach(b=>b.onclick=()=>pick(b.dataset.k));
+pick(/^#[1-4]$/.test(location.hash)?location.hash.slice(1):'1');
+</script>
+</body>
+</html>
