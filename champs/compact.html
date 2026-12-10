@@ -67,10 +67,10 @@ body{margin:0;font:500 15px/1.35 "Plus Jakarta Sans",system-ui,sans-serif;color:
 
 /* D · sections repliées */
 .cd .sec{background:#fff;border-radius:16px;box-shadow:var(--sh);margin-bottom:8px;overflow:hidden}
-.cd .sh{display:flex;align-items:center;gap:10px;padding:0 14px;height:50px}
+.cd .sh{display:flex;align-items:center;gap:10px;padding:8px 14px;min-height:50px}
 .cd .sh .n{width:24px;height:24px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
 .cd .sh .n.done{background:var(--tint);color:var(--t8)}
-.cd .sh b{font-size:14.5px;flex:none}.cd .sh .sum{flex:1;min-width:0;text-align:right;font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cd .sh b{font-size:14.5px;flex:none}.cd .sh .sum{flex:1;min-width:0;text-align:right;font-size:12.5px;line-height:1.3;color:var(--ink3);font-weight:600}
 .cd .in{padding:0 14px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .cd .in .w{grid-column:1/-1}
 .cd label{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 0 3px 2px}
@@ -137,7 +137,7 @@ body{margin:0;font:500 15px/1.35 "Plus Jakarta Sans",system-ui,sans-serif;color:
     <div class="ln"><label>Cargo</label><div class="duo"><div class="box"><span class="val">Sirtu</span></div><div class="seg"><span class="on">t</span><span>m³</span></div></div></div>
   </div>
   <div class="card">
-    <div class="ln"><label>Unloaded</label><div class="duo"><div class="box focus"><span class="val" style="flex:1">32.98<span class="caret"></span></span><span class="unit">t</span></div><div class="box"><span class="val ph" style="flex:1">33.69</span><span class="unit">t</span></div></div></div>
+    <div class="ln"><label>Unloaded</label><div class="duo"><div class="box focus"><span class="val" style="flex:1">32.98<span class="caret"></span></span><span class="unit">t</span></div><div class="box"><span class="val" style="flex:1">33.69</span><span class="unit">t</span></div></div></div>
     <div class="sub">Final unloaded · loaded (optional)</div>
     <div class="ln"><label>Price</label><div class="box"><span class="val" style="flex:1">120.000</span><span class="unit">Rp / t</span></div></div>
     <div class="ln"><label>Proof</label><div class="box" style="color:var(--t);font-weight:800;border-style:dashed">+ Photo / PDF</div></div>
