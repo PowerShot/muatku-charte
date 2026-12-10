@@ -56,14 +56,14 @@ body{margin:0;font:500 15px/1.35 "Plus Jakarta Sans",system-ui,sans-serif;color:
 .cb .sum{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f3f8f8;border-top:1.5px solid #b9cbca}.cb .sum b{font-size:18px;color:var(--t8)}
 
 /* C · lignes compactes (libellé à gauche, case à droite) */
-.cc .card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:4px 10px;margin-bottom:10px}
+.cc .card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:4px 8px;margin-bottom:10px}
 .cc .ln{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid #e6eaea}.cc .ln:first-child{border-top:0}
-.cc .ln>label{flex:none;width:82px;font-size:13px;font-weight:800}
-.cc .box{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:40px;border:1.5px solid #c5d3d2;border-radius:10px;padding:0 10px;background:#fff}
+.cc .ln>label{flex:none;width:68px;font-size:13px;font-weight:800}
+.cc .box{flex:1;min-width:0;display:flex;align-items:center;gap:6px;height:40px;border:1.5px solid #c5d3d2;border-radius:10px;padding:0 8px;background:#fff}
 .cc .box.focus{border-color:var(--t);box-shadow:0 0 0 3px rgb(0 120 121/.15)}
 .cc .duo{flex:1;display:flex;gap:6px;min-width:0}.cc .duo .box{flex:1}
 .cc .seg{height:40px;flex:1}
-.cc .sub{font-size:11.5px;color:var(--ink3);font-weight:600;padding:0 0 8px 92px;margin-top:-4px}
+.cc .sub{font-size:11.5px;color:var(--ink3);font-weight:600;padding:0 0 8px 78px;margin-top:-4px}
 
 /* D · sections repliées */
 .cd .sec{background:#fff;border-radius:16px;box-shadow:var(--sh);margin-bottom:8px;overflow:hidden}
@@ -76,6 +76,7 @@ body{margin:0;font:500 15px/1.35 "Plus Jakarta Sans",system-ui,sans-serif;color:
 .cd label{display:block;font-size:11.5px;font-weight:700;color:var(--ink3);margin:0 0 3px 2px}
 .cd .box{display:flex;align-items:center;gap:6px;height:44px;border:1.5px solid #c5d3d2;border-radius:10px;padding:0 10px;background:#fff}
 .cd .box.focus{border-color:var(--t);box-shadow:0 0 0 3px rgb(0 120 121/.15)}
+.cc .duo .val{font-size:15px}
 </style>
 </head>
 <body>
@@ -131,7 +132,7 @@ body{margin:0;font:500 15px/1.35 "Plus Jakarta Sans",system-ui,sans-serif;color:
 <div class="phone"><div class="sheet cc"><div data-h></div><div class="body">
   <div class="card">
     <div class="ln"><label>Client</label><div class="box"><span class="val">Budi Santoso</span></div></div>
-    <div class="ln"><label>Date · No.</label><div class="duo"><div class="box"><span class="val">25 Nov</span></div><div class="box"><span class="val">DO-…125-01</span></div></div></div>
+    <div class="ln"><label>Date · No.</label><div class="duo"><div class="box" style="flex:0 0 92px"><span class="val">25 Nov</span></div><div class="box"><span class="val">DO-20261125-01</span></div></div></div>
     <div class="ln"><label>Route</label><div class="duo"><div class="box"><span class="val">Sungai Pinang</span></div><div class="box"><span class="val">Lintas Timur</span></div></div></div>
     <div class="ln"><label>Cargo</label><div class="duo"><div class="box"><span class="val">Sirtu</span></div><div class="seg"><span class="on">t</span><span>m³</span></div></div></div>
   </div>
