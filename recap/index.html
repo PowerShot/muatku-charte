@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Muatku · Avant / après de la charte (10/12)</title>
+<link rel="icon" href="../assets/logo-tile.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brume:#EEF5F4;--tosca:#007879;--ink:#10201f;--ink-2:#3d4f4d;--ink-3:#66807d;--line:#dbe7e5;--sh-card:0 1px 2px rgb(0 40 40/.06),0 6px 20px rgb(0 40 40/.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--brume);color:var(--ink);font:400 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{background:var(--tosca);color:#fff;padding:28px 0 26px}
+header a{color:#d6f2ef;font-weight:600;font-size:13.5px;text-decoration:none}
+header h1{font-size:clamp(28px,6vw,44px);line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:14px 0 8px}
+header p{margin:0;color:#d6f2ef;font-weight:500;max-width:720px}
+.card{background:#fff;border-radius:18px;box-shadow:var(--sh-card);padding:18px 20px;margin:22px 0}
+h2{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+ol.chg{margin:0;padding:0;list-style:none;counter-reset:c}
+ol.chg li{counter-increment:c;display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+ol.chg li:first-child{border-top:0}
+ol.chg li::before{content:counter(c);flex:none;width:24px;height:24px;border-radius:8px;background:#e3f1ef;color:var(--tosca);font-weight:800;font-size:12.5px;display:grid;place-items:center}
+ol.chg a{color:var(--tosca);font-weight:700;text-decoration:none}
+.small{font-size:13px;color:var(--ink-3)}
+figure{margin:0}
+.pl{padding:14px}
+.pl h3{font-size:16px;font-weight:800;margin:2px 4px 10px;letter-spacing:-.01em}
+.pl h3 span{color:var(--tosca);margin-right:6px}
+.pl a.zoom{display:block;border-radius:12px;overflow:hidden;background:#f5f2ec}
+.pl img{display:block;width:100%;height:auto}
+.pl figcaption{font-size:13.5px;color:var(--ink-2);padding:10px 4px 2px}
+.grid{display:grid;gap:0 22px;grid-template-columns:1fr}
+@media (min-width:900px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:1/-1}}
+footer{padding:20px 0 40px;font-size:12.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="../">← Charte Muatku v2</a>
+  <h1>Avant / après de la charte du 10/12</h1>
+  <p>Ce que tu vois aujourd'hui (prod, à gauche) et ce qui passera en prod avec ton go (test, à droite). Cadres rouges = ce qui change. Touche une planche pour l'ouvrir en grand.</p>
+</div></header>
+<main class="wrap">
+
+<section class="card">
+  <h2>Ce qui passera en prod</h2>
+  <ol class="chg">
+    <li><span>Plus de bleu iOS : boutons, liens, choix et onglet actif passent en tosca #007879 dans toute l'app. <a href="#p01">planches 1 à 12</a></span></li>
+    <li><span>Fiche DO « Brume tosca » : fond tosca pâle, cartes blanches sans bord, titres de section en tosca. <a href="#p01">planche 1</a></span></li>
+    <li><span>Champs « encadrés » partout : nom en gras au-dessus, case blanche bordée, halo tosca quand on écrit (New DO, Vehicle, Add cost, paiement, Cargo &amp; prices, New zone). <a href="#p02">planches 2 à 6</a></span></li>
+    <li><span>New DO : le produit (Cargo) se choisit dans une liste qui se filtre en tapant, au lieu des pastilles. <a href="#p02">planche 2</a></span></li>
+    <li><span>Liste des zones : ouverte par « Manage zones » dans le menu du profil. <a href="#p07">planche 7</a></span></li>
+    <li><span>New zone : carte plein écran, feuille qui monte du bas, encart « There is already a zone here » réécrit (nom + distance sur une ligne). <a href="#p08">planche 8</a></span></li>
+    <li><span>New zone : « Kind of place » devient un menu (6 types, icône et couleur), posé hors de la feuille. <a href="#p08b">planche 8b</a></span></li>
+    <li><span>Bulle « Save this place » : bouton tosca, pointe en petit triangle arrondi. <a href="#p09">planche 9</a></span></li>
+    <li><span>Téléphone : bouton « suivre le camion » blanc à icône tosca ; réglages de carte regroupés (engrenage + trajet). <a href="#p10">planche 10</a></span></li>
+    <li><span>Ordinateur : Log / Replay en tosca pâle, boutons de carte réunis en une capsule, Replay en tosca. <a href="#p11">planches 11 et 12</a></span></li>
+  </ol>
+  <p class="small" style="margin:12px 0 0">Captures du 10/12 au soir, iPhone 390 px (et ordinateur 1440 px pour 11-12), app en anglais, sur deux copies de la base de test : la build actuelle de la prod et la build du test. Le camion de démo roule : sa position et la carte derrière les feuilles bougent d'une capture à l'autre, ce n'est pas un changement.</p>
+</section>
+
+<div class="grid">
+<figure class="card pl" id="p01"><h3><span>1</span>Fiche DO</h3><a class="zoom" href="img/01.png"><img src="img/01.png" alt="Fiche DO, avant / après" loading="lazy"></a><figcaption>Fond tosca pâle, cartes blanches sans bord, titres « TRIP » / « COSTS » en tosca ; « Unlink from trip » n'est plus en rouge.</figcaption></figure>
+<figure class="card pl" id="p02"><h3><span>2</span>New DO : champ Cargo touché</h3><a class="zoom" href="img/02.png"><img src="img/02.png" alt="New DO, avant / après" loading="lazy"></a><figcaption>Pastilles → liste d'autocomplétion ; noms de champs en gras au-dessus des cases.</figcaption></figure>
+<figure class="card pl" id="p03"><h3><span>3</span>Vehicle, Max load en cours de saisie</h3><a class="zoom" href="img/03.png"><img src="img/03.png" alt="Vehicle, avant / après" loading="lazy"></a><figcaption>Ouvert depuis le menu du profil. Halo tosca autour de la case active.</figcaption></figure>
+<figure class="card pl" id="p04"><h3><span>4</span>Add cost (depuis la fiche DO)</h3><a class="zoom" href="img/04.png"><img src="img/04.png" alt="Add cost, avant / après" loading="lazy"></a><figcaption>Le montant devient une vraie case nommée « Amount ».</figcaption></figure>
+<figure class="card pl" id="p05"><h3><span>5</span>Payment received</h3><a class="zoom" href="img/05.png"><img src="img/05.png" alt="Payment received, avant / après" loading="lazy"></a><figcaption>Amount, Date, Payer, Note en cases blanches bordées.</figcaption></figure>
+<figure class="card pl" id="p06"><h3><span>6</span>Cargo &amp; prices</h3><a class="zoom" href="img/06.png"><img src="img/06.png" alt="Cargo and prices, avant / après" loading="lazy"></a><figcaption>Nom du produit et prix en cases bordées, colonnes en gras.</figcaption></figure>
+<figure class="card pl" id="p07"><h3><span>7</span>Liste des zones</h3><a class="zoom" href="img/07.png"><img src="img/07.png" alt="Zones, avant / après" loading="lazy"></a><figcaption>Seuls « ··· » et « Add zone » changent (tosca). Accès : prod = capsule « Places » sur la carte ; test = menu du profil → Manage zones.</figcaption></figure>
+<figure class="card pl" id="p08"><h3><span>8</span>New zone (lien d'une position déjà couverte)</h3><a class="zoom" href="img/08.png"><img src="img/08.png" alt="New zone, avant / après" loading="lazy"></a><figcaption>Encart « zone déjà là » : titre, conseil, puis le nom et la distance sur une ligne (plus de « (8 m) » coupé).</figcaption></figure>
+<figure class="card pl" id="p08b"><h3><span>8b</span>New zone : « Kind of place »</h3><a class="zoom" href="img/08b.png"><img src="img/08b.png" alt="Kind of place, avant / après" loading="lazy"></a><figcaption>Prod : 6 pastilles. Test : menu ouvert au toucher.</figcaption></figure>
+<figure class="card pl" id="p09"><h3><span>9</span>Bulle « Save this place »</h3><a class="zoom" href="img/09.png"><img src="img/09.png" alt="Save this place, avant / après" loading="lazy"></a><figcaption>Appui long sur la carte.</figcaption></figure>
+<figure class="card pl wide" id="p10"><h3><span>10</span>Boutons de carte du téléphone</h3><a class="zoom" href="img/10.png"><img src="img/10.png" alt="Boutons de carte téléphone, avant / après" loading="lazy"></a><figcaption>Bouton suivre (cadenas) blanc à icône tosca ; engrenage + trajet à droite ; onglet Position en tosca.</figcaption></figure>
+<figure class="card pl wide" id="p11"><h3><span>11</span>Ordinateur : panneau et boutons de carte</h3><a class="zoom" href="img/11.png"><img src="img/11.png" alt="Ordinateur, avant / après" loading="lazy"></a><figcaption>Log / Replay en tosca pâle ; boutons de carte en une capsule (en bas à droite) ; onglet Position en tosca.</figcaption></figure>
+<figure class="card pl wide" id="p12"><h3><span>12</span>Ordinateur : Replay</h3><a class="zoom" href="img/12.png"><img src="img/12.png" alt="Replay, avant / après" loading="lazy"></a><figcaption>Bouton lecture et icône de période en tosca.</figcaption></figure>
+</div>
+</main>
+<footer><div class="wrap">Muatku · récapitulatif avant / après du 10 décembre 2026 · prod = origin/main 395cea0, test = build servie au test.</div></footer>
+</body>
+</html>
