@@ -15,6 +15,11 @@
   --color-row-line: #edf1f1;
   --color-field-border: #c5d3d2;
   --color-field-disabled: #f3f6f6;
+  --color-field-in-card: #f4f8f8;
+  --color-price-dock: #123534;
+  --color-price-dock-label: #a9cfcc;
+  --color-price-dock-muted: #cfe3e1;
+  --color-route-empty: #c9d6d5;
   --color-placeholder: #8a9494;
   --color-ink: #1d2424;
   --color-ink-2: #4b5656;
@@ -161,6 +166,21 @@
   --tip-text-size: 14px;
   --tip-text-color: #5f6a6a;
   --tip-item-gap: 8px;
+
+  /* v3 (décisions du 10/12) : case dans une carte blanche, bloc Prix du DO, route Loading → Unloading */
+  --field-in-card: #f4f8f8;
+  --field-in-card-focus: #ffffff;
+  --field-icon-size: 15px;
+  --field-icon-color: #5f6a6a;
+  --price-dock: #123534;
+  --price-dock-radius: 18px;
+  --price-dock-padding: 10px 12px;
+  --price-dock-label: #a9cfcc;
+  --price-dock-muted: #cfe3e1;
+  --price-dock-total: #ffffff;
+  --route-dot-size: 32px;
+  --route-empty: #c9d6d5;
+  --route-filled: #007879;
 
   /* Surfaces */
   --canvas-brume: #eef5f4;
