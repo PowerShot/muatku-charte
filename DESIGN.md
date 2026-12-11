@@ -367,7 +367,7 @@ et indonésien, jamais français.
 
 - **Tosca (#007879)** : action ET choix. Bouton principal (un seul par écran), choix sélectionné (segment, coche ✓),
   liens d'action (Change, + Add), « Save this place », suivi du camion, focus. Remplace le bleu iOS #0058c0 partout.
-- **Brume tosca (#EEF5F4)** : fond des écrans et des feuilles. Contenu dans des cartes blanches SANS bord à ombre
+- **Brume tosca (#EEF5F4)** : fond de la fiche DO et du New DO SEULEMENT ; les autres feuilles et écrans gardent leur fond actuel (Mario 11/12 : « t'as forcé la couleur, le fond actuel est ok »). Contenu dans des cartes blanches SANS bord à ombre
   douce (0 1px 2px rgb(0 40 40/.06), 0 8px 20px -10px rgb(0 40 40/.22)) ; titres de bloc en petites capitales tosca.
 - **Retirés** : sable #EBE3D8 et #F6F3EF (refusés : « ne fit pas du tout »), fond iOS #F2F2F7, gris iOS, encres
   brunes de la v1, tout verre sombre ou fumé.
@@ -395,7 +395,7 @@ centré + sous-titre court + ✕ rond à droite ; action principale en bas. Ordi
 carte à droite. Pas de bouton de langue dans les écrans (langue = menu du profil). Jamais de barre « Cancel · titre ·
 Save » en haut.
 
-Feuilles : le fond Brume est porté par la feuille arrondie elle-même (jamais un rectangle posé dedans) ; le pied
+Feuilles : là où il s'applique (fiche DO, New DO), le fond Brume est porté par la feuille arrondie elle-même (jamais un rectangle posé dedans) ; le pied
 d'actions a un fond plein jusqu'au bord arrondi ; pas de bouton Cancel quand le ✕ du haut suffit.
 
 Formulaires (10/12) : un formulaire s'ouvre COURT et s'enregistre avec presque rien ; champs secondaires derrière un
