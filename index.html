@@ -393,7 +393,7 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
         <li><i>✓</i><span><b>Regrouper par logique métier</b> : chargement, déchargement, prix ; une carte blanche par groupe</span></li>
         <li><i>✓</i><span><b>Paires côte à côte</b> quand les deux sont courts : Cargo | DO date</span></li>
         <li><i>✓</i><span><b>Rien de pré-rempli en montant ou prix</b> : le prix change d'un DO à l'autre, il est vide à l'ouverture</span></li>
-        <li><i>✓</i><span><b>DO number généré</b> (DO-AAAAMMJJ-NN, ex. DO-20261125-01), affiché en lecture seule sous le titre, jamais saisi</span></li>
+        <li><i>✓</i><span><b>DO number généré</b> (<span style="white-space:nowrap">DO-AAAAMMJJ-NN</span>, ex. <span style="white-space:nowrap">DO-20261125-01</span>), affiché en lecture seule sous le titre, jamais saisi</span></li>
       </ul>
       <ul class="clean no" style="margin-top:6px">
         <li><i>✕</i><span>«&nbsp;Prefilled from the last entry&nbsp;», montants rapides en pastilles, prix repris du DO précédent</span></li>
@@ -448,7 +448,7 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
     <figure class="shot"><img loading="lazy" src="assets/v3/trajet-c-vide.jpg" alt="Maquette C, New DO vide"><figcaption><b>Maquette C · vide</b> : tient sur un écran 390 × 844 sans défiler ; ronds gris, bloc Prix vide au-dessus de «&nbsp;Save DO&nbsp;». (Dans l'app, le lien du bas devient «&nbsp;+&nbsp;Note, proof&nbsp;» : le DO number est généré.)</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/v3/trajet-c-rempli.jpg" alt="Maquette C, New DO rempli"><figcaption><b>Maquette C · rempli</b> : ronds et trait en tosca, perte «&nbsp;Loss 0.71 t · 2.1 %&nbsp;» sur le trait, bloc Prix ouvert.</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/v3/app-new-prix.jpg" alt="App : New DO rempli, prix ouvert"><figcaption><b>App de test · rempli, prix ouvert</b> : unité t / m³, «&nbsp;Rp 120.000 /t&nbsp;» tapé par l'utilisateur, total «&nbsp;Rp 3.957.600&nbsp;».</figcaption></figure>
-    <figure class="shot"><img loading="lazy" src="assets/v3/app-edit-do.jpg" alt="App : Edit DO avec DO number en lecture seule"><figcaption><b>App de test · Edit DO</b> : «&nbsp;DO-20261125-01&nbsp;» en lecture seule sous le titre, jamais dans un champ.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v3/app-edit-do.jpg" alt="App : Edit DO avec DO number en lecture seule"><figcaption><b>App de test · Edit DO</b> : «&nbsp;<span style="white-space:nowrap">DO-20261125-01</span>&nbsp;» en lecture seule sous le titre, jamais dans un champ.</figcaption></figure>
   </div>
   <div class="note" style="margin-top:12px"><b>Écart connu de l'app de test (captures du 10/12 au soir)</b> : le New DO vide y montre encore un prix repris («&nbsp;Rp 120.000/t&nbsp;»). La règle ci-dessus le retire : prix vide à l'ouverture.</div>
 </section>
@@ -486,7 +486,7 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
   </div>
   <div class="shots" style="margin-top:14px">
     <figure class="shot"><img loading="lazy" src="assets/v3/combo-cargo-new.jpg" alt="Cargo : liste entière et + New cargo"><figcaption><b>Cargo, au toucher</b> : la liste entière par-dessus le formulaire, ✓ sur le choix, «&nbsp;+&nbsp;New cargo&nbsp;» en bas sans rien taper.</figcaption></figure>
-    <figure class="shot"><img loading="lazy" src="assets/v3/combo-cargo-tape.jpg" alt="Cargo : en tapant Ba"><figcaption><b>Cargo, en tapant «&nbsp;Ba&nbsp;»</b> : Batu, Batu bara, puis «&nbsp;+&nbsp;Add "Ba" as new cargo&nbsp;». Le champ suivant reste à sa place, sous la liste.</figcaption></figure>
+    <figure class="shot"><img loading="lazy" src="assets/v3/combo-cargo-tape.jpg" alt="Cargo : en tapant Ba"><figcaption><b>Cargo, en tapant «&nbsp;Ba&nbsp;»</b> : Batu, Batu bara, puis «&nbsp;+&nbsp;Add "Ba" as new cargo&nbsp;».</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/v3/combo-client-new.jpg" alt="Client : liste entière et + New client"><figcaption><b>Client</b> : même autocomplétion, «&nbsp;+&nbsp;New client&nbsp;» en bas de la liste.</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/v3/cost-fu.jpg" alt="Add cost : catégorie en tapant fu"><figcaption><b>Add cost, catégorie</b> : en tapant «&nbsp;fu&nbsp;», Fuel puis «&nbsp;+&nbsp;Add "fu" as new category&nbsp;».</figcaption></figure>
     <figure class="shot"><img loading="lazy" src="assets/v2/zone-menu.jpg" alt="Kind of place ouvert vers le haut"><figcaption><b>Kind of place</b> ouvert vers le haut, par-dessus la feuille, chaque type avec son icône et sa couleur, ✓ sur «&nbsp;Load&nbsp;».</figcaption></figure>
@@ -587,7 +587,7 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
   <div class="sh"><span class="n">09</span><h2>Données</h2></div>
   <div class="grid g2">
     <div class="card"><div class="body"><h3>Aucun montant ni prix pré-rempli</h3><p class="small" style="margin:0">Le prix change d'un DO à l'autre : la liste «&nbsp;Cargo&nbsp;» montre seulement les noms (Sirtu, Batu, Batu bara…), sans prix ni étiquette «&nbsp;last DO&nbsp;». Le bloc Prix du DO est vide à l'ouverture ; Add cost et Payment received s'ouvrent sur un montant vide. Ni «&nbsp;Prefilled from the last entry&nbsp;», ni montants rapides en pastilles.</p></div></div>
-    <div class="card"><div class="body"><h3>DO number généré, jamais saisi</h3><p class="small" style="margin:0">Format DO-AAAAMMJJ-NN (ex. DO-20261125-01 : 1er DO du 25/11/2026). Affiché en lecture seule sous le titre de la fiche et de «&nbsp;Edit DO&nbsp;».</p></div></div>
+    <div class="card"><div class="body"><h3>DO number généré, jamais saisi</h3><p class="small" style="margin:0">Format <span style="white-space:nowrap">DO-AAAAMMJJ-NN</span> (ex. <span style="white-space:nowrap">DO-20261125-01</span> : 1er DO du 25/11/2026). Affiché en lecture seule sous le titre de la fiche et de «&nbsp;Edit DO&nbsp;».</p></div></div>
     <div class="card"><div class="body"><h3>Jamais de champ inventé</h3><p class="small" style="margin:0">Maquettes et propositions n'utilisent que les champs qui existent dans l'app. Un champ nouveau se propose à part, jamais glissé dans une maquette.</p></div></div>
     <div class="card"><div class="body"><h3>Données de test</h3><p class="small" style="margin:0">Plaque fictive (BM 0000 TE) et noms de test ; jamais la vraie plaque du camion ni un vrai prénom dans une capture publique.</p></div></div>
   </div>
@@ -642,7 +642,7 @@ footer{padding:56px 0 70px;color:var(--ink-3);font-size:13px}
   <ul class="clean log">
     <li><b class="d">9</b><span><b>New DO / Edit DO = maquette C «&nbsp;Trajet&nbsp;»</b> : en-tête Cargo | DO date, Client ; route Loading → Unloading (ronds gris vides, tosca remplis) ; secondaires derrière «&nbsp;+&nbsp;» ; perte sur le trait ; prix dans un bloc tosca très foncé collé au-dessus de Save ; le DO vide tient sur un écran sans défiler.</span></li>
     <li><b class="d">10</b><span><b>Formulaires courts</b> : s'ouvrent courts, s'enregistrent avec presque rien, groupés par logique métier (chargement / déchargement / prix), paires côte à côte.</span></li>
-    <li><b class="d">11</b><span><b>DO number</b> généré (DO-AAAAMMJJ-NN), en lecture seule, jamais saisi.</span></li>
+    <li><b class="d">11</b><span><b>DO number</b> généré (<span style="white-space:nowrap">DO-AAAAMMJJ-NN</span>), en lecture seule, jamais saisi.</span></li>
     <li><b class="d">12</b><span><b>Autocomplétion partout</b> (Cargo, Client, catégorie de dépense, lieux, Kind of place) : liste par-dessus, qui ne pousse rien, ouverte vers le haut si besoin (clavier compris), «&nbsp;+&nbsp;New …&nbsp;» sans rien taper, «&nbsp;+&nbsp;Add "x" as new …&nbsp;» en tapant (sauf liste fermée). Pas d'étiquette «&nbsp;last DO&nbsp;».</span></li>
     <li><b class="d">13</b><span><b>Aucun pré-remplissage</b> de montant ni de prix (plus de «&nbsp;Prefilled from the last entry&nbsp;», plus de montants rapides, prix du DO vide).</span></li>
     <li><b class="d">14</b><span><b>Nom de champ au-dessus + petite icône</b> ; le placeholder ne sert qu'à un exemple («&nbsp;E.g. mine / client&nbsp;»).</span></li>
