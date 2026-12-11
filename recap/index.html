@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Muatku · Avant / après de la charte (10/12)</title>
+<title>Muatku · Avant / après de la charte (11/12)</title>
 <link rel="icon" href="../assets/logo-tile.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,8 +40,8 @@ footer{padding:20px 0 40px;font-size:12.5px;color:var(--ink-3)}
 </head>
 <body>
 <header><div class="wrap">
-  <a href="../">← Charte Muatku v2</a>
-  <h1>Avant / après de la charte du 10/12</h1>
+  <a href="../">← Charte Muatku v3</a>
+  <h1>Avant / après de la charte (11/12)</h1>
   <p>Ce que tu vois aujourd'hui (prod, à gauche) et ce qui passera en prod avec ton go (test, à droite). Cadres rouges = ce qui change. Touche une planche pour l'ouvrir en grand.</p>
 </div></header>
 <main class="wrap">
@@ -50,38 +50,45 @@ footer{padding:20px 0 40px;font-size:12.5px;color:var(--ink-3)}
   <h2>Ce qui passera en prod</h2>
   <ol class="chg">
     <li><span>Plus de bleu iOS : boutons, liens, choix et onglet actif passent en tosca #007879 dans toute l'app. <a href="#p01">planches 1 à 12</a></span></li>
-    <li><span>Fiche DO « Brume » : fond tosca pâle porté par la feuille arrondie (plus de rectangle dedans), cartes blanches sans bord, titres de section en tosca. <a href="#p01">planche 1</a></span></li>
-    <li><span>Feuilles DO (ici New DO et Add cost) : pied Cancel / Save à fond plein jusqu'au bord arrondi. <a href="#p02">planches 2 et 4</a></span></li>
-    <li><span>Champs « encadrés » partout : nom en gras au-dessus, case bordée, halo tosca quand on écrit (New DO, Vehicle, Add cost, paiement, Cargo &amp; prices, New zone). <a href="#p02">planches 2 à 6</a></span></li>
-    <li><span>New DO : le produit (Cargo) se choisit dans une liste qui se filtre en tapant ; « last DO » retiré ; ligne « + New cargo » en bas de la liste. <a href="#p02">planche 2</a></span></li>
-    <li><span>Add cost : catégorie dans une liste qui se filtre (on peut en créer une) ; Amount vide, plus de montant prérempli ni de montants rapides. <a href="#p04">planche 4</a></span></li>
-    <li><span>Payment received : bloc DO payments en carte blanche, cases fond Brume bordées ; Amount, Date, Payer et Note nommés au-dessus avec une icône. <a href="#p05">planche 5</a></span></li>
+    <li><span>Fiche DO « Brume » : fond tosca pâle porté par la feuille arrondie, cartes blanches sans bord, titres de section en tosca. <a href="#p01">planche 1</a></span></li>
+    <li><span>New DO / Edit DO refait (maquette « Trajet ») : Cargo | DO date puis Client en haut, route Loading → Unloading, volumes et « Note, proof » derrière un « + » ; le New DO vide tient sur un écran. <a href="#p02">planche 2</a></span></li>
+    <li><span>DO number : plus de champ à taper ; le serveur le génère à l'enregistrement (DO-AAAAMMJJ-NN), affiché en lecture seule sous le titre. <a href="#p02b">planches 2 et 2b</a></span></li>
+    <li><span>Prix du DO plus pré-rempli depuis le catalogue : vide à l'ouverture, saisi dans un bloc PRIX sombre collé au-dessus de Save. <a href="#p02">planches 2 et 2b</a></span></li>
+    <li><span>Bloc PRIX déplié : il ne recouvre plus « + Note, proof » (le contenu remonte d'autant à l'ouverture). <a href="#p02b">planche 2b</a></span></li>
+    <li><span>Cargo et Client en autocomplétion par-dessus le formulaire, avec « + New cargo » et « + New client » ; « last DO » retiré. <a href="#p02c">planches 2c et 2d</a></span></li>
+    <li><span>Loading / Unloading place : la liste de suggestions passe par-dessus et ne pousse plus le champ suivant. <a href="#p02e">planche 2e</a></span></li>
+    <li><span>Champs « encadrés » partout, avec une icône devant chaque nom : nom au-dessus, case bordée, halo tosca quand on écrit (Vehicle, Add cost, paiement, Cargo &amp; prices, New zone). <a href="#p03">planches 3 à 6</a></span></li>
+    <li><span>Add cost : catégorie en autocomplétion (on peut en créer une) ; Amount vide, plus de montant prérempli ni de montants rapides. <a href="#p04">planche 4</a></span></li>
+    <li><span>Payment received : carte blanche ; Amount, Date, Payer, Note nommés avec icône ; Cancel / Save nets en bas. <a href="#p05">planche 5</a></span></li>
     <li><span>Liste des zones : ouverte par « Manage zones » dans le menu du profil. <a href="#p07">planche 7</a></span></li>
-    <li><span>New zone : carte plein écran, feuille qui monte du bas, encart « There is already a zone here » réécrit (nom + distance sur une ligne). <a href="#p08">planche 8</a></span></li>
-    <li><span>New zone : « Kind of place » devient un menu (6 types, icône et couleur), sans marge blanche autour. <a href="#p08b">planche 8b</a></span></li>
-    <li><span>Bulle « Save this place » : bouton tosca, petite pointe arrondie. <a href="#p09">planche 9</a></span></li>
-    <li><span>Téléphone : bouton « suivre le camion » blanc à icône tosca ; réglages de carte regroupés (engrenage + trajet). <a href="#p10">planche 10</a></span></li>
+    <li><span>New zone : carte plein écran, feuille qui monte du bas, encart « There is already a zone here » réécrit, « Kind of place » en menu. <a href="#p08">planches 8 et 8b</a></span></li>
+    <li><span>Bulle « Save this place » : bouton tosca, reste dans l'écran près du bord. <a href="#p09">planche 9</a></span></li>
+    <li><span>Téléphone : bouton « suivre le camion » blanc à icône tosca ; réglages de carte regroupés (engrenage). <a href="#p10">planche 10</a></span></li>
     <li><span>Ordinateur : Log / Replay en tosca pâle, boutons de carte réunis en une capsule, Replay en tosca. <a href="#p11">planches 11 et 12</a></span></li>
   </ol>
-  <p class="small" style="margin:12px 0 0">Captures refaites le 10/12 à 20 h 20 sur la build actuelle du test, iPhone 390 px (et ordinateur 1440 px pour 11-12), app en anglais, sur deux copies de la base de test : la build actuelle de la prod et la build du test. Le camion de démo roule : sa position et la carte derrière les feuilles bougent d'une capture à l'autre, ce n'est pas un changement.</p>
+  <p class="small" style="margin:12px 0 0">Captures refaites le 11/12 vers 16 h 15 (heure de Paris) : iPhone 390 px (ordinateur 1440 px pour 11-12), app en anglais, sur deux copies de la base de test : à gauche la build de la prod, à droite la build servie au test. Aucune planche retirée : chaque écran diffère entre prod et test. Le camion de démo roule : sa position et la carte derrière les feuilles bougent d'une capture à l'autre, ce n'est pas un changement.</p>
 </section>
 
 <div class="grid">
-<figure class="card pl" id="p01"><h3><span>1</span>Fiche DO</h3><a class="zoom" href="img/01.png?v=202612102023"><img src="img/01.png?v=202612102023" alt="Fiche DO, avant / après" loading="lazy"></a><figcaption>Fond tosca pâle porté par la feuille arrondie, cartes blanches sans bord, titres « TRIP » / « COSTS » en tosca ; « Unlink from trip » n'est plus en rouge.</figcaption></figure>
-<figure class="card pl" id="p02"><h3><span>2</span>New DO : liste Cargo ouverte</h3><a class="zoom" href="img/02.png?v=202612102023"><img src="img/02.png?v=202612102023" alt="New DO, avant / après" loading="lazy"></a><figcaption>Pastilles → liste qui se filtre, « + New cargo » en bas ; « last DO » retiré ; pied Cancel / Save à fond plein jusqu'au bord arrondi.</figcaption></figure>
-<figure class="card pl" id="p03"><h3><span>3</span>Vehicle, Max load en cours de saisie</h3><a class="zoom" href="img/03.png?v=202612102023"><img src="img/03.png?v=202612102023" alt="Vehicle, avant / après" loading="lazy"></a><figcaption>Ouvert depuis le menu du profil. Halo tosca autour de la case active.</figcaption></figure>
-<figure class="card pl" id="p04"><h3><span>4</span>Add cost (depuis la fiche DO)</h3><a class="zoom" href="img/04.png?v=202612102023"><img src="img/04.png?v=202612102023" alt="Add cost, avant / après" loading="lazy"></a><figcaption>Catégorie en liste qui se filtre ; Amount vide (plus de « Prefilled from the last entry » ni de montants rapides) ; pied Cancel / Save à fond plein. Save reste grisé tant que le montant est vide.</figcaption></figure>
-<figure class="card pl" id="p05"><h3><span>5</span>Payment received, formulaire ouvert</h3><a class="zoom" href="img/05.png?v=202612102023"><img src="img/05.png?v=202612102023" alt="Payment received, avant / après" loading="lazy"></a><figcaption>Bloc en carte blanche ; Amount, Date, Payer, Note nommés au-dessus avec une icône, cases fond Brume bordées.</figcaption></figure>
-<figure class="card pl" id="p06"><h3><span>6</span>Cargo &amp; prices</h3><a class="zoom" href="img/06.png?v=202612102023"><img src="img/06.png?v=202612102023" alt="Cargo and prices, avant / après" loading="lazy"></a><figcaption>Nom du produit et prix en cases bordées, colonnes en gras.</figcaption></figure>
-<figure class="card pl" id="p07"><h3><span>7</span>Liste des zones</h3><a class="zoom" href="img/07.png?v=202612102023"><img src="img/07.png?v=202612102023" alt="Zones, avant / après" loading="lazy"></a><figcaption>Seuls « ··· » et « Add zone » changent (tosca). Accès : prod = capsule « Places » sur la carte ; test = menu du profil → Manage zones.</figcaption></figure>
-<figure class="card pl" id="p08"><h3><span>8</span>New zone (lien d'une position déjà couverte)</h3><a class="zoom" href="img/08.png?v=202612102023"><img src="img/08.png?v=202612102023" alt="New zone, avant / après" loading="lazy"></a><figcaption>Encart « zone déjà là » : titre, conseil, puis le nom et la distance sur une ligne (plus de « (8 m) » coupé).</figcaption></figure>
-<figure class="card pl" id="p08b"><h3><span>8b</span>New zone : « Kind of place »</h3><a class="zoom" href="img/08b.png?v=202612102023"><img src="img/08b.png?v=202612102023" alt="Kind of place, avant / après" loading="lazy"></a><figcaption>Prod : 6 pastilles. Test : menu ouvert au toucher, sans marge blanche.</figcaption></figure>
-<figure class="card pl" id="p09"><h3><span>9</span>Bulle « Save this place »</h3><a class="zoom" href="img/09.png?v=202612102023"><img src="img/09.png?v=202612102023" alt="Save this place, avant / après" loading="lazy"></a><figcaption>Appui long sur la carte : bouton tosca, petite pointe arrondie.</figcaption></figure>
-<figure class="card pl wide" id="p10"><h3><span>10</span>Boutons de carte du téléphone</h3><a class="zoom" href="img/10.png?v=202612102023"><img src="img/10.png?v=202612102023" alt="Boutons de carte téléphone, avant / après" loading="lazy"></a><figcaption>Bouton suivre (cadenas) blanc à icône tosca ; engrenage + trajet à droite ; onglet Position en tosca.</figcaption></figure>
-<figure class="card pl wide" id="p11"><h3><span>11</span>Ordinateur : panneau et boutons de carte</h3><a class="zoom" href="img/11.png?v=202612102023"><img src="img/11.png?v=202612102023" alt="Ordinateur, avant / après" loading="lazy"></a><figcaption>Log / Replay en tosca pâle ; boutons de carte en une capsule (en bas à droite) ; onglet Position en tosca.</figcaption></figure>
-<figure class="card pl wide" id="p12"><h3><span>12</span>Ordinateur : Replay</h3><a class="zoom" href="img/12.png?v=202612102023"><img src="img/12.png?v=202612102023" alt="Replay, avant / après" loading="lazy"></a><figcaption>Bouton lecture et icône de période en tosca.</figcaption></figure>
+<figure class="card pl" id="p01"><h3><span>1</span>Fiche DO</h3><a class="zoom" href="img/01.png?v=202612111627"><img src="img/01.png?v=202612111627" alt="Fiche DO, avant / après" loading="lazy"></a><figcaption>Fond tosca pâle porté par la feuille arrondie, cartes blanches sans bord, titres « TRIP » / « COSTS » en tosca ; « Unlink from trip » n'est plus en rouge.</figcaption></figure>
+<figure class="card pl" id="p02"><h3><span>2</span>New DO vide</h3><a class="zoom" href="img/02.png?v=202612111627"><img src="img/02.png?v=202612111627" alt="New DO vide, avant / après" loading="lazy"></a><figcaption>Tient sur un écran sans défiler ; prix replié et vide (« Unit, price per t · Add ») ; plus de champ DO number (prod : plus bas dans la colonne).</figcaption></figure>
+<figure class="card pl" id="p02b"><h3><span>2b</span>DO-20261125-01, prix déplié</h3><a class="zoom" href="img/02b.png?v=202612111627"><img src="img/02b.png?v=202612111627" alt="Edit DO, prix déplié, avant / après" loading="lazy"></a><figcaption>Prod : DO number et prix en champs. Test : numéro sous le titre, bloc PRIX sombre au-dessus de Save, « + Note, proof » entièrement visible au-dessus.</figcaption></figure>
+<figure class="card pl" id="p02c"><h3><span>2c</span>New DO : Cargo ouvert</h3><a class="zoom" href="img/02c.png?v=202612111627"><img src="img/02c.png?v=202612111627" alt="Cargo, avant / après" loading="lazy"></a><figcaption>Pastilles → liste par-dessus le formulaire, « + New cargo » en bas ; « last DO » retiré.</figcaption></figure>
+<figure class="card pl" id="p02d"><h3><span>2d</span>New DO : Client ouvert</h3><a class="zoom" href="img/02d.png?v=202612111627"><img src="img/02d.png?v=202612111627" alt="Client, avant / après" loading="lazy"></a><figcaption>Prod : « Change » ouvre des pastilles. Test : autocomplétion par-dessus, avec « + New client ».</figcaption></figure>
+<figure class="card pl" id="p02e"><h3><span>2e</span>New DO : Loading place ouvert</h3><a class="zoom" href="img/02e.png?v=202612111627"><img src="img/02e.png?v=202612111627" alt="Loading place, avant / après" loading="lazy"></a><figcaption>Prod : la liste pousse « Unloading place » vers le bas. Test : elle passe par-dessus, le champ suivant ne bouge pas.</figcaption></figure>
+<figure class="card pl" id="p03"><h3><span>3</span>Vehicle, Max load en cours de saisie</h3><a class="zoom" href="img/03.png?v=202612111627"><img src="img/03.png?v=202612111627" alt="Vehicle, avant / après" loading="lazy"></a><figcaption>Ouvert depuis le menu du profil. Icône devant chaque nom, halo tosca autour de la case active.</figcaption></figure>
+<figure class="card pl" id="p04"><h3><span>4</span>Add cost, catégorie ouverte</h3><a class="zoom" href="img/04.png?v=202612111627"><img src="img/04.png?v=202612111627" alt="Add cost, avant / après" loading="lazy"></a><figcaption>Catégorie en liste qui se filtre ; Amount vide (plus de « Prefilled from the last entry » ni de montants rapides). Save reste grisé tant que le montant est vide.</figcaption></figure>
+<figure class="card pl" id="p05"><h3><span>5</span>Payment received, formulaire ouvert</h3><a class="zoom" href="img/05.png?v=202612111627"><img src="img/05.png?v=202612111627" alt="Payment received, avant / après" loading="lazy"></a><figcaption>Bloc en carte blanche ; Amount, Date, Payer, Note nommés au-dessus avec une icône ; Cancel / Save nets en bas.</figcaption></figure>
+<figure class="card pl" id="p06"><h3><span>6</span>Cargo &amp; prices</h3><a class="zoom" href="img/06.png?v=202612111627"><img src="img/06.png?v=202612111627" alt="Cargo and prices, avant / après" loading="lazy"></a><figcaption>Nom du produit et prix en cases bordées, icônes devant les colonnes.</figcaption></figure>
+<figure class="card pl" id="p07"><h3><span>7</span>Liste des zones</h3><a class="zoom" href="img/07.png?v=202612111627"><img src="img/07.png?v=202612111627" alt="Zones, avant / après" loading="lazy"></a><figcaption>Seuls « ··· » et « Add zone » changent (tosca). Accès : prod = capsule « Places » sur la carte ; test = menu du profil → Manage zones.</figcaption></figure>
+<figure class="card pl" id="p08"><h3><span>8</span>New zone (lien d'une position déjà couverte)</h3><a class="zoom" href="img/08.png?v=202612111627"><img src="img/08.png?v=202612111627" alt="New zone, avant / après" loading="lazy"></a><figcaption>Encart « zone déjà là » : titre, conseil, puis le nom et la distance sur une ligne (plus de « (8 m) » coupé).</figcaption></figure>
+<figure class="card pl" id="p08b"><h3><span>8b</span>New zone : « Kind of place »</h3><a class="zoom" href="img/08b.png?v=202612111627"><img src="img/08b.png?v=202612111627" alt="Kind of place, avant / après" loading="lazy"></a><figcaption>Prod : 6 pastilles. Test : menu ouvert au toucher, sans marge blanche.</figcaption></figure>
+<figure class="card pl" id="p09"><h3><span>9</span>Bulle « Save this place » près du bord gauche</h3><a class="zoom" href="img/09.png?v=202612111627"><img src="img/09.png?v=202612111627" alt="Save this place, avant / après" loading="lazy"></a><figcaption>Appui long près du bord gauche : en prod la bulle sort de l'écran (Cancel caché) ; au test elle reste dans l'écran, bouton tosca.</figcaption></figure>
+<figure class="card pl wide" id="p10"><h3><span>10</span>Boutons de carte du téléphone</h3><a class="zoom" href="img/10.png?v=202612111627"><img src="img/10.png?v=202612111627" alt="Boutons de carte téléphone, avant / après" loading="lazy"></a><figcaption>Bouton suivre (cadenas) blanc à icône tosca ; engrenage + trajet à droite ; « Places » et « 24 h » ne sont plus posés sur la carte ; onglet Position en tosca.</figcaption></figure>
+<figure class="card pl wide" id="p11"><h3><span>11</span>Ordinateur : panneau et boutons de carte</h3><a class="zoom" href="img/11.png?v=202612111627"><img src="img/11.png?v=202612111627" alt="Ordinateur, avant / après" loading="lazy"></a><figcaption>Log / Replay en tosca pâle au lieu du bleu ; boutons de carte en une capsule (en bas à droite).</figcaption></figure>
+<figure class="card pl wide" id="p12"><h3><span>12</span>Ordinateur : Replay</h3><a class="zoom" href="img/12.png?v=202612111627"><img src="img/12.png?v=202612111627" alt="Replay, avant / après" loading="lazy"></a><figcaption>Bouton lecture et icône de période en tosca.</figcaption></figure>
 </div>
 </main>
-<footer><div class="wrap">Muatku · récapitulatif avant / après du 10 décembre 2026 · prod = origin/main 395cea0, test = build servie au test (dev 11e7c00).</div></footer>
+<footer><div class="wrap">Muatku · récapitulatif avant / après du 11 décembre 2026 · prod = origin/main 10a1aa1, test = build servie au test (dev 899c576).</div></footer>
 </body>
 </html>
