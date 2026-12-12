@@ -1,0 +1,144 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Lot 2 · Accounting et Reports : un doublon, deux saisies · Charte Muatku</title><link rel="icon" href="../../assets/logo-tile.svg">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--t:#007879;--t8:#00585a;--ink:#1d2424;--ink2:#4b5656;--in:#1f7a3d;--neg:#8a4b2a;--sh:0 1px 2px rgb(0 40 40/.06),0 8px 20px -10px rgb(0 40 40/.22)}
+*{box-sizing:border-box}body{margin:0;background:#f6f3ef;color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--t8);font-weight:700;touch-action:manipulation}header{background:#007879;color:#fff}header a{color:#fff;display:inline-block;min-height:44px;line-height:44px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px 50px}header .wrap{padding:10px 16px 18px}h1{font-size:24px;font-weight:800;margin:4px 0}header p{margin:4px 0;color:#e2f2f0;font-size:14.5px}
+.reco{background:#fff;color:var(--ink)!important;border-radius:14px;padding:12px 14px;margin-top:12px}.reco b{color:var(--t8)}
+h2{font-size:20px;font-weight:800;margin:30px 0 6px;color:var(--t8)}h3{font-size:16px;margin:16px 0 6px}.insp{color:var(--ink2);font-size:14px;margin:2px 0 10px}
+.card{background:#fff;border-radius:16px;box-shadow:var(--sh);padding:12px 16px;margin:10px 0}.card p{margin:0 0 6px}.card ul{margin:4px 0;padding-left:20px}.card li{margin:3px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13.5px}td,th{padding:7px 8px;border-bottom:1px solid #ece6de;text-align:left;vertical-align:top}th{color:var(--t8);font-weight:800;background:#fff}
+.tw{overflow-x:auto;border-radius:12px;box-shadow:var(--sh);margin:10px 0}
+td.d{font-weight:800;color:var(--neg);white-space:nowrap}td.u{color:var(--ink2);white-space:nowrap}td.ok{color:var(--t8);font-weight:800;white-space:nowrap}
+.cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start}
+.col{min-width:0}.lbl{font-weight:800;font-size:14px;margin:0 0 6px;color:var(--t8);text-align:center}.lbl.red{color:#8a3f14}
+img.ph{display:block;width:100%;max-width:402px;margin:0 auto;border-radius:22px;box-shadow:var(--sh)}
+.ms{font-size:12.5px;color:var(--ink2);margin:8px 0 0;text-align:center}
+.why{margin:10px 0 0;padding-left:18px}.why li{margin:4px 0}
+.n{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mx td,.mx th{text-align:center}.mx td:first-child,.mx th:first-child{text-align:left}
+.k{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12.5px;font-weight:800;white-space:nowrap}.k.do{background:#e3f0ef;color:var(--t8)}.k.mo{background:#f1ece4;color:#6b5a45}.k.two{background:#f6e3da;color:var(--neg)}
+details{margin:12px 0}summary{font-weight:800;color:var(--t8);min-height:44px;line-height:44px;cursor:pointer;touch-action:manipulation}
+@media (max-width:1000px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><div class="wrap"><p><a href="index.html">← Lot 2</a> · <a href="dos-scratch.html">← DOs D1 (point de départ)</a></p>
+<h1>Accounting et Reports : un doublon, et l'argent saisi à deux endroits</h1>
+<p>Ta question : « Accounting et Reports sont sensiblement pareils, non ? Et la saisie se fait à la fois sur DOs et sur Accounting, ça rend la compta bizarre. » Réponse : oui pour les deux. Ci-dessous le constat lu dans le code et la base de test, puis 3 réorganisations dessinées dans le style de D1 (année tosca en tête, mois en cartes blanches, commandes en bas sur une rangée).</p>
+<div class="reco"><b>Recommandation : R1 « Un seul onglet Money »</b>. Accounting et la partie argent de Reports deviennent un seul onglet ; ce qui vient du GPS (km, heures, attente) part dans la fiche du camion sur Position. Pour la saisie, une règle simple : <b>une dépense d'un DO se saisit toujours sur le DO, une dépense hors DO toujours avec le + de Money</b>. C'est le plus petit pas : le compte de résultat ne change pas (même addition, mêmes lignes), seule sa place change, et il n'y a aucune migration de données. On passe de 4 onglets à 3.</p></div>
+</div></header>
+<main class="wrap">
+<img src="img/accrep-planche.png?v=1212a" alt="Planche avant / R1 R2 R3" style="display:block;width:100%;border-radius:12px;margin:14px 0 0">
+
+<h2>1 · Constat</h2>
+<p class="insp">Lu dans <code>ReportScreen.tsx</code>, <code>ReportLook2.tsx</code>, <code>opsReport.ts</code>, <code>accounting/model.ts</code>, <code>App.tsx</code>, l'outil de Jess <code>muatku_add_expense</code>, et la base de TEST en lecture seule. Chiffres de novembre 2026 recomptés par script avec les règles de l'app.</p>
+
+<h3>Ce qu'affichent les deux onglets pour le même mois</h3>
+<div class="tw"><table>
+<tr><th>Chiffre ou bloc</th><th>Accounting</th><th>Reports</th><th>Source</th><th>Doublon ?</th></tr>
+<tr><td>Choix du mois ‹ novembre ›</td><td>oui</td><td>oui</td><td>même composant <code>MonthNav</code></td><td class="d">oui</td></tr>
+<tr><td>Nombre de DO du mois</td><td>« 20 DO »</td><td>« DOs 20 »</td><td>table <code>dos</code></td><td class="d">oui</td></tr>
+<tr><td>Frais de route (fuel, allowance, péages…)</td><td>ligne « Road costs »</td><td>bloc « Road costs » par type</td><td><code>expenses</code> + <code>costNature</code>, même fonction</td><td class="d">oui</td></tr>
+<tr><td>Achat de DO (calo), atelier</td><td>lignes du compte de résultat</td><td>« Not road costs »</td><td>même fonction</td><td class="d">oui</td></tr>
+<tr><td>Tonnes / m³ par marchandise</td><td>« Billed · 337.32 t », marge par marchandise</td><td>« Volumes by cargo »</td><td><code>dos</code></td><td class="d">en partie</td></tr>
+<tr><td>Billed, marge, résultat, frais fixes, à recevoir</td><td>oui</td><td>non (renvoie vers Accounting)</td><td></td><td class="ok">Accounting seul</td></tr>
+<tr><td>Km, heures moteur, chargé / à vide, attente en zones, gasoil au ralenti, coût au km</td><td>non</td><td>oui</td><td>GPS</td><td class="ok">Reports seul</td></tr>
+</table></div>
+<p class="insp">En clair : tout ce que Reports montre sur l'argent est déjà dans Accounting, calculé par la même fonction. Ce qui est propre à Reports, c'est le GPS, et le GPS parle du camion, pas de la compta.</p>
+
+<h3>Où on saisit de l'argent aujourd'hui</h3>
+<div class="tw"><table>
+<tr><th>Quoi</th><th>Où dans l'app</th><th>Qui</th><th>Table</th><th>Dans la base de test</th></tr>
+<tr><td>Dépense d'un DO (fuel, allowance, péage, achat du DO…)</td><td>fiche DO → Add cost</td><td>expense.edit</td><td><code>expenses</code> avec <code>do_id</code></td><td class="n">964 lignes</td></tr>
+<tr><td>Dépense hors DO : atelier, salaire, imprévu, autre</td><td>Accounting → + Expense (et les « + » de chaque liste)</td><td>expense.edit</td><td><code>expenses</code> avec <code>day</code>, sans DO</td><td class="n">32 lignes</td></tr>
+<tr><td>Atelier ou « Other » posés SUR un DO</td><td>fiche DO → Add cost (le catalogue les propose aussi)</td><td>expense.edit</td><td><code>expenses</code> avec <code>do_id</code></td><td class="n">13 lignes · 11,45 M</td></tr>
+<tr><td>Entrée hors DO (remboursement…)</td><td>Accounting → + Other income</td><td>finance</td><td><code>incomes</code> sans DO</td><td class="n">1 ligne</td></tr>
+<tr><td>Paiement reçu d'un DO, preuve de virement</td><td>fiche DO</td><td>finance</td><td><code>incomes</code> avec <code>do_id</code>, pièces jointes</td><td class="n">8 paiements</td></tr>
+<tr><td>Retenue chauffeur</td><td>fiche DO</td><td>finance</td><td><code>deductions</code></td><td class="n">5</td></tr>
+<tr><td>Frais fixes du mois</td><td>Accounting → Monthly fixed costs</td><td>admin + compta</td><td><code>fixed_costs</code> (versions par mois)</td><td class="n">3 postes · 7,5 M</td></tr>
+<tr><td>Jess (WhatsApp de Yola)</td><td>outil <code>muatku_add_expense</code> : avec <code>doId</code> → sur le DO ; avec une date → hors DO ; avec un trajet seul → dépense de trajet sans DO</td><td>compte de Jess</td><td><code>expenses</code></td><td class="n">0 ligne « trajet sans DO » pour l'instant</td></tr>
+</table></div>
+
+<div class="card"><p><b>Ce qui rend la compta bizarre (exemples réels de la base de test) :</b></p><ul>
+<li><b>Le même genre de dépense vit dans deux listes.</b> En octobre 2026, un Service de 600 k et une dépanneuse de 1,2 M sont posés sur <b>DO-20261015-01</b> (ils comptent dans les frais du DO), alors que le Service de 850 k et la main d'œuvre de 150 k du 13/10 sont saisis dans Accounting, hors DO. Rien ne dit à celui qui saisit lequel choisir, et l'outil de Jess accepte les deux chemins.</li>
+<li><b>Une même dépense peut être saisie deux fois sans que rien ne le signale.</b> Un pneu acheté pendant un trajet peut être ajouté sur le DO (Add cost) puis une 2e fois dans Accounting (+ Expense) : les deux lignes s'additionnent dans le résultat, et aucune des deux listes ne montre l'autre. (Le script n'a trouvé aucun doublon exact dans la base de test : c'est un risque, pas un cas constaté.)</li>
+<li><b>Les salaires sont à deux endroits.</b> Novembre : « Salary 3,5 M » saisi comme dépense hors DO, et les frais fixes contiennent déjà « Accounting salary 3 M » et « Fleet manager salary 4 M ». Si c'est la même personne, elle est comptée deux fois ; si ce n'est pas la même, l'écran ne le dit pas. (Données de test simulées : à vérifier chez Jess sur les vraies données.)</li>
+<li><b>Deux « Margin » différentes.</b> Sur DOs (D1), Margin = facturé − frais des DO (≈ 492 M pour 2026) ; sur Accounting, Trip margin = la même chose moins l'atelier hors DO. Un pneu passe d'un chiffre à l'autre selon l'endroit où on l'a saisi.</li>
+</ul></div>
+
+<div class="card"><p><b>Règles gardées dans les 3 propositions :</b> compte de résultat = addition pure (Billed → Net result, chaque ligne s'additionne) ; paiements reçus = cash, à part, jamais une recette ; pas de « Margin per t » sur un mois mélangé (Margin / DO à la place) ; frais fixes modifiables (admin + compta) ; fond de l'app #F6F3EF, tosca plein seulement pour l'année (comme D1). Ta règle du 04/12 « vues DO et Accounting à part » tient dans R1 et R2 ; R3 la casse en partie (dit plus bas).</p>
+<p><b>Novembre 2026, recompté par script :</b> 74 895 940 − 45 050 000 − 4 350 000 + 1 200 000 − 4 100 000 − 7 500 000 = <b>15 095 940</b> (Billed − frais des DO − atelier hors DO + autre entrée − autres dépenses − frais fixes = Net result). Vérifié : égalité exacte. À part : 3 DO sans quantité déchargée ≈ 12,2 M (pas comptés), 17,7 M reçus sur les DO du mois (cash).</p></div>
+
+<h3>Où je saisis quoi : avant / après</h3>
+<div class="tw"><table class="mx">
+<tr><th>Type d'argent</th><th>Avant</th><th>R1 Money</th><th>R2 Tout par DOs</th><th>R3 Journal</th></tr>
+<tr><td>Fuel, allowance, péage d'un trajet</td><td><span class="k do">DO</span></td><td><span class="k do">DO</span></td><td><span class="k do">DOs : + → Cost of a DO</span> ou fiche DO</td><td><span class="k mo">Money : + (DO choisi)</span> ou fiche DO</td></tr>
+<tr><td>Atelier, pneus, pièces</td><td><span class="k two">DO ou Accounting</span></td><td><span class="k mo">Money : + seul</span></td><td><span class="k do">DOs : + → Outside DOs</span></td><td><span class="k mo">Money : + (No DO)</span></td></tr>
+<tr><td>Salaire, imprévu</td><td><span class="k two">Accounting ou frais fixes</span></td><td><span class="k mo">Money : +</span> · salaire mensuel = frais fixes</td><td><span class="k do">DOs : +</span></td><td><span class="k mo">Money : +</span></td></tr>
+<tr><td>Autre entrée (remboursement)</td><td><span class="k mo">Accounting</span></td><td><span class="k mo">Money : +</span></td><td><span class="k do">DOs : +</span></td><td><span class="k mo">Money : +</span></td></tr>
+<tr><td>Paiement reçu, preuve, retenue</td><td><span class="k do">fiche DO</span></td><td><span class="k do">fiche DO</span></td><td><span class="k do">fiche DO</span></td><td><span class="k do">fiche DO</span></td></tr>
+<tr><td>Frais fixes</td><td><span class="k mo">Accounting</span></td><td><span class="k mo">Money</span></td><td><span class="k mo">Accounting (réglage)</span></td><td><span class="k mo">Money</span></td></tr>
+<tr><td>Onglets</td><td>Position · DOs · Reports · Accounting</td><td>Position · DOs · Money</td><td>Position · DOs · Reports · Accounting</td><td>Position · DOs · Reports · Money</td></tr>
+</table></div>
+<p class="insp">Dans les 3, le catalogue « Add cost » d'un DO ne propose plus l'atelier, le salaire ni l'imprévu : ils n'existent plus qu'hors DO. Les 13 lignes déjà posées sur un DO dans la base de test (11,45 M) restent comme elles sont, sauf si tu veux qu'on les déplace (question 2).</p>
+
+<h2>2 · Avant (captures existantes du lot 2)</h2>
+<div class="cmp" style="grid-template-columns:repeat(2,minmax(0,1fr));max-width:840px">
+<div class="col"><div class="lbl red">Avant · Accounting</div><img class="ph" src="img/before-accounting.jpg?v=1212a" alt="Accounting aujourd'hui"><p class="ms">Prod, données réelles de novembre (pas la base de test) : + Expense et + Other income en haut, compte de résultat, bandes sable.</p></div>
+<div class="col"><div class="lbl red">Avant · Reports</div><img class="ph" src="img/before-reports.jpg?v=1212a" alt="Reports aujourd'hui"><p class="ms">Même mois : Activity, Distance, Time, puis Volumes et Road costs (les mêmes frais qu'Accounting).</p></div>
+</div>
+
+<h2>3 · R1 — Un seul onglet Money (recommandé)</h2>
+<div class="cmp">
+<div class="col"><div class="lbl">R1 · Money, résultat · 402</div><img class="ph" src="img/accrep-r1a-402.jpg?v=1212a" alt="R1 résultat 402"></div>
+<div class="col"><div class="lbl">R1 · + hors DO · 402</div><img class="ph" src="img/accrep-r1b-402.jpg?v=1212a" alt="R1 saisie 402"></div>
+<div class="col"><div class="lbl">R1 · résultat · 375×667</div><img class="ph" src="img/accrep-r1a-375.jpg?v=1212a" alt="R1 résultat 375"></div>
+<div class="col"><div class="lbl">R1 · + hors DO · 375×667</div><img class="ph" src="img/accrep-r1b-375.jpg?v=1212a" alt="R1 saisie 375"></div>
+</div>
+<ul class="why">
+<li><b>Ce qui change</b> Reports et Accounting deviennent un onglet <b>Money</b>. En tête, l'année en tosca comme D1 (Billed · Net result de l'année) ; chaque mois est une carte blanche : le compte de résultat complet, puis l'activité qui sert à la compta (DO par marchandise, Margin / DO). En bas, une rangée : Result · Entries · By DO, et un seul +. Le + ne propose que du hors DO ; « Cost of a DO » ouvre le DO. Km, heures, attente et gasoil au ralenti vont dans la fiche du camion sur Position.</li>
+<li><b>Ce que ça règle</b> Plus de doublon (un seul endroit pour l'argent du mois) ; une seule porte par type de dépense ; Money explique où va le reste (« Costs of a DO are entered on the DO »).</li>
+<li><b>Ce que ça coûte</b> Code : un écran Money à partir d'AccountingScreen et des blocs argent de ReportLook2 ; les blocs GPS déplacés dans la fiche Position ; barre d'onglets à 3 (contrôles <code>check:ui</code>, textes EN/ID). Aucune migration. Jess : mêmes outils, seuls ses textes « tampil di Keuangan » à relire. Environ 1 à 1,5 jour, non chiffré finement.</li>
+</ul>
+
+<h2>4 · R2 — Toute la saisie par l'onglet DOs</h2>
+<div class="cmp">
+<div class="col"><div class="lbl">R2 · + de DOs · 402</div><img class="ph" src="img/accrep-r2a-402.jpg?v=1212a" alt="R2 plus 402"></div>
+<div class="col"><div class="lbl">R2 · Accounting lecture seule · 402</div><img class="ph" src="img/accrep-r2b-402.jpg?v=1212a" alt="R2 accounting 402"></div>
+<div class="col"><div class="lbl">R2 · + de DOs · 375×667</div><img class="ph" src="img/accrep-r2a-375.jpg?v=1212a" alt="R2 plus 375"></div>
+<div class="col"><div class="lbl">R2 · Accounting · 375×667</div><img class="ph" src="img/accrep-r2b-375.jpg?v=1212a" alt="R2 accounting 375"></div>
+</div>
+<ul class="why">
+<li><b>Ce qui change</b> Le + de DOs (celui de D1) propose : New DO, Cost of a DO, Expense outside DOs, Other income. Accounting n'a plus de bouton de saisie : il montre le résultat (lecture seule, sauf les frais fixes qui sont un réglage). Reports garde le GPS et perd ses blocs argent.</li>
+<li><b>Ce que ça règle</b> Une seule porte pour tout l'argent ; Accounting ne fait plus que compter, ce qui le rend plus lisible.</li>
+<li><b>Ce que ça coûte</b> Le plus léger en code (une feuille de choix sur le + existant, boutons retirés d'Accounting, blocs argent retirés de Reports). Aucune migration, Jess inchangée. Mais on garde 4 onglets, et un salaire se saisit dans l'onglet des bons de livraison, ce qui peut surprendre.</li>
+</ul>
+
+<h2>5 · R3 — Un journal de caisse unique</h2>
+<div class="cmp">
+<div class="col"><div class="lbl">R3 · Journal · 402</div><img class="ph" src="img/accrep-r3a-402.jpg?v=1212a" alt="R3 journal 402"></div>
+<div class="col"><div class="lbl">R3 · + « Linked to » · 402</div><img class="ph" src="img/accrep-r3b-402.jpg?v=1212a" alt="R3 saisie 402"></div>
+<div class="col"><div class="lbl">R3 · Journal · 375×667</div><img class="ph" src="img/accrep-r3a-375.jpg?v=1212a" alt="R3 journal 375"></div>
+<div class="col"><div class="lbl">R3 · + · 375×667</div><img class="ph" src="img/accrep-r3b-375.jpg?v=1212a" alt="R3 saisie 375"></div>
+</div>
+<ul class="why">
+<li><b>Ce qui change</b> Money devient un journal : toutes les lignes d'argent du mois, jour par jour, chacune marquée de son DO (« DO 25/11 ») ou « Outside DO », avec des filtres All · On a DO · Outside DO · Fixed. Une seule feuille « New expense » pour tout : le 1er champ « Linked to » choisit un DO (autocomplétion) ou « No DO ». Le segment Result montre le compte de résultat (le même que R1).</li>
+<li><b>Ce que ça règle</b> On voit dans une seule liste ce qui est sur un DO et ce qui ne l'est pas : un pneu saisi deux fois se voit tout de suite. Reports garde le GPS et perd ses blocs argent.</li>
+<li><b>Ce que ça coûte</b> Casse en partie ta règle du 04/12 (les frais des DO apparaissent aussi dans Money, en lecture). Le plus cher en code : nouvelle liste qui fusionne dépenses et entrées, feuille de saisie unique à la place de deux. Aucune migration, Jess inchangée. 62 lignes en novembre : il faudra filtrer souvent.</li>
+</ul>
+
+<h2>6 · Questions</h2>
+<div class="card"><ol style="margin:0;padding-left:20px">
+<li>Je pars sur R1 (maquettes codées derrière un lien spécial sur le test, téléphone seulement), ou tu préfères R2 / R3 ?</li>
+<li>Les 13 dépenses d'atelier déjà posées sur un DO (11,45 M dans la base de test) : on les laisse sur leur DO, ou on les passe hors DO (ça change la marge de ces DO, pas le Net result) ?</li>
+<li>Dans les 3 propositions, le catalogue Add cost d'un DO perd atelier, salaire et imprévu. D'accord ?</li>
+</ol></div>
+
+<details><summary>Non vérifié</summary><div class="card"><ul>
+<li>Les captures « Avant » viennent de la prod (vraies données de novembre), pas de la base de test : chiffres différents des maquettes.</li>
+<li>Les maquettes sont des images, rien n'est en ligne sur le test.</li>
+<li>Coût en jours : estimation, pas chiffrée fichier par fichier.</li>
+<li>Salaires en double : vu dans la base de test (simulée) ; à vérifier sur les vraies données avec Jess.</li>
+<li>La place exacte des chiffres GPS dans la fiche du camion (R1) n'est pas dessinée.</li>
+</ul></div></details>
+</main></body></html>

@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>Money — maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#007879;--t8:#00585a;--t1:#e3f0ef;--ink:#1d2424;--ink2:#5b5550;--ink3:#8a8580;--in:#1f7a3d;--neg:#8a4b2a;--td:#a35f0a;--bg:#f6f3ef;--hair:#ece6de;--sbh:54px;--hb:22px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:500 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;position:relative}
+button,.tap,input{touch-action:manipulation;font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+svg{flex:none}
+.sb{position:absolute;top:0;left:0;right:0;height:var(--sbh);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 34px;font-weight:700;font-size:15px;z-index:30;color:#fff}
+.sb i{width:26px;height:12px;border:1.5px solid currentColor;border-radius:4px;display:block;position:relative}.sb i:after{content:"";position:absolute;inset:1.5px;background:currentColor;border-radius:2px}
+.head{position:absolute;left:0;right:0;top:0;background:var(--t);color:#fff;padding:calc(var(--sbh) + 6px) 12px 12px;z-index:20}
+.top{display:flex;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:36px;height:36px;border-radius:50%;background:#b3301f;display:grid;place-items:center;flex:none;box-shadow:0 0 0 2px rgb(255 255 255/.85)}
+.brand b{display:block;font-size:15px;line-height:1.1}.brand small{display:block;font-size:12.5px;font-weight:600;opacity:.85}
+.sp{flex:1}
+.rd{width:44px;height:44px;border-radius:50%;background:rgb(255 255 255/.16);display:grid;place-items:center;flex:none}
+.av{background:#2850a8;color:#fff;font-weight:800;box-shadow:0 0 0 2px rgb(255 255 255/.7)}
+.yrow{display:flex;align-items:flex-end;gap:10px;margin-top:10px}
+.yl b{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1}.yl small{display:block;font-size:13px;font-weight:700;opacity:.9;margin-top:3px}
+.kp{display:flex;gap:14px;margin-left:auto;text-align:right}
+.kp div small{display:block;font-size:12.5px;font-weight:700;opacity:.85}.kp div b{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sc{position:absolute;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;padding:10px 10px 170px;scrollbar-width:none}
+.sc::-webkit-scrollbar{display:none}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgb(0 0 0/.06),0 4px 14px rgb(0 0 0/.04);margin-bottom:10px;overflow:hidden}
+.mh{display:flex;align-items:center;gap:6px;padding:12px 12px 10px;border-bottom:1.5px solid #cfc6ba}
+.mh b{font-size:16px;font-weight:800;color:var(--t8)}.mh small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.mh .r{margin-left:auto;text-align:right}.mh .r b{color:var(--t8);font-variant-numeric:tabular-nums}
+.mc{display:flex;align-items:center;gap:6px;padding:0 12px;min-height:50px}
+.mc b{font-size:15px;font-weight:800}.mc small{font-size:12.5px;color:var(--ink2);font-weight:600}
+.mc .r{margin-left:auto;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.cap{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#69716f;padding:10px 12px 4px}
+.pl{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:7px 12px;border-bottom:1px solid var(--hair);min-height:40px}
+.pl .ic{color:#6c7472;display:grid;place-items:center}
+.pl .lb{font-size:14px;font-weight:700;line-height:1.2}.pl .lb small{display:block;font-size:12px;font-weight:600;color:var(--ink2)}
+.pl .a{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.in{color:var(--in)}.out{color:var(--neg)}.mg{color:var(--t8)}.rcv{color:var(--ink)}
+.pl.sub{background:var(--t1);border-bottom:1.5px solid #b9d6d4}.pl.sub .lb{color:var(--t8)}
+.pl.net{background:var(--t);color:#fff;border:0;min-height:48px}.pl.net .lb,.pl.net .a,.pl.net .ic{color:#fff}.pl.net .a{font-size:15.5px}
+.side{display:flex;justify-content:space-between;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink2);border-top:1px solid var(--hair)}
+.side b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 7px;border-radius:6px;font-size:11.5px;font-weight:800;white-space:nowrap}
+.chip.do{background:#e3f0ef;color:var(--t8)}.chip.off{background:#f1ece4;color:#6b5a45}.chip.fx{background:#eceff3;color:#4a5560}
+.jd{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#69716f;padding:8px 12px 3px;background:#fff;border-bottom:1px solid var(--hair)}
+.jl{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:8px;padding:7px 12px;border-bottom:1px solid var(--hair);min-height:48px}
+.jl .lb{font-size:14px;font-weight:700;line-height:1.2;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.jl .lb small{font-size:12.5px;font-weight:600;color:var(--ink2);width:100%}
+.jl .a{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* barres du bas */
+.tabs{position:absolute;left:12px;right:12px;bottom:var(--hb);height:64px;border-radius:32px;background:rgb(255 255 255/.94);backdrop-filter:blur(18px);box-shadow:0 4px 20px rgb(0 0 0/.14);display:flex;align-items:center;justify-content:space-around;padding:0 6px;z-index:25}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#222;height:56px;flex:1;justify-content:center;border-radius:28px}
+.tabs button.on{background:#f1efeb;color:var(--t)}
+.cmd{position:absolute;left:12px;right:12px;bottom:calc(var(--hb) + 72px);height:56px;border-radius:28px;background:#fff;box-shadow:0 4px 18px rgb(0 0 0/.13);display:flex;align-items:center;gap:6px;padding:6px;z-index:24}
+.seg{flex:1;display:flex;background:#f1efeb;border-radius:22px;height:44px;padding:3px;min-width:0}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:19px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.plus{width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;flex:none}
+.plus.txt{width:auto;border-radius:22px;padding:0 14px 0 10px;display:flex;gap:4px;font-weight:800;font-size:14px}
+/* feuille */
+.veil{position:absolute;inset:0;background:rgb(20 30 30/.34);z-index:40}
+.sheet{position:absolute;left:8px;right:8px;bottom:8px;background:#fff;border-radius:30px;z-index:41;padding:8px 14px 18px;box-shadow:0 -4px 30px rgb(0 0 0/.18)}
+.grab{width:36px;height:5px;border-radius:3px;background:rgb(60 60 67/.3);margin:0 auto 8px}
+.sheet h3{margin:0;text-align:center;font-size:17px;font-weight:800}.sheet .st{text-align:center;font-size:13px;color:var(--ink2);font-weight:600;margin:2px 0 12px}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 12px;border-radius:16px;background:#f4f8f8;margin-bottom:8px}
+.opt .oi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;color:var(--t8);flex:none}
+.opt b{display:block;font-size:15px;font-weight:800}.opt small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.fl{font-size:12.5px;font-weight:800;color:var(--ink2);display:flex;align-items:center;gap:5px;margin:10px 2px 5px}
+.fl em{font-style:normal;font-weight:600;color:var(--ink3)}
+.fi{height:48px;border-radius:12px;border:1.5px solid #c5d3d2;background:#fff;display:flex;align-items:center;padding:0 12px;font-size:16px;font-weight:600;gap:8px}
+.fi.focus{border-color:var(--t);box-shadow:0 0 0 3px rgb(0 120 121/.18)}
+.fi .ph{color:var(--ink3)}
+.caret{width:2px;height:20px;background:var(--t);margin-left:-6px}
+.menu{border-radius:12px;background:#fff;box-shadow:0 6px 24px rgb(0 0 0/.18);overflow:hidden;margin-top:4px}
+.menu div{min-height:40px;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:14px;font-weight:600;border-bottom:1px solid var(--hair)}
+.menu div.hl{background:var(--t1)}
+.menu div small{margin-left:auto;color:var(--ink2);font-size:12.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.save{height:50px;border-radius:25px;background:var(--t);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;margin-top:14px}
+.ro{font-size:12.5px;color:var(--ink2);font-weight:600;padding:9px 12px;display:flex;gap:6px;align-items:center;border-top:1px solid var(--hair)}
+.note{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+@media (max-width:389px){.kp{gap:10px}.kp div b{font-size:14.5px}.yl b{font-size:25px}.pl .a,.jl .a{font-size:13.5px}.pl .lb{font-size:13.5px}}
+</style></head><body>
+<div id="app"></div>
+<script>
+const I={
+pin:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+doc:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+bars:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 20V11M12 20V5M18 20v-6"/></svg>',
+wal:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7V6a2 2 0 0 1 2-2h10v3M16 13.5h.01"/></svg>',
+bell:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg>',
+truck:'<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M2 7h11v8H2zM13 10h4l3 3v2h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>',
+plus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>',
+chevr:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>',
+coins:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3M15 11c3.3 0 6 1.3 6 3s-2.7 3-6 3-6-1.3-6-3 2.7-3 6-3zM9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-3"/></svg>',
+road:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 21L9 3M19 21L15 3M12 6v2M12 11v2M12 16v2"/></svg>',
+wrench:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8 6.2 21l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>',
+box:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg>',
+user:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+in:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v12M6 10l6 6 6-6M5 20h14"/></svg>',
+cal:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+lock:'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+drop:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg>',
+};
+const v=new URLSearchParams(location.search).get('v')||'r1a';
+const rp=n=>(n<0?'−':'')+'Rp '+Math.abs(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const head=(kp,sub)=>`<div class="sb"><span>9:41</span><i></i></div><div class="head"><div class="top"><div class="brand"><span class="logo">${I.truck}</span><div><b>Muatku</b><small>21:47 WIB</small></div></div><span class="sp"></span><span class="rd">${I.bell}</span><span class="rd av">A</span></div>
+<div class="yrow"><div class="yl"><b>2026 <span style="font-size:16px;vertical-align:4px">${I.chev}</span></b><small>${sub}</small></div><div class="kp">${kp.map(k=>`<div><small>${k[0]}</small><b>${k[1]}</b></div>`).join('')}</div></div></div>`;
+const tabs=(list,on)=>`<nav class="tabs">${list.map(([n,ic])=>`<button class="${n===on?'on':''}">${I[ic]}<span>${n}</span></button>`).join('')}</nav>`;
+const T4=[['Position','pin'],['DOs','doc'],['Reports','bars'],['Accounting','wal']];
+const PL=(o={})=>`
+<div class="pl"><span class="ic in">${I.coins}</span><span class="lb">Billed<small>17 DO · 337.32 t unloaded</small></span><span class="a in">${rp(74895940)}</span></div>
+<div class="pl"><span class="ic">${I.road}</span><span class="lb">DO costs<small>road 42.6 M · DO purchase 2.85 M · driver deductions −0.4 M</small></span><span class="a out">− ${rp(45050000)}</span></div>
+<div class="pl"><span class="ic">${I.wrench}</span><span class="lb">Workshop outside DOs<small>5 entries</small></span><span class="a out">− ${rp(4350000)}</span></div>
+<div class="pl sub"><span class="ic mg">=</span><span class="lb">Trip margin · 34 %</span><span class="a mg">${rp(25495940)}</span></div>
+<div class="pl"><span class="ic in">${I.in}</span><span class="lb">Other income<small>1 entry · refund</small></span><span class="a in">+ ${rp(1200000)}</span></div>
+<div class="pl"><span class="ic">${I.user}</span><span class="lb">Other expenses<small>salary 3.5 M · unexpected 0.6 M</small></span><span class="a out">− ${rp(4100000)}</span></div>
+<div class="pl"><span class="ic">${I.cal}</span><span class="lb">Monthly fixed costs<small>${o.fixedSub||'3 items · edit'}</small></span><span class="a out">− ${rp(7500000)}</span></div>
+<div class="pl net"><span class="ic">=</span><span class="lb">Net result</span><span class="a">${rp(15095940)}</span></div>
+<div class="side"><span>Not yet counted · 3 DO without unloaded qty</span><b>≈ 12.2 M</b></div>
+<div class="side"><span>Received on these DOs · cash, not income</span><b>17.7 M</b></div>`;
+const months=(list)=>list.map(([m,s,r,c])=>`<div class="card"><div class="mc"><span style="color:var(--ink2)">${I.chevr}</span><div><b>${m}</b> <small>${s}</small></div><span class="r ${c}">${r}</span></div></div>`).join('');
+const OLD=[['Oct 2026','21 DO','22.6 M','mg'],['Sep 2026','20 DO','32.9 M','mg'],['Aug 2026','16 DO','16.2 M','mg']];
+let h='';
+if(v==='r1a'){
+ h=head([['Billed','1,054 M'],['Net result','343.8 M']],'233 DO · Jan–Nov')+`<div class="sc" id="sc">
+ <div class="card"><div class="mh"><span style="color:var(--t8)">${I.chev}</span><div><b>Nov 2026</b><small>20 DO · result of the month</small></div><div class="r"><small style="font-size:12.5px;font-weight:700;color:var(--ink2)">Net result</small><br><b>15.1 M</b></div></div>
+ ${PL()}
+ <div class="cap">Activity of the month</div>
+ <div class="pl"><span class="ic">${I.box}</span><span class="lb">20 DO · 4 cargos<small>Sirtu 16 · Batu 2 · Batu 5–7 1 · Batu bara 1 · unloaded qty on 17 of 20</small></span><span class="a">Margin / DO<br><span class="mg">1.5 M</span></span></div>
+ <div class="note">${I.pin}<span>Km, hours, waiting in zones: truck sheet on Position</span></div>
+ </div>${months(OLD)}</div>
+ <div class="cmd"><div class="seg"><span class="on">Result</span><span>Entries</span><span>By DO</span></div><button class="plus">${I.plus}</button></div>`+tabs([['Position','pin'],['DOs','doc'],['Money','wal']],'Money');
+}
+if(v==='r1b'){
+ h=head([['Billed','1,054 M'],['Net result','343.8 M']],'233 DO · Jan–Nov')+`<div class="sc" id="sc">
+ <div class="card"><div class="mh"><span style="color:var(--t8)">${I.chev}</span><div><b>Nov 2026</b><small>entries outside DOs · 8</small></div><div class="r"><small style="font-size:12.5px;font-weight:700;color:var(--ink2)">Net</small><br><b class="out">− 7.25 M</b></div></div>
+ <div class="jd">23 Nov</div>
+ <div class="jl"><span class="lb">Tyres<small>Workshop · photo</small></span><span class="a out">− 1.4 M</span></div>
+ <div class="jl"><span class="lb">Spare parts<small>Workshop</small></span><span class="a out">− 250 k</span></div>
+ <div class="jd">22 Nov</div>
+ <div class="jl"><span class="lb">Spare parts<small>Workshop</small></span><span class="a out">− 1.65 M</span></div>
+ <div class="jl"><span class="lb">Mechanic labour<small>Workshop</small></span><span class="a out">− 600 k</span></div>
+ <div class="jd">21 Nov</div>
+ <div class="jl"><span class="lb">Service<small>Workshop</small></span><span class="a out">− 450 k</span></div>
+ <div class="jd">19 Nov</div>
+ <div class="jl"><span class="lb">Unexpected<small>Other expense</small></span><span class="a out">− 600 k</span></div>
+ <div class="jd">18 Nov</div>
+ <div class="jl"><span class="lb">Refund<small>Other income</small></span><span class="a in">+ 1.2 M</span></div>
+ <div class="jd">15 Nov</div>
+ <div class="jl"><span class="lb">Salary<small>Other expense</small></span><span class="a out">− 3.5 M</span></div>
+ <div class="note">${I.doc}<span>Costs of a DO are entered on the DO (DOs tab), never here.</span></div>
+ </div></div>
+ <div class="veil"></div><div class="sheet"><div class="grab"></div><h3>New entry</h3><div class="st">Outside DOs · for a DO, use the DO</div>
+ <div class="opt"><span class="oi">${I.wrench}</span><div><b>Expense outside DOs</b><small>Workshop, salary, unexpected</small></div></div>
+ <div class="opt"><span class="oi" style="color:var(--in)">${I.in}</span><div><b>Other income</b><small>Refund, sale, other</small></div></div>
+ <div class="opt"><span class="oi">${I.doc}</span><div><b>Cost of a DO</b><small>Opens the DO to add the cost</small></div></div>
+ </div>`;
+}
+if(v==='r2a'){
+ const row=(d,w,c,cl,b,m,r)=>`<div class="jl" style="grid-template-columns:minmax(0,1fr) 56px 56px 60px;padding-right:4px"><span class="lb" style="display:block"><span style="font-size:15px;font-weight:800">${d}</span> <span style="font-size:13px;color:var(--ink2);font-weight:600">${w}</span> · ${c}<small style="display:block">${cl}</small></span><span class="a in" style="text-align:right">${b}</span><span class="a mg" style="text-align:right">${m}</span><span class="a" style="text-align:right">${r}</span></div>`;
+ h=head([['Billed','≈1,066 M'],['Margin','≈492 M'],['To receive','≈63.9 M']],'233 DO')+`<div class="sc" id="sc" style="padding:0;background:#fff">
+ ${row('25','Wed','Sirtu','Budi Santoso','4 M','1.6 M','4 M')}${row('24','Tue','Batu 5–7','CV Karya Bangun Riau','4 M','1.4 M','1.5 M')}${row('20','Fri','Sirtu','Budi Santoso','4.1 M','1.8 M','—')}${row('19','Thu','Sirtu','PT Rumbai Material Jaya','5.5 M','3.3 M','—')}${row('18','Wed','Sirtu','Budi Santoso','≈4 M','≈1.7 M','≈3 M')}${row('17','Tue','Sirtu','CV Karya Bangun Riau','5.7 M','3.7 M','5.7 M')}
+ </div>
+ <div class="veil"></div><div class="sheet"><div class="grab"></div><h3>Add</h3><div class="st">Everything with money starts here</div>
+ <div class="opt"><span class="oi">${I.doc}</span><div><b>New DO</b><small>Cargo, client, loading → unloading</small></div></div>
+ <div class="opt"><span class="oi">${I.road}</span><div><b>Cost of a DO</b><small>Pick the DO, then fuel, allowance…</small></div></div>
+ <div class="opt"><span class="oi">${I.wrench}</span><div><b>Expense outside DOs</b><small>Workshop, salary, unexpected</small></div></div>
+ <div class="opt"><span class="oi" style="color:var(--in)">${I.in}</span><div><b>Other income</b><small>Refund, sale, other</small></div></div>
+ </div>`;
+}
+if(v==='r2b'){
+ h=head([['Billed','1,054 M'],['Net result','343.8 M']],'233 DO · Jan–Nov')+`<div class="sc" id="sc">
+ <div class="card"><div class="mh"><span style="color:var(--t8)">${I.chev}</span><div><b>Nov 2026</b><small>20 DO · result of the month</small></div><div class="r"><small style="font-size:12.5px;font-weight:700;color:var(--ink2)">Net result</small><br><b>15.1 M</b></div></div>
+ ${PL({fixedSub:'3 items · edit (admin, accounting)'})}
+ <div class="ro">${I.lock}<span>Read only · entries are made with + on DOs</span></div>
+ </div>${months(OLD)}</div>
+ <div class="cmd"><div class="seg"><span class="on">Result</span><span>Costs</span><span>Ratios</span></div></div>`+tabs(T4,'Accounting');
+}
+if(v==='r3a'||v==='r3b'){
+ const L=(lb,sub,chip,a,c)=>`<div class="jl"><span class="lb">${lb} ${chip}<small>${sub}</small></span><span class="a ${c}">${a}</span></div>`;
+ const D=n=>`<span class="chip do">${n}</span>`, O='<span class="chip off">Outside DO</span>';
+ h=head([['Revenue','1,055 M'],['Costs','711.3 M'],['Net','343.8 M']],'233 DO · cash book')+`<div class="sc" id="sc">
+ <div class="card" style="overflow:visible"><div class="mh"><span style="color:var(--t8)">${I.chev}</span><div><b>Nov 2026</b><small>62 entries · 20 DO</small></div><div class="r"><small style="font-size:12.5px;font-weight:700;color:var(--ink2)">Net result</small><br><b>15.1 M</b></div></div>
+ <div style="display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--hair);overflow:hidden">
+  <span class="chip" style="height:32px;padding:0 12px;border-radius:16px;background:var(--t);color:#fff;font-size:13px">All</span><span class="chip do" style="height:32px;padding:0 12px;border-radius:16px;font-size:13px">On a DO</span><span class="chip off" style="height:32px;padding:0 12px;border-radius:16px;font-size:13px">Outside DO</span><span class="chip fx" style="height:32px;padding:0 12px;border-radius:16px;font-size:13px">Fixed</span></div>
+ <div class="jd">25 Nov</div>
+ ${L('Trip allowance','Sirtu',D('DO 25/11'),'− 1.9 M','out')}${L('Fuel','Sirtu',D('DO 25/11'),'− 414.5 k','out')}
+ <div class="jd">24 Nov</div>
+ ${L('Trip allowance','Batu 5–7',D('DO 24/11'),'− 2.6 M','out')}
+ <div class="jd">23 Nov</div>
+ ${L('Tyres','Workshop',O,'− 1.4 M','out')}${L('Spare parts','Workshop',O,'− 250 k','out')}
+ <div class="jd">22 Nov</div>
+ ${L('Spare parts','Workshop',O,'− 1.65 M','out')}${L('Mechanic labour','Workshop',O,'− 600 k','out')}
+ </div></div>
+ <div class="cmd"><div class="seg"><span class="on">Lines</span><span>Result</span></div><button class="plus">${I.plus}</button></div>`+tabs(T4.slice(0,3).concat([['Money','wal']]),'Money');
+}
+if(v==='r3b'){
+ h+=`<div class="veil"></div><div class="sheet"><div class="grab"></div><h3>New expense</h3><div class="st">One form for every expense</div>
+ <div class="fl">${I.doc} Linked to</div>
+ <div class="fi focus"><span>DO 2</span><span class="caret"></span></div>
+ <div class="menu"><div class="hl"><span><b>DO 2</b>4/11 · Batu 5–7 · CV Karya Bangun Riau</span></div><div><span><b>DO 2</b>0/11 · Sirtu · Budi Santoso</span></div><div style="color:var(--t8);font-weight:700">No DO · workshop, salary, unexpected</div></div>
+ <div class="pair"><div><div class="fl">${I.coins} Category</div><div class="fi"><span class="ph">Fuel</span></div></div><div><div class="fl">${I.cal} Date</div><div class="fi">Tue 24 Nov</div></div></div>
+ <div class="fl">${I.coins} Amount</div><div class="fi"><span class="ph">Rp 0</span></div>
+ <div class="save">Save</div></div>`;
+}
+document.getElementById('app').innerHTML=h;
+const sc=document.getElementById('sc'),hd=document.querySelector('.head');
+if(sc&&hd)sc.style.top=hd.getBoundingClientRect().height+'px';
+</script></body></html>
