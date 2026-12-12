@@ -54,8 +54,8 @@ svg{flex:none}
 .tabs button.on{background:#f1efeb;color:var(--t)}
 .cmd{position:absolute;left:12px;right:12px;bottom:calc(var(--hb) + 72px);height:56px;border-radius:28px;background:#fff;box-shadow:0 4px 18px rgb(0 0 0/.13);display:flex;align-items:center;gap:6px;padding:6px;z-index:24}
 .seg{flex:1;display:flex;background:#f1efeb;border-radius:22px;height:44px;padding:3px;min-width:0}
-.seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:19px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
-.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.seg>span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:19px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.seg>span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
 .plus{width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;flex:none}
 .plus.txt{width:auto;border-radius:22px;padding:0 14px 0 10px;display:flex;gap:4px;font-weight:800;font-size:14px}
 /* feuille */
@@ -80,6 +80,27 @@ svg{flex:none}
 .save{height:50px;border-radius:25px;background:var(--t);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;margin-top:14px}
 .ro{font-size:12.5px;color:var(--ink2);font-weight:600;padding:9px 12px;display:flex;gap:6px;align-items:center;border-top:1px solid var(--hair)}
 .note{display:flex;gap:8px;align-items:center;padding:10px 12px;font-size:13px;font-weight:600;color:var(--ink2)}
+/* R1 · DOs */
+.tdo{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;background:#fff;color:var(--td);font-weight:800;font-size:12.5px;margin-left:4px;vertical-align:1px}
+.dg{display:grid;grid-template-columns:minmax(0,1fr) 56px 60px 66px;column-gap:8px;align-items:center;padding:0 10px 0 12px}
+.dh{font-size:12px;font-weight:700;color:var(--ink2);min-height:30px;border-bottom:1px solid var(--hair)}
+.dh span,.dr .n,.dm .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dm{min-height:58px;border-bottom:1.5px solid #cfc6ba}
+.dm .t{display:flex;align-items:center;gap:4px;min-width:0}.dm .t b{font-size:16px;font-weight:800;color:var(--t8);display:block;line-height:1.15}.dm .t small{font-size:12.5px;font-weight:600;color:var(--ink2)}
+.dm .n{font-size:14px;font-weight:800}
+.wk{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#69716f;padding:8px 12px 3px;border-bottom:1px solid var(--hair)}.wk em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:600}
+.dr{min-height:52px;border-bottom:1px solid var(--hair);padding-top:6px;padding-bottom:6px}
+.dr .l{font-size:14px;font-weight:600;line-height:1.25;min-width:0}.dr .l b{font-size:16px;font-weight:800}.dr .l i{font-style:normal;color:var(--ink2);font-size:13px}.dr .l small{display:block;font-size:13px;color:var(--ink2);font-weight:600}
+.dr .n{font-size:14px;font-weight:800;line-height:1.15}.dr .n small{display:block;font-size:11px;font-weight:600;color:var(--ink3)}
+.dr .es{color:var(--ink3)}.dr .tdl{color:var(--td);font-weight:800}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink2)}.foot b{color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+.mcd{display:grid;grid-template-columns:minmax(0,1fr) 56px 60px 66px;column-gap:8px;align-items:center;padding:0 10px 0 12px;min-height:50px}
+.mcd .t{display:flex;align-items:center;gap:6px}.mcd b{font-size:15px;font-weight:800}.mcd small{font-size:12.5px;color:var(--ink2);font-weight:600}.mcd .n{text-align:right;font-weight:800;font-size:13.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:10px;background:var(--t8);color:#fff;font-size:11.5px;font-weight:800;padding:0 5px}
+.cm{position:relative}.cm .menu{position:absolute;left:0;right:0;top:100%;z-index:3}.cm .menu div{min-height:38px}
+.menu div.to{color:var(--ink2);background:#f4f8f8;border-bottom:0}
+.menu div.to b{color:var(--t8)}
+@media (max-width:389px){.dg,.mcd{grid-template-columns:minmax(0,1fr) 52px 54px 64px;column-gap:6px}.dh{font-size:11.5px}.dr .n,.dm .n{font-size:13.5px}}
 @media (max-width:389px){.kp{gap:10px}.kp div b{font-size:14.5px}.yl b{font-size:25px}.pl .a,.jl .a{font-size:13.5px}.pl .lb{font-size:13.5px}}
 </style></head><body>
 <div id="app"></div>
@@ -205,6 +226,33 @@ if(v==='r3b'){
  <div class="pair"><div><div class="fl">${I.coins} Category</div><div class="fi"><span class="ph">Fuel</span></div></div><div><div class="fl">${I.cal} Date</div><div class="fi">Tue 24 Nov</div></div></div>
  <div class="fl">${I.coins} Amount</div><div class="fi"><span class="ph">Rp 0</span></div>
  <div class="save">Save</div></div>`;
+}
+if(v==='r1d'||v==='r1c'){
+ // Base de TEST (lecture seule), nov. 2026 : Billed = prix × qté déchargée ; Margin = Billed − frais du DO (retenues déduites) ;
+ // DO « to do » (sans qté déchargée) : Billed estimé en gris, Margin = frais déjà comptés (comme Money). To receive : D1 codé.
+ const R=(d,w,c,cl,b,m,r,todo)=>`<div class="dg dr"><span class="l">${todo?'<span class="tdl">To do · </span>':''}<b>${d}</b> <i>${w}</i> · ${c}<small>${cl}</small></span><span class="n ${todo?'es':'in'}">${b}${todo?'<small>not billed</small>':''}</span><span class="n ${m[0]==='−'?'out':'mg'}">${m}${todo?'<small>costs</small>':''}</span><span class="n rcv">${r}</span></div>`;
+ const W=(t,n)=>`<div class="wk">${t} <em>· ${n} DO</em></div>`;
+ h=head([['Billed','1,054 M'],['DO margin','481.1 M'],['To receive','≈93 M']],'233 DO · <span class="tdo">3 to do</span>')+`<div class="sc" id="sc">
+ <div class="card"><div class="dg dh"><span style="text-align:left">Day · Cargo</span><span>Billed</span><span>Margin</span><span>To receive</span></div>
+ <div class="dg dm"><span class="t"><span style="color:var(--t8)">${I.chev}</span><span><b>Nov 2026</b><small>20 DO · <span style="color:var(--td);font-weight:800">3 to do</span></small></span></span><span class="n in">74.9 M</span><span class="n mg">29.8 M</span><span class="n rcv">≈18.7 M</span></div>
+ ${W('23–29 Nov',2)}${R(25,'Wed','Sirtu','Budi Santoso','4 M','1.6 M','4 M')}${R(24,'Tue','Batu 5–7','CV Karya Bangun Riau','4 M','1.4 M','1.5 M')}
+ ${W('16–22 Nov',5)}${R(20,'Fri','Sirtu','Budi Santoso','4.1 M','1.8 M','—')}${R(19,'Thu','Sirtu','PT Rumbai Material Jaya','5.5 M','3.3 M','—')}${R(18,'Wed','Sirtu','Budi Santoso','≈4 M','− 2.3 M','≈3 M',1)}${R(17,'Tue','Sirtu','CV Karya Bangun Riau','5.7 M','3.7 M','—')}${R(16,'Mon','Sirtu','Budi Santoso','≈4 M','− 3.5 M','≈4 M',1)}
+ ${W('9–15 Nov',8)}${R(15,'Sun','Sirtu','Budi Santoso','≈4.2 M','− 979 k','≈4.2 M',1)}${R(14,'Sat','Batu','CV Karya Bangun Riau','4.1 M','2.3 M','—')}${R(13,'Fri','Sirtu','CV Karya Bangun Riau','4.1 M','2.1 M','2.1 M')}${R(12,'Thu','Sirtu','CV Karya Bangun Riau','5.8 M','3.8 M','—')}${R(11,'Wed','Sirtu','Budi Santoso','4 M','1.8 M','—')}${R(10,'Tue','Sirtu','PT Rumbai Material Jaya','5.3 M','3.3 M','—')}${R(9,'Mon','Sirtu','CV Karya Bangun Riau','2.4 M','266 k','—')}${R(9,'Mon','Sirtu','PT Rumbai Material Jaya','1.7 M','581 k','—')}
+ ${W('2–8 Nov',5)}${R(7,'Sat','Sirtu','PT Rumbai Material Jaya','5.3 M','2.3 M','—')}${R(6,'Fri','Sirtu','Budi Santoso','5.3 M','3 M','—')}${R(5,'Thu','Sirtu','CV Karya Bangun Riau','4 M','2.1 M','—')}${R(3,'Tue','Batu bara','PT Andalan Kertas Sejahtera','5.7 M','1.4 M','—')}${R(2,'Mon','Batu','Budi Santoso','4 M','1.8 M','—')}
+ <div class="foot"><span>Workshop outside DOs is not here: it lives in Money</span><b>4.35 M</b></div>
+ </div>
+ ${[['Oct 2026','21 DO','101.9 M','37.5 M'],['Sep 2026','20 DO','96.9 M','44.7 M'],['Aug 2026','16 DO','80.6 M','32.2 M']].map(([m,s,b,g])=>`<div class="card"><div class="mcd"><span class="t"><span style="color:var(--ink2)">${I.chevr}</span><span><b>${m}</b> <small>${s}</small></span></span><span class="n in">${b}</span><span class="n mg">${g}</span><span class="n rcv">—</span></div></div>`).join('')}
+ </div>
+ <div class="cmd"><div class="seg"><span class="on">Money</span><span>Status <span class="cnt">3</span></span><span>Trip</span></div><button class="plus" aria-label="New DO">${I.plus}</button></div>`+tabs([['Position','pin'],['DOs','doc'],['Money','wal']],'DOs');
+}
+if(v==='r1c'){
+ h+=`<div class="veil"></div><div class="sheet"><div class="grab"></div><h3>Add cost</h3><div class="st">DO Tue 24 Nov · Batu 5–7 · CV Karya Bangun Riau</div>
+ <div class="fl">${I.coins} Trip cost</div>
+ <div class="cm"><div class="fi focus"><span class="caret" style="margin:0 -6px 0 0"></span><span class="ph">E.g. Fuel</span></div>
+ <div class="menu"><div class="hl">${I.road}<span>Trip allowance</span></div><div>${I.drop}<span>Fuel</span></div><div>${I.road}<span>Toll</span></div><div>${I.box}<span>DO purchase</span></div><div style="color:var(--t8);font-weight:700">${I.plus.replace(/22/g,'18')}<span>New trip cost</span></div><div class="to">${I.wal.replace(/22/g,'18')}<span>Workshop, salary, unexpected <b>→ Money</b></span></div></div></div>
+ <div class="pair"><div><div class="fl">${I.cal} Date</div><div class="fi">Tue 24 Nov</div></div><div><div class="fl">${I.coins} Amount</div><div class="fi"><span class="ph">Rp 0</span></div></div></div>
+ <div class="fl">${I.doc} Note, proof <em>· Optional</em></div><div class="fi"><span class="ph">E.g. receipt photo</span></div>
+ <div class="save">Add cost</div></div>`;
 }
 document.getElementById('app').innerHTML=h;
 const sc=document.getElementById('sc'),hd=document.querySelector('.head');
