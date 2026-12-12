@@ -21,6 +21,8 @@ img.ph{display:block;width:100%;max-width:402px;margin:0 auto;border-radius:22px
 .k{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12.5px;font-weight:800;white-space:nowrap}.k.do{background:#e3f0ef;color:var(--t8)}.k.mo{background:#f1ece4;color:#6b5a45}.k.two{background:#f6e3da;color:var(--neg)}
 details{margin:12px 0}summary{font-weight:800;color:var(--t8);min-height:44px;line-height:44px;cursor:pointer;touch-action:manipulation}
 @media (max-width:1000px){.cmp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.tw table{min-width:620px}.tw{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 22px),transparent)}.tw:before{content:none}.swipe{display:block}}
+.swipe{display:none;font-size:12.5px;color:var(--ink2);margin:8px 0 -4px}
 </style></head><body>
 <header><div class="wrap"><p><a href="index.html">← Lot 2</a> · <a href="dos-scratch.html">← DOs D1 (point de départ)</a></p>
 <h1>Accounting et Reports : un doublon, et l'argent saisi à deux endroits</h1>
@@ -34,7 +36,7 @@ details{margin:12px 0}summary{font-weight:800;color:var(--t8);min-height:44px;li
 <p class="insp">Lu dans <code>ReportScreen.tsx</code>, <code>ReportLook2.tsx</code>, <code>opsReport.ts</code>, <code>accounting/model.ts</code>, <code>App.tsx</code>, l'outil de Jess <code>muatku_add_expense</code>, et la base de TEST en lecture seule. Chiffres de novembre 2026 recomptés par script avec les règles de l'app.</p>
 
 <h3>Ce qu'affichent les deux onglets pour le même mois</h3>
-<div class="tw"><table>
+<p class="swipe">Tableau large : glisse vers la gauche pour la suite.</p><div class="tw"><table>
 <tr><th>Chiffre ou bloc</th><th>Accounting</th><th>Reports</th><th>Source</th><th>Doublon ?</th></tr>
 <tr><td>Choix du mois ‹ novembre ›</td><td>oui</td><td>oui</td><td>même composant <code>MonthNav</code></td><td class="d">oui</td></tr>
 <tr><td>Nombre de DO du mois</td><td>« 20 DO »</td><td>« DOs 20 »</td><td>table <code>dos</code></td><td class="d">oui</td></tr>
@@ -47,7 +49,7 @@ details{margin:12px 0}summary{font-weight:800;color:var(--t8);min-height:44px;li
 <p class="insp">En clair : tout ce que Reports montre sur l'argent est déjà dans Accounting, calculé par la même fonction. Ce qui est propre à Reports, c'est le GPS, et le GPS parle du camion, pas de la compta.</p>
 
 <h3>Où on saisit de l'argent aujourd'hui</h3>
-<div class="tw"><table>
+<p class="swipe">Tableau large : glisse vers la gauche pour la suite.</p><div class="tw"><table>
 <tr><th>Quoi</th><th>Où dans l'app</th><th>Qui</th><th>Table</th><th>Dans la base de test</th></tr>
 <tr><td>Dépense d'un DO (fuel, allowance, péage, achat du DO…)</td><td>fiche DO → Add cost</td><td>expense.edit</td><td><code>expenses</code> avec <code>do_id</code></td><td class="n">964 lignes</td></tr>
 <tr><td>Dépense hors DO : atelier, salaire, imprévu, autre</td><td>Accounting → + Expense (et les « + » de chaque liste)</td><td>expense.edit</td><td><code>expenses</code> avec <code>day</code>, sans DO</td><td class="n">32 lignes</td></tr>
@@ -70,7 +72,7 @@ details{margin:12px 0}summary{font-weight:800;color:var(--t8);min-height:44px;li
 <p><b>Novembre 2026, recompté par script :</b> 74 895 940 − 45 050 000 − 4 350 000 + 1 200 000 − 4 100 000 − 7 500 000 = <b>15 095 940</b> (Billed − frais des DO − atelier hors DO + autre entrée − autres dépenses − frais fixes = Net result). Vérifié : égalité exacte. À part : 3 DO sans quantité déchargée ≈ 12,2 M (pas comptés), 17,7 M reçus sur les DO du mois (cash).</p></div>
 
 <h3>Où je saisis quoi : avant / après</h3>
-<div class="tw"><table class="mx">
+<p class="swipe">Tableau large : glisse vers la gauche pour la suite.</p><div class="tw"><table class="mx">
 <tr><th>Type d'argent</th><th>Avant</th><th>R1 Money</th><th>R2 Tout par DOs</th><th>R3 Journal</th></tr>
 <tr><td>Fuel, allowance, péage d'un trajet</td><td><span class="k do">DO</span></td><td><span class="k do">DO</span></td><td><span class="k do">DOs : + → Cost of a DO</span> ou fiche DO</td><td><span class="k mo">Money : + (DO choisi)</span> ou fiche DO</td></tr>
 <tr><td>Atelier, pneus, pièces</td><td><span class="k two">DO ou Accounting</span></td><td><span class="k mo">Money : + seul</span></td><td><span class="k do">DOs : + → Outside DOs</span></td><td><span class="k mo">Money : + (No DO)</span></td></tr>
