@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>DOs maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#007879;--t8:#00585a;--ink:#1d2424;--ink2:#5b5550;--ink3:#8a8580;--in:#1f7a3d;--td:#8f520c;--bg:#f6f3ef;--hair:#ece6de;--cw1:66px;--cw2:62px;--cw3:76px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:500 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+button,.tap{touch-action:manipulation;font:inherit;color:inherit;border:0;background:none;padding:0}
+.sb{height:var(--sbh);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px 34px;font-weight:700;font-size:15px}
+.sb i{width:26px;height:12px;border:1.5px solid var(--ink);border-radius:4px;display:block;position:relative}.sb i:after{content:"";position:absolute;inset:1.5px;background:var(--ink);border-radius:2px}
+.top{height:62px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:24px;height:48px;padding:0 16px 0 6px;box-shadow:0 1px 4px rgb(0 0 0/.08);flex:none}.pill.lo{padding:0 6px}
+.logo{width:36px;height:36px;flex:none;border-radius:50%;background:#b3301f;display:grid;place-items:center}.pill b{display:block;font-size:15px;line-height:1.05;font-weight:800}.pill small{display:block;margin-top:3px;font-size:13px;font-weight:700}
+.rd{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.08)}.rd+.rd{margin-left:0}.av{background:#2850a8;color:#fff;font-weight:800}
+.sc{position:absolute;left:0;right:0;top:calc(var(--sbh) + 62px);bottom:0;overflow-y:auto;overflow-x:hidden;background:#fff}
+.v-b .sc,.v-c .sc{background:var(--bg)}
+.g{display:grid;grid-template-columns:minmax(0,1fr) var(--cw1) var(--cw2) var(--cw3);align-items:center}
+.g>.n{text-align:right;padding-right:9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n.in{color:var(--in)}.n.mg{color:var(--t8)}.n.du{color:var(--ink)}.n.z{color:var(--ink3);font-weight:600}
+.hd{position:sticky;top:0;z-index:5;height:30px;background:#fff;font-size:12.5px;font-weight:800;color:var(--ink2);border-bottom:1.5px solid #d9d1c6}
+.hd>span:first-child{padding-left:12px;display:flex;align-items:center;gap:4px}.hd .n{color:var(--ink2);font-weight:800}
+.yr{position:sticky;top:30px;z-index:4;height:46px;background:var(--t);color:#fff;border-bottom:1px solid var(--t8)}
+.yr .n{color:#fff!important}@media (max-width:420px){.yr .n,.mh .n,.mo .n{font-size:13px;padding-right:6px;letter-spacing:-.01em}}@media (max-width:389px){.yr .n,.mh .n,.mo .n{font-size:12.5px;padding-right:6px;letter-spacing:-.01em}.v-c .seg span{font-size:13px;padding:0 6px}.v-c .tool .bt{padding:0 8px;gap:4px;font-size:13px}}
+.gl{display:flex;align-items:center;gap:5px;padding-left:8px;min-width:0}.gl b{display:block;font-size:14px;font-weight:800;line-height:1.1}.gl small{display:block;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap;line-height:1.2}.gl small em{font-style:normal;font-weight:800;color:var(--td)}
+.yr .gl b{font-size:16px}.yr .gl small,.yr .gl small em{color:#fff;font-weight:700}.yr svg{color:#fff}
+.r{min-height:48px;border-bottom:1px solid var(--hair);background:#fff}
+.r>.c1{padding:5px 0 5px 12px;min-width:0}
+.l1{font-size:14px;line-height:18px;font-weight:700;overflow-wrap:anywhere}.l1 .dn{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.l1 .wd{font-size:13px;font-weight:600;color:var(--ink2)}
+.l2{font-size:13px;line-height:16px;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}
+.mk{display:inline-flex;color:var(--td);margin-right:3px;vertical-align:1px}
+.r .n{font-size:14px}
+/* ---- current (avant) ---- */
+.mo{min-height:44px;border-bottom:1px solid #d9d1c6;background:#fff}.mo.op{background:#e6f2f1}.mo.op .gl b{color:var(--t8)}
+.wk{height:30px;background:#faf8f5;border-bottom:1px solid var(--hair)}.wk .n{font-size:12.5px;font-weight:700}.wk .gl b{font-size:12.5px;font-weight:700;color:var(--ink2)}
+/* ---- A : moins de niveaux ---- */
+.v-a .mo{min-height:52px;background:#fff;border-bottom:1.5px solid #cfc6ba}
+.v-a .mo.op{background:#fff}.v-a .mo.op .gl b{color:var(--t8);font-size:15px}
+.v-a .gap{height:12px;background:var(--bg);border-bottom:1px solid #e2dbd1}.v-a .yr+.gap{height:10px}
+.v-a .mo .gl b{font-size:15px}.v-a .wt{height:34px;border-top:0}
+.v-a .wt,.v-b .wt,.v-c .wt{display:flex;align-items:flex-end;height:30px;padding:0 12px 6px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#69716f;background:#fff;border-bottom:1px solid var(--hair)}
+.v-a .wt span,.v-b .wt span,.v-c .wt span{font-weight:600;letter-spacing:.02em;text-transform:none;color:#8a8580;margin-left:6px}
+/* ---- B / C : sections ---- */
+.v-b .hd,.v-c .hd{background:var(--bg)}
+.sec{margin:0 10px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgb(0 40 40/.06),0 6px 16px -10px rgb(0 40 40/.25)}
+.sec .g{grid-template-columns:minmax(0,1fr) calc(var(--cw1) - 2px) var(--cw2) calc(var(--cw3) - 8px)}
+.sec .r:last-child{border-bottom:0}
+.mh{min-height:50px;padding-top:6px}.mh .gl{padding-left:8px}.mh .gl b{font-size:15px}.mh.op .gl b{color:var(--t8)}
+.mh+.mh{border-top:1px solid #e2dbd1}
+.yr+.mh{margin-top:6px}.mh+.sec{margin-top:2px}.sec{box-shadow:0 0 0 1px #e4ddd3,0 6px 16px -8px rgb(0 40 40/.28)}
+.sec .wt:first-child{height:26px}
+.mclose{height:14px}
+/* panneau */
+.tool{position:absolute;left:12px;right:12px;z-index:9;display:flex;flex-direction:column;gap:6px;padding:6px;border-radius:20px;background:#fff;box-shadow:0 4px 18px rgb(0 0 0/.13)}
+.r1{display:flex;align-items:center;gap:6px}
+.bt{display:inline-flex;height:40px;align-items:center;gap:6px;padding:0 11px;border-radius:12px;background:#f4f1ed;font-size:13.5px;font-weight:800;white-space:nowrap}
+.nb{min-width:22px;height:20px;display:inline-grid;place-items:center;padding:0 6px;border-radius:10px;background:#fff;color:var(--t8);font-style:normal;font-size:12px;font-weight:800}
+.add{margin-left:auto;width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:22px;background:var(--t);color:#fff}
+.seg{display:flex;gap:2px;padding:3px;border-radius:13px;background:#efebe6}
+.seg span{flex:1;display:inline-flex;height:38px;align-items:center;justify-content:center;gap:5px;border-radius:10px;font-size:14px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.tn{min-width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;border-radius:9px;background:var(--t8);color:#fff;font-size:11.5px;font-weight:700}
+.v-c .tool{flex-direction:row;align-items:center;padding:5px;border-radius:24px}
+.v-c .tool .seg{flex:1;min-width:0}.v-c .seg span{flex:auto}.v-c .seg span{height:36px;font-size:13.5px}
+.v-c .tool .bt{height:42px;padding:0 10px}
+.v-c .tool .add{margin-left:0}
+.tabbar{position:absolute;left:12px;right:12px;z-index:9;height:62px;border-radius:31px;background:rgb(255 255 255/.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 4px 18px rgb(0 0 0/.12);display:flex;align-items:center;padding:0 5px}
+.tbi{flex:1;height:54px;border-radius:27px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700}.tbi.on{color:var(--t);background:rgb(255 255 255/.9);box-shadow:0 1px 4px rgb(0 0 0/.08)}
+.home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:#1d2424;z-index:10}
+
+/* ---- En-tête : E1 / E2 / E3 ---- */
+.hole{flex:1;min-width:0;display:flex;justify-content:center}
+.hole+.rd{margin-left:0}
+.htd{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 10px 0 14px;border-radius:22px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.08);font-size:14px;font-weight:800;white-space:nowrap;color:var(--ink)}
+.htd .nb2{min-width:22px;height:22px;display:inline-grid;place-items:center;padding:0 6px;border-radius:11px;background:var(--td);color:#fff;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.htd .mk{margin:0}
+.hrc{display:inline-flex;flex-direction:column;justify-content:center;align-items:flex-start;height:44px;padding:0 13px;border-radius:22px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.08);white-space:nowrap;line-height:1}
+.hrc b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);letter-spacing:-.01em}
+.hrc small{margin-top:3px;font-size:11.5px;font-weight:700;color:var(--ink2)}
+.hseg{display:flex;gap:2px;padding:3px;border-radius:25px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.08)}
+.hseg span{position:relative;width:44px;height:42px;display:grid;place-items:center;border-radius:21px;color:var(--ink2)}
+.hseg span.on{background:#e3f0ef;color:var(--t8)}
+.hseg .tn{position:absolute;top:2px;right:1px;min-width:16px;height:16px;font-size:10.5px;padding:0 4px;border:1.5px solid #fff}
+.v-e1 .tool .seg,.v-e3 .tool .r1{flex:1}
+.v-e3 .tool{left:auto}.v-e3 .tool .bt{padding:0 14px}
+.hdsel{display:inline-flex;align-items:center;gap:3px;color:var(--t8)}
+</style></head><body>
+<div class="sb" id="sb"><span>17:47</span><i></i></div>
+<div class="top"><div class="pill"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M2 7h12v9H2zM14 10h4l3 3v3h-7z"/><circle cx="6" cy="17.5" r="2" fill="#fff"/><circle cx="17" cy="17.5" r="2" fill="#fff"/></svg></span><span><b>Muatku</b><small>23:47 WIB</small></span></div>
+<span class="rd"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><span class="rd av">A</span></div>
+<div class="sc" id="sc"></div>
+<div id="ui"></div>
+<script>
+const ROWS=[{"d": 25, "wd": "Wed", "wk": 48, "cargo": "Sirtu", "client": "Budi Santoso", "b": 3957600, "m": 1643100, "r": 3960000, "ap": false, "todo": false, "cap": true}, {"d": 24, "wd": "Tue", "wk": 48, "cargo": "Batu 5-7", "client": "CV Karya Bangun Riau", "b": 3978000, "m": 1378000, "r": 1480000, "ap": false, "todo": false, "cap": true}, {"d": 20, "wd": "Fri", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4104000, "m": 1831500, "r": 0, "ap": false, "todo": false, "cap": true}, {"d": 19, "wd": "Thu", "wk": 47, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5450000, "m": 3346000, "r": 0, "ap": false, "todo": false, "cap": true}, {"d": 18, "wd": "Wed", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4036800, "m": 1743800, "r": 3040000, "ap": true, "todo": true, "cap": true}, {"d": 17, "wd": "Tue", "wk": 47, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 5650000, "m": 3732000, "r": 5650000, "ap": false, "todo": false, "cap": false}, {"d": 16, "wd": "Mon", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4021200, "m": 481700, "r": 4021200, "ap": true, "todo": true, "cap": false}, {"d": 15, "wd": "Sun", "wk": 46, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4164000, "m": 3185000, "r": 4164000, "ap": true, "todo": true, "cap": false}, {"d": 14, "wd": "Sat", "wk": 46, "cargo": "Batu", "client": "CV Karya Bangun Riau", "b": 4140680, "m": 2283180, "r": 0, "ap": false, "todo": false, "cap": false}, {"d": 13, "wd": "Fri", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 4112400, "m": 2070400, "r": 2056400, "ap": false, "todo": false, "cap": false}, {"d": 12, "wd": "Thu", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 5750000, "m": 3815000, "r": 5750000, "ap": false, "todo": false, "cap": false}, {"d": 11, "wd": "Wed", "wk": 46, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4020000, "m": 1798000, "r": 0, "ap": false, "todo": false, "cap": false}, {"d": 10, "wd": "Tue", "wk": 46, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5325000, "m": 2939500, "r": 5325000, "ap": false, "todo": false, "cap": false}, {"d": 9, "wd": "Mon", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 2400000, "m": 266000, "r": 2400000, "ap": false, "todo": false, "cap": false}, {"d": 9, "wd": "Mon", "wk": 46, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 1666800, "m": 581300, "r": 1666800, "ap": false, "todo": false, "cap": false}, {"d": 7, "wd": "Sat", "wk": 45, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5325000, "m": 2307000, "r": 5325000, "ap": false, "todo": false, "cap": false}, {"d": 6, "wd": "Fri", "wk": 45, "cargo": "Sirtu", "client": "Budi Santoso", "b": 5275000, "m": 3008500, "r": 5275000, "ap": false, "todo": false, "cap": false}, {"d": 5, "wd": "Thu", "wk": 45, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 4021200, "m": 2103700, "r": 4021200, "ap": false, "todo": false, "cap": false}, {"d": 3, "wd": "Tue", "wk": 45, "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5724760, "m": 1390260, "r": 5724760, "ap": false, "todo": false, "cap": false}, {"d": 2, "wd": "Mon", "wk": 45, "cargo": "Batu", "client": "Budi Santoso", "b": 3995500, "m": 1764000, "r": 3995500, "ap": false, "todo": false, "cap": false}];
+const P=new URLSearchParams(location.search);const VV=(P.get('v')||'a');const V=VV.startsWith('e')?'c':VV;document.body.classList.add('v-c');const SCROLL=P.get('s')==='1';
+document.body.classList.add('v-'+VV);
+const sbh=innerHeight>700?50:22;document.documentElement.style.setProperty('--sbh',sbh+'px');
+if(innerWidth<390){document.documentElement.style.setProperty('--cw1','62px');document.documentElement.style.setProperty('--cw2','58px');document.documentElement.style.setProperty('--cw3','70px')}
+function f(v,ap){if(!v)return'—';let s;if(v>=1e9)s=(v/1e6).toLocaleString('en-US',{maximumFractionDigits:0})+' M';else if(v>=1e6){let x=Math.round(v/1e5)/10;s=(Number.isInteger(x)?x:x.toFixed(1))+' M'}else s=Math.round(v/1e3)+' k';return (ap?'≈ ':'')+s}
+const chD='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const chR='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+const ring='<span class="mk"><svg width="11" height="11" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.6 1.9"/></svg></span>';
+const num=(b,m,r,ap,cls='')=>`<span class="n in" data-v="${b}">${f(b,ap)}</span><span class="n mg" data-v="${m}">${f(m,ap)}</span><span class="n du ${r?'':'z'}" data-v="${r}">${f(r,ap&&r)}</span>`;
+const doRow=o=>`<div class="g r" data-do data-wk="${o.wk}"><div class="c1"><div class="l1">${o.todo?ring:''}<b class="dn">${o.d}</b> <span class="wd">${o.wd}</span> · <b>${o.cargo.replace('-','‑')}</b></div>${o.client?`<div class="l2">${o.client}</div>`:''}</div>${num(o.b,o.m,o.r,o.ap)}</div>`;
+const WK={48:['W48','23–29 Nov'],47:['W47','16–22 Nov'],46:['W46','9–15 Nov'],45:['W45','2–8 Nov']};
+const wsum=w=>{const a=ROWS.filter(o=>o.wk==w);return [a.reduce((s,o)=>s+o.b,0),a.reduce((s,o)=>s+o.m,0),a.reduce((s,o)=>s+o.r,0),a.some(o=>o.ap),a.length,a.filter(o=>o.todo).length]};
+const YEAR=`<div class="g yr" data-g="Y"><div class="gl">${chD}<span><b>2026</b><small>233 DO · 3 to do</small></span></div><span class="n" data-v="1066e6">≈ 1,066 M</span><span class="n" data-v="493e6">≈ 493 M</span><span class="n" data-v="93e6">≈ 93 M</span></div>`;
+const NOV=[87.1e6,42.1e6,18.7e6];
+const MON=[['Oct 2026','21 DO',101.9e6,37.5e6],['Sep 2026','20 DO',96.9e6,44.7e6],['Aug 2026','16 DO',80.6e6,32.2e6]];
+const hdTxt=V==='c'?'<span class="hdsel">Week '+chD+'</span>':'Day · Cargo';
+const HD=`<div class="g hd"><span>${hdTxt}</span><span class="n">Billed</span><span class="n">Margin</span><span class="n">To receive</span></div>`;
+let h=HD+YEAR+(V==='a'?'<div class="gap"></div>':'');
+if(V==='cur'){
+ h+=`<div class="g mo op" data-g="M"><div class="gl">${chD}<span><b>Nov 2026</b><small>20 DO · <em>3 to do</em></small></span></div>${num(...NOV,true)}</div>`;
+ for(const w of [48,47,46,45]){const s=wsum(w);h+=`<div class="g wk" data-g="W"><div class="gl"><b>${WK[w][0]} · ${WK[w][1]}</b></div>${num(s[0],s[1],s[2],s[3])}</div>`;h+=ROWS.filter(o=>o.wk==w).map(doRow).join('')}
+}else if(V==='a'){
+ h+=`<div class="g mo op" data-g="M"><div class="gl">${chD}<span><b>Nov 2026</b><small>20 DO · <em>3 to do</em></small></span></div>${num(...NOV,true)}</div>`;
+ for(const w of [48,47,46,45]){h+=`<div class="wt" data-g="W">${WK[w][1]}<span>· ${wsum(w)[4]} DO</span></div>`+ROWS.filter(o=>o.wk==w).map(doRow).join('')}
+ if(0)for(const m of MON){h+=`<div class="gap"></div><div class="g mo" data-g="M"><div class="gl">${chR}<span><b>${m[0]}</b><small>${m[1]}</small></span></div><span class="n in">${f(m[2])}</span><span class="n mg">${f(m[3])}</span><span class="n du z">…</span></div>`}
+}else{
+ h+=`<div class="g mh op" data-g="M"><div class="gl">${chD}<span><b>Nov 2026</b><small>20 DO · <em>3 to do</em></small></span></div>${num(...NOV,true)}</div><div class="sec">`;
+ for(const w of [48,47,46,45]){h+=`<div class="wt" data-g="W">${WK[w][1]}<span>· ${wsum(w)[4]} DO</span></div>`+ROWS.filter(o=>o.wk==w).map(doRow).join('')}
+ h+='</div><div class="mclose"></div>';
+ if(0)for(const m of MON){h+=`<div class="g mh" data-g="M"><div class="gl">${chR}<span><b>${m[0]}</b><small>${m[1]}</small></span></div><span class="n in">${f(m[2])}</span><span class="n mg">${f(m[3])}</span><span class="n du z">…</span></div>`}
+}
+h+='<div id="pad"></div>';
+document.getElementById('sc').innerHTML=h;
+
+const RING='<span class="mk"><svg width="13" height="13" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.6 1.9"/></svg></span>';
+const Ii=(p,w=21)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const ICM='M3 6h18v12H3z M7 12h.01 M17 12h.01 M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z';
+const ICS='M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z M8 12l3 3 5-6';
+const ICT='M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z M8 17h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7';
+let hole='';
+if(VV==='e1')hole=`<span class="htd tap" role="button" aria-label="Show the 3 DOs to do">To do<i class="nb2">3</i></span>`;
+if(VV==='e2')hole=`<span class="hrc tap" role="button" aria-label="Show unpaid DOs: about 93 M to receive"><b>≈ 93 M</b><small>to receive</small></span>`;
+if(VV==='e3'){hole=`<span class="hseg" role="tablist"><span class="on" role="tab" aria-label="Money" aria-selected="true">${Ii(ICM)}</span><span role="tab" aria-label="Status, 3 to do">${Ii(ICS)}<i class="tn">3</i></span><span role="tab" aria-label="Trip">${Ii(ICT)}</span></span>`;
+ const pl=document.querySelector('.pill');pl.classList.add('lo');pl.querySelector('span:not(.logo)').remove();}
+if(hole){const t=document.querySelector('.top .rd');const d=document.createElement('div');d.className='hole';d.id='hole';d.innerHTML=hole;t.before(d)}
+const I=(p)=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const TAB=`<div class="tabbar" id="tabbar"><span class="tbi">${I('M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z M12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z')}Position</span><span class="tbi on">${I('M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z M14 2v4a2 2 0 0 0 2 2h4 M8 13h8 M8 17h5')}DOs</span><span class="tbi">${I('M4 20V10 M10 20V4 M16 20v-7 M22 20H2')}Reports</span><span class="tbi">${I('M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h14a2 2 0 0 1 2 2v3 M3 5v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3 M21 12h-4a2 2 0 0 0 0 4h4v-4Z')}Accounting</span></div>`;
+const plus='<span class="add">'+I('M12 5v14 M5 12h14')+'</span>';
+const cal=I('M8 2v4 M16 2v4 M3 10h18 M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z');
+const SEG='<span class="seg" role="tablist"><span class="on" role="tab">Money</span><span role="tab">Status <i class="tn">3</i></span><span role="tab">Trip</span></span>';
+let tool=VV==='e1'?`<div class="tool" id="tool">${SEG}${plus}</div>`:VV==='e3'?`<div class="tool" id="tool"><span class="bt">To do <i class="nb">3</i></span>${plus}</div>`:V==='c'?`<div class="tool" id="tool">${SEG}<span class="bt">To do <i class="nb">3</i></span>${plus}</div>`
+ :`<div class="tool" id="tool"><div class="r1"><span class="bt">${cal}Group: Week ${chD}</span><span class="bt">To do <i class="nb">3</i></span>${plus}</div>${SEG}</div>`;
+document.getElementById('ui').innerHTML=tool+TAB+(innerHeight>700?'<div class="home"></div>':'');
+const homeGap=innerHeight>700?26:10;
+const tb=document.getElementById('tabbar');tb.style.bottom=homeGap+'px';
+const tl=document.getElementById('tool');tl.style.bottom=(homeGap+62+8)+'px';
+const sc=document.getElementById('sc');
+// C : la liste s'arrête au-dessus du panneau
+if(V==='c'){sc.style.bottom=(innerHeight-tl.getBoundingClientRect().top+8)+'px'}
+else document.getElementById('pad').style.height=(innerHeight-tl.getBoundingClientRect().top+10)+'px';
+if(V==='c')document.getElementById('pad').style.height='0px';
+function stickyH(){return [...sc.querySelectorAll('.hd,.yr')].reduce((s,e)=>s+e.offsetHeight,0)}
+if(SCROLL){const t=[...sc.querySelectorAll('[data-do]')].find(e=>e.textContent.includes('19'));const target=t.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-stickyH();sc.scrollTop=target}
+window.measure=()=>{const scR=sc.getBoundingClientRect();const top=scR.top+stickyH()-1;const bottom=Math.min(scR.bottom,tl.getBoundingClientRect().top);
+ const dos=[...sc.querySelectorAll('[data-do]')];const vis=dos.filter(e=>{const r=e.getBoundingClientRect();return r.top>=top&&r.bottom<=bottom+0.5});
+ const first=dos.find(e=>e.getBoundingClientRect().bottom>top);const fy=first?first.getBoundingClientRect().top:0;
+ const amounts=[...document.querySelectorAll('.n[data-v]')].filter(e=>{const r=e.getBoundingClientRect();return r.bottom<=fy+1&&r.top>=scR.top&&e.textContent.trim()!=='—'&&!e.closest('[data-do]')}).length;
+ let ov=0,ovl=[];document.querySelectorAll('.l1,.l2,.n,.gl,.bt,.seg span,.tbi,.wt,.htd,.hrc,.hseg,.pill').forEach(e=>{const r=e.getBoundingClientRect();if(e.scrollWidth>e.clientWidth+1||r.right>innerWidth+0.5||r.left<-0.5){ov++;ovl.push(e.textContent.slice(0,30))}});
+ const tlr=tl.getBoundingClientRect();
+ const pr=document.querySelector('.pill').getBoundingClientRect(),br=document.querySelector('.top .rd').getBoundingClientRect(),ho=document.getElementById('hole');const hr=ho&&ho.firstElementChild?ho.firstElementChild.getBoundingClientRect():null;
+ return {gapFree:Math.round(br.left-pr.right),holeW:hr?Math.round(hr.width):0,holeH:hr?Math.round(hr.height):0,leftOfHole:hr?Math.round(hr.left-pr.right):0,rightOfHole:hr?Math.round(br.left-hr.right):0,vis:vis.length,firstTop:Math.round(fy),amounts,panelH:Math.round(tlr.height),bottomH:Math.round(innerHeight-tlr.top),bottomPct:Math.round((innerHeight-tlr.top)/innerHeight*100),ov,ovl}};
+</script></body></html>
