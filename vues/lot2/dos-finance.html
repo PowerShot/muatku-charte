@@ -251,7 +251,7 @@ document.querySelectorAll('.lst[data-anchor]').forEach(l=>{const a=l.dataset.anc
  const th=l.querySelector('thead');const y=r.getBoundingClientRect().top-l.getBoundingClientRect().top+l.scrollTop;
  l.scrollTop=Math.max(0,y-(th?th.offsetHeight:0)-l.clientHeight*(l.dataset.off!==undefined?+l.dataset.off:0.35));
  if(l.querySelector('.tb.Y2')){const lt=l.getBoundingClientRect().top;const thh=th?th.offsetHeight:0;const band=l.querySelector('tr.yb2').offsetHeight;const lim=l.scrollTop+thh+band;
-  const rs=[...l.querySelectorAll('tbody tr')].map(t=>t.getBoundingClientRect().top-lt+l.scrollTop);const nx=rs.find(y=>y>=lim-1);if(nx!==undefined)l.scrollTop=nx-thh-band;}
+  const tbl=l.querySelector('table');const rs=[...l.querySelectorAll('tbody tr')].map(t=>tbl.offsetTop+t.offsetTop);const nx=rs.find(y=>y>=lim-1);if(nx!==undefined)l.scrollTop=nx-thh-band;}
  });
 }
 document.fonts.ready.then(place);window.addEventListener('load',place);
