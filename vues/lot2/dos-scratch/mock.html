@@ -1,0 +1,210 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<title>DOs — from scratch (maquette)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--t:#007879;--t8:#00585a;--t1:#e3f0ef;--ink:#1d2424;--ink2:#5b5550;--ink3:#8a8580;--in:#1f7a3d;--neg:#8a4b2a;--td:#a35f0a;--bg:#f6f3ef;--hair:#ece6de;--cw1:66px;--cw2:62px;--cw3:76px;--sbh:54px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:500 14px/1.3 "Plus Jakarta Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;position:relative}
+button,.tap,input{touch-action:manipulation;font:inherit;color:inherit}
+button{border:0;background:none;padding:0}
+svg{flex:none}
+.sb{position:absolute;top:0;left:0;right:0;height:var(--sbh);display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 8px 34px;font-weight:700;font-size:15px;z-index:30}
+.sb i{width:26px;height:12px;border:1.5px solid currentColor;border-radius:4px;display:block;position:relative}.sb i:after{content:"";position:absolute;inset:1.5px;background:currentColor;border-radius:2px}
+.on-t .sb{color:#fff}
+/* en-tête commun */
+.top{position:absolute;left:0;right:0;top:var(--sbh);height:62px;display:flex;align-items:center;gap:8px;padding:0 10px;z-index:20;transition:all .2s}
+.pill{display:flex;align-items:center;gap:8px;background:#fff;border-radius:24px;height:48px;padding:0 14px 0 6px;box-shadow:0 1px 4px rgb(0 0 0/.08);min-width:0}
+.logo{width:36px;height:36px;border-radius:50%;background:#b3301f;display:grid;place-items:center;flex:none}
+.pill b{display:block;font-size:15px;line-height:1.1;white-space:nowrap}.pill small{display:block;font-size:12.5px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.rd{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.08);flex:none}
+.av{background:#2850a8;color:#fff;font-weight:800}
+.sp{flex:1;min-width:0}
+/* liste */
+.sc{position:absolute;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;background:#fff}
+.g{display:grid;grid-template-columns:minmax(0,1fr) var(--cw1) var(--cw2) var(--cw3);align-items:center}
+.g>.n{text-align:right;padding-right:9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n.in{color:var(--in)}.n.mg{color:var(--t8)}.n.ng{color:var(--neg)}.n.du{color:var(--ink)}.n.z{color:var(--ink3);font-weight:600}
+.hd{height:30px;background:#fff;font-size:12.5px;font-weight:800;color:var(--ink2);border-bottom:1.5px solid #d9d1c6}
+.hd>span:first-child{padding-left:12px}.hd .n{color:var(--ink2)}
+.yr{min-height:50px;background:var(--t);color:#fff}
+.yr .n{color:#fff!important}
+.gl{display:flex;align-items:center;gap:5px;padding-left:8px;min-width:0}.gl b{display:block;font-size:15px;font-weight:800;line-height:1.1}.gl small{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;line-height:1.25}.gl small em{font-style:normal;font-weight:800;color:var(--td)}
+.yr .gl b{font-size:17px}.yr .gl small,.yr .gl small em{color:#fff;font-weight:700}
+.mo{min-height:52px;background:#fff;border-bottom:1.5px solid #cfc6ba}.mo.op .gl b{color:var(--t8)}
+.mo.cl{min-height:48px;border-bottom:1px solid var(--hair)}
+.gap{height:10px;background:var(--bg);border-bottom:1px solid #e2dbd1}
+.wt{display:flex;align-items:flex-end;height:28px;padding:0 12px 5px;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#69716f;background:#fff;border-bottom:1px solid var(--hair)}
+.wt span{font-weight:600;letter-spacing:.02em;text-transform:none;color:#8a8580;margin-left:6px}
+.r{min-height:50px;border-bottom:1px solid var(--hair);background:#fff}
+.r>.c1{padding:6px 0 6px 12px;min-width:0}
+.l1{font-size:14px;line-height:18px;font-weight:700;overflow-wrap:anywhere}.l1 .dn{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.l1 .wd{font-size:13px;font-weight:600;color:var(--ink2)}
+.l2{font-size:13px;line-height:16px;font-weight:600;color:var(--ink2);overflow-wrap:anywhere}
+.l2 mark{background:#fde9c4;color:inherit;border-radius:3px;padding:0 1px}
+.mk{display:inline-flex;color:var(--td);margin-right:3px;vertical-align:1px}
+.r .n{font-size:14px}
+@media (max-width:389px){.d1 .ytot .n,.d5 .ctx .n{font-size:12.5px}.g>.n{padding-right:6px;font-size:13px;letter-spacing:-.01em}.r .n{font-size:13.5px}}
+/* barre d'onglets */
+.tabs{position:absolute;left:12px;right:12px;bottom:var(--hb);height:64px;border-radius:32px;background:rgb(255 255 255/.94);backdrop-filter:blur(18px);box-shadow:0 4px 20px rgb(0 0 0/.14);display:flex;align-items:center;justify-content:space-around;padding:0 6px;z-index:25}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:700;color:#222;height:56px;flex:1;justify-content:center;border-radius:28px}
+.tabs button.on{background:#f1efeb;color:var(--t)}
+/* barre de commandes d'une ligne */
+.cmd{position:absolute;left:12px;right:12px;bottom:calc(var(--hb) + 72px);height:56px;border-radius:28px;background:#fff;box-shadow:0 4px 18px rgb(0 0 0/.13);display:flex;align-items:center;gap:6px;padding:6px;z-index:24}
+.seg{flex:1;display:flex;background:#f1efeb;border-radius:22px;height:44px;padding:3px;min-width:0}
+.seg span{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:19px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.seg span.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.nb{display:inline-grid;place-items:center;min-width:19px;height:19px;border-radius:10px;background:var(--t8);color:#fff;font-size:11.5px;font-weight:800;padding:0 5px}
+.plus{width:44px;height:44px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;flex:none}
+/* ---------- D1 tête tosca ---------- */
+.d1 .hdr1{position:absolute;left:0;right:0;top:0;background:var(--t);z-index:20;color:#fff}
+.d1 .hdr1 .row{height:58px;display:flex;align-items:center;gap:8px;padding:0 10px;margin-top:var(--sbh)}
+.d1 .wlogo{display:flex;align-items:center;gap:8px}.d1 .wlogo .logo{box-shadow:0 0 0 2px #fff}
+.d1 .wlogo b{display:block;font-size:15px}.d1 .wlogo small{display:block;font-size:12.5px;opacity:.85;font-weight:600}
+.d1 .rd.gl2{background:rgb(255 255 255/.16);box-shadow:none;color:#fff}
+.d1 .rd.av{box-shadow:0 0 0 2px rgb(255 255 255/.7)}
+.d1 .ytot{padding:0 0 10px}.d1 .ytot .gl b{font-size:24px;letter-spacing:-.01em}.d1 .ytot .gl small{color:#fff;opacity:.92;font-weight:700}
+.d1 .ytot .n{font-size:14px;letter-spacing:-.01em}.d1 .ytot .lab{display:block;font-size:11px;font-weight:700;opacity:.8;letter-spacing:.02em}
+.chip{display:inline-flex;white-space:nowrap;align-self:flex-start;align-items:center;gap:4px;height:28px;padding:0 10px;border-radius:14px;background:#fff;color:var(--td);font-weight:800;font-size:12.5px;margin-top:4px;position:relative}
+.chip:before{content:"";position:absolute;inset:-8px -4px}
+.chip.on{background:var(--td);color:#fff}
+.d1.s1 .hdr1 .row{display:none}.d1.s1 .ytot{padding-top:calc(var(--sbh) + 4px);padding-bottom:6px}.d1.s1 .ytot .gl b{font-size:18px}.d1.s1 .ytot .lab{display:none}.d1.s1 .ytot .n{font-size:14px}
+/* ---------- D2 grand titre ---------- */
+.d2 .big{position:absolute;left:0;right:0;z-index:19;background:var(--bg);padding:2px 12px 8px}
+.d2 .big .tl{display:flex;align-items:center;gap:10px;height:48px}
+.d2 .big h1{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.ysel{display:inline-flex;align-items:center;gap:4px;height:44px;padding:0 12px;border-radius:22px;background:#fff;font-weight:800;font-size:17px;color:var(--t8);box-shadow:0 1px 3px rgb(0 0 0/.08)}
+.d2 .big .seg{margin-top:6px;background:#ebe7e1}
+.d2 .pill .ttl{font-size:17px}
+.menu{position:absolute;z-index:40;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgb(0 0 0/.22);overflow:hidden;width:250px}
+.menu .mi{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;height:52px;padding:0 14px;border-bottom:1px solid var(--hair)}
+.menu .mi:last-child{border-bottom:0}.menu .mi b{font-size:16px}.menu .mi small{display:block;font-size:12px;color:var(--ink2);font-weight:600}
+.menu .mi .n{font-weight:800;font-variant-numeric:tabular-nums;color:var(--in);text-align:right;font-size:14px}.menu .mi .n i{display:block;font-style:normal;color:var(--t8);font-size:12.5px}
+.scrim{position:absolute;inset:0;background:rgb(30 25 20/.18);z-index:35}
+/* ---------- D3 onglets d'année ---------- */
+.d3 .ytabs{display:flex;align-items:flex-end;gap:4px;height:62px;flex:1;justify-content:center;min-width:0;align-self:flex-end}
+.d3 .ytab{height:44px;min-width:56px;padding:0 12px;border-radius:14px 14px 0 0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:var(--ink2);background:#ebe6df}
+.d3 .ytab.on{background:var(--t);color:#fff;height:50px}
+.d3 .top{align-items:center}
+/* ---------- D4 recherche ---------- */
+.srch{flex:1;min-width:0;height:48px;border-radius:24px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.08);display:flex;align-items:center;gap:6px;padding:0 12px 0 6px}
+.srch input{border:0;outline:0;background:none;font-size:16px;font-weight:600;min-width:0;flex:1;padding:0}
+.srch input::placeholder{color:#9a948d}
+.srch.foc{box-shadow:0 0 0 2px var(--t),0 1px 4px rgb(0 0 0/.08)}
+.tok{display:flex;gap:6px;padding:0 10px;position:absolute;left:0;right:0;z-index:19;height:44px;align-items:center;background:var(--bg)}
+.tok span{height:34px;display:inline-flex;align-items:center;gap:5px;padding:0 12px;border-radius:17px;background:#fff;font-weight:700;font-size:13.5px;box-shadow:0 0 0 1px #e2dbd1;position:relative;white-space:nowrap}
+.tok span:before{content:"";position:absolute;inset:-5px 0}
+.tok span.on{background:var(--td);color:#fff;box-shadow:none}
+.tok span.t{color:var(--t8)}
+.caret{display:inline-block;width:2px;height:20px;background:var(--t);margin-left:1px;vertical-align:-4px}
+.kb{position:absolute;left:0;right:0;bottom:0;height:var(--kbh);background:#d1d4da;z-index:45;display:flex;flex-direction:column;gap:9px;padding:10px 4px}
+.kb div{display:flex;gap:6px;justify-content:center}.kb i{height:42px;flex:1;max-width:34px;background:#fff;border-radius:6px;box-shadow:0 1px 0 #898a8d;font-style:normal;display:grid;place-items:center;font-size:19px;color:#111}
+/* ---------- D5 contextuel ---------- */
+.d5 .ctx{flex:1;min-width:0;height:48px;border-radius:24px;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.08);display:grid;grid-template-columns:minmax(0,1fr) var(--cw1) var(--cw2) calc(var(--cw3) - 10px);align-items:center;padding-left:6px}
+.d5 .ctx .gl{padding-left:0;gap:7px}.d5 .ctx .gl b{font-size:15px;color:var(--t8)}
+.d5 .ctx .n{font-size:13px;letter-spacing:-.02em;text-align:right;padding-right:7px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.d5 .ctx.yr2{background:var(--t);color:#fff}.d5 .ctx.yr2 .gl b,.d5 .ctx.yr2 .n,.d5 .ctx.yr2 small,.d5 .ctx.yr2 em{color:#fff!important}
+.mini{width:44px;height:44px;border-radius:50%;background:#b3301f;display:grid;place-items:center;box-shadow:0 1px 4px rgb(0 0 0/.12);flex:none}
+.fab{position:absolute;right:16px;bottom:calc(var(--hb) + 76px);width:56px;height:56px;border-radius:50%;background:var(--t);color:#fff;display:grid;place-items:center;box-shadow:0 6px 18px rgb(0 80 80/.35);z-index:24}
+.modepill{position:absolute;left:16px;bottom:calc(var(--hb) + 82px);height:44px;border-radius:22px;background:#fff;box-shadow:0 4px 14px rgb(0 0 0/.14);display:flex;align-items:center;gap:6px;padding:0 14px;font-weight:800;font-size:14px;z-index:24}
+</style></head><body>
+<div class="sb"><span>17:47</span><i></i></div>
+<div id="app"></div>
+<script>
+const DATA={"nov": [{"d": 25, "wd": "Wed", "wk": 48, "cargo": "Sirtu", "client": "Budi Santoso", "b": 3957600, "m": 1643100, "r": 3960000, "ap": false, "todo": false, "cap": true}, {"d": 24, "wd": "Tue", "wk": 48, "cargo": "Batu 5-7", "client": "CV Karya Bangun Riau", "b": 3978000, "m": 1378000, "r": 1480000, "ap": false, "todo": false, "cap": true}, {"d": 20, "wd": "Fri", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4104000, "m": 1831500, "r": 0, "ap": false, "todo": false, "cap": true}, {"d": 19, "wd": "Thu", "wk": 47, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5450000, "m": 3346000, "r": 0, "ap": false, "todo": false, "cap": true}, {"d": 18, "wd": "Wed", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4036800, "m": 1743800, "r": 3040000, "ap": true, "todo": true, "cap": true}, {"d": 17, "wd": "Tue", "wk": 47, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 5650000, "m": 3732000, "r": 5650000, "ap": false, "todo": false, "cap": false}, {"d": 16, "wd": "Mon", "wk": 47, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4021200, "m": 481700, "r": 4021200, "ap": true, "todo": true, "cap": false}, {"d": 15, "wd": "Sun", "wk": 46, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4164000, "m": 3185000, "r": 4164000, "ap": true, "todo": true, "cap": false}, {"d": 14, "wd": "Sat", "wk": 46, "cargo": "Batu", "client": "CV Karya Bangun Riau", "b": 4140680, "m": 2283180, "r": 0, "ap": false, "todo": false, "cap": false}, {"d": 13, "wd": "Fri", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 4112400, "m": 2070400, "r": 2056400, "ap": false, "todo": false, "cap": false}, {"d": 12, "wd": "Thu", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 5750000, "m": 3815000, "r": 5750000, "ap": false, "todo": false, "cap": false}, {"d": 11, "wd": "Wed", "wk": 46, "cargo": "Sirtu", "client": "Budi Santoso", "b": 4020000, "m": 1798000, "r": 0, "ap": false, "todo": false, "cap": false}, {"d": 10, "wd": "Tue", "wk": 46, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5325000, "m": 2939500, "r": 5325000, "ap": false, "todo": false, "cap": false}, {"d": 9, "wd": "Mon", "wk": 46, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 2400000, "m": 266000, "r": 2400000, "ap": false, "todo": false, "cap": false}, {"d": 9, "wd": "Mon", "wk": 46, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 1666800, "m": 581300, "r": 1666800, "ap": false, "todo": false, "cap": false}, {"d": 7, "wd": "Sat", "wk": 45, "cargo": "Sirtu", "client": "PT Rumbai Material Jaya", "b": 5325000, "m": 2307000, "r": 5325000, "ap": false, "todo": false, "cap": false}, {"d": 6, "wd": "Fri", "wk": 45, "cargo": "Sirtu", "client": "Budi Santoso", "b": 5275000, "m": 3008500, "r": 5275000, "ap": false, "todo": false, "cap": false}, {"d": 5, "wd": "Thu", "wk": 45, "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 4021200, "m": 2103700, "r": 4021200, "ap": false, "todo": false, "cap": false}, {"d": 3, "wd": "Tue", "wk": 45, "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5724760, "m": 1390260, "r": 5724760, "ap": false, "todo": false, "cap": false}, {"d": 2, "wd": "Mon", "wk": 45, "cargo": "Batu", "client": "Budi Santoso", "b": 3995500, "m": 1764000, "r": 3995500, "ap": false, "todo": false, "cap": false}], "months": [{"k": "2026-10", "lab": "Oct 2026", "y": 2026, "b": 101863600, "m": 37487600, "r": 101863600, "n": 21}, {"k": "2026-09", "lab": "Sep 2026", "y": 2026, "b": 96933590, "m": 44714090, "r": 96933590, "n": 20}, {"k": "2026-08", "lab": "Aug 2026", "y": 2026, "b": 80612770, "m": 32210770, "r": 80612770, "n": 16}, {"k": "2026-07", "lab": "Jul 2026", "y": 2026, "b": 109178670, "m": 45960170, "r": 109178670, "n": 22}, {"k": "2026-06", "lab": "Jun 2026", "y": 2026, "b": 109735370, "m": 57398870, "r": 109735370, "n": 25}, {"k": "2026-05", "lab": "May 2026", "y": 2026, "b": 118136680, "m": 49191680, "r": 118136680, "n": 27}, {"k": "2026-04", "lab": "Apr 2026", "y": 2026, "b": 92713700, "m": 46281200, "r": 92713700, "n": 22}, {"k": "2026-03", "lab": "Mar 2026", "y": 2026, "b": 110887520, "m": 70841520, "r": 110887520, "n": 25}, {"k": "2026-02", "lab": "Feb 2026", "y": 2026, "b": 81437640, "m": 27918140, "r": 81437640, "n": 18}, {"k": "2026-01", "lab": "Jan 2026", "y": 2026, "b": 77534200, "m": 38484700, "r": 77534200, "n": 17}, {"k": "2025-12", "lab": "Dec 2025", "y": 2025, "b": 69120220, "m": 32851720, "r": 69120220, "n": 14}], "dec25": [{"d": 31, "wd": "Wed", "cargo": "Sirtu", "client": "CV Lintas Kampar Konstruksi", "b": 4166400, "m": 2719900, "r": 4166400, "ap": false, "todo": false}, {"d": 28, "wd": "Sun", "cargo": "Sirtu", "client": "CV Lintas Kampar Konstruksi", "b": 4203600, "m": 1939100, "r": 4203600, "ap": false, "todo": false}, {"d": 26, "wd": "Fri", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5925160, "m": 2467660, "r": 5925160, "ap": false, "todo": false}, {"d": 24, "wd": "Wed", "cargo": "Sirtu", "client": "CV Karya Bangun Riau", "b": 4119600, "m": 2209100, "r": 4119600, "ap": false, "todo": false}, {"d": 22, "wd": "Mon", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5723090, "m": 2210590, "r": 5723090, "ap": false, "todo": false}, {"d": 19, "wd": "Fri", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5701380, "m": 2163380, "r": 5701380, "ap": false, "todo": false}, {"d": 18, "wd": "Thu", "cargo": "Sirtu", "client": "CV Lintas Kampar Konstruksi", "b": 3994800, "m": 2444300, "r": 3994800, "ap": false, "todo": false}, {"d": 17, "wd": "Wed", "cargo": "Sirtu", "client": "CV Lintas Kampar Konstruksi", "b": 4003200, "m": 2086200, "r": 4003200, "ap": false, "todo": false}, {"d": 15, "wd": "Mon", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5975260, "m": 2450260, "r": 5975260, "ap": false, "todo": false}, {"d": 13, "wd": "Sat", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5716410, "m": 2214410, "r": 5716410, "ap": false, "todo": false}, {"d": 9, "wd": "Tue", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5838320, "m": 2355820, "r": 5838320, "ap": false, "todo": false}, {"d": 6, "wd": "Sat", "cargo": "Sirtu", "client": "CV Lintas Kampar Konstruksi", "b": 3938400, "m": 2605400, "r": 3938400, "ap": false, "todo": false}, {"d": 3, "wd": "Wed", "cargo": "Batu bara", "client": "PT Andalan Kertas Sejahtera (fiktif)", "b": 5771520, "m": 2316520, "r": 5771520, "ap": false, "todo": false}, {"d": 1, "wd": "Mon", "cargo": "Batu", "client": "CV Lintas Kampar Konstruksi", "b": 4043080, "m": 2669080, "r": 4043080, "ap": false, "todo": false}]};
+const P=new URLSearchParams(location.search);const V=P.get('v')||'d1';const S=+(P.get('s')||0);
+document.body.classList.add(V,'s'+S);
+const H=innerHeight,W=innerWidth;const sbh=H>700?54:20;const hb=H>700?22:8;
+const R=document.documentElement.style;R.setProperty('--sbh',sbh+'px');R.setProperty('--hb',hb+'px');R.setProperty('--kbh',(H>700?300:260)+'px');
+if(W<390){R.setProperty('--cw1','62px');R.setProperty('--cw2','58px');R.setProperty('--cw3','68px')}
+function f(v,ap){if(v===null)return'…';if(!v||Math.abs(v)<1)return'—';let s;const a=Math.abs(v);if(a>=1e8)s=(a/1e6).toLocaleString('en-US',{maximumFractionDigits:0})+' M';else if(a>=1e6){let x=Math.round(a/1e5)/10;s=(Number.isInteger(x)?x:x.toFixed(1))+' M'}else s=Math.round(a/1e3)+' k';return (ap?'≈ ':'')+(v<0?'−':'')+s}
+const I=(p,w=20,sw=2)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`;
+const chD=I('m6 9 6 6 6-6',15,2.4),chR=I('m9 18 6-6-6-6',15,2.4);
+const BELL=I('M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9 M10.3 21a1.94 1.94 0 0 0 3.4 0',21,1.9);
+const TRUCK='<svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M2 7h11v8H2z M13 10h4l3 3v2h-7z"/><circle cx="6" cy="17" r="2"/><circle cx="16.5" cy="17" r="2"/></svg>';
+const SEARCH=I('M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Z M20 20l-3.5-3.5',20,2.2);
+const PLUS=I('M12 5v14 M5 12h14',22,2.4);
+const ring='<span class="mk"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="2.6 1.9"/></svg></span>';
+const num=(b,m,r,ap)=>`<span class="n in">${f(b,ap)}</span><span class="n ${m<0?'ng':'mg'}">${f(m,ap)}</span><span class="n du ${r?'':'z'}">${f(r,ap&&r)}</span>`;
+const NOV=DATA.nov, MON=DATA.months;
+const sum=(a,k)=>a.reduce((s,o)=>s+o[k],0);
+const novT=[sum(NOV,'b'),sum(NOV,'m'),sum(NOV,'r')];
+const y26=MON.filter(m=>m.y==2026);
+const Y26=[novT[0]+sum(y26,'b'),novT[1]+sum(y26,'m'),novT[2]+y26.reduce((s,m)=>s+0,0),20+sum(y26,'n')];
+const TODO=NOV.filter(o=>o.todo).length;
+const doRow=(o,q)=>{let cl=o.client||'';if(q)cl=cl.replace(new RegExp('('+q+')','i'),'<mark>$1</mark>');return `<div class="g r" data-do><div class="c1"><div class="l1">${o.todo?ring:''}<b class="dn">${o.d}</b> <span class="wd">${o.wd}</span> · <b>${o.cargo.replace('-','‑')}</b></div>${cl?`<div class="l2">${cl}</div>`:''}</div>${num(o.b,o.m,o.r,o.ap)}</div>`};
+const WK={48:'23–29 Nov',47:'16–22 Nov',46:'9–15 Nov',45:'2–8 Nov'};
+const weeks=(rows)=>[48,47,46,45].map(w=>{const a=rows.filter(o=>o.wk==w);return a.length?`<div class="wt" data-w="${w}">${WK[w]}<span>· ${a.length} DO</span></div>`+a.map(o=>doRow(o)).join(''):''}).join('');
+const HD=(lab='Day · Cargo')=>`<div class="g hd" data-hd><span>${lab}</span><span class="n">Billed</span><span class="n">Margin</span><span class="n">To receive</span></div>`;
+const yearBand=(sticky)=>`<div class="g yr" data-g="Y" ${sticky?'style="position:sticky;top:0;z-index:4"':''}><div class="gl">${chD}<span><b>2026</b><small>${Y26[3]} DO · ${TODO} to do</small></span></div>${num(Y26[0],Y26[1],Y26[2],true)}</div>`;
+const novRow=(st)=>`<div class="g mo op" data-g="M" ${st?`style="position:sticky;top:${st}px;z-index:3"`:''}><div class="gl">${chD}<span><b>Nov 2026</b><small>20 DO · <em>${TODO} to do</em></small></span></div>${num(...novT,true)}</div>`;
+const closedMonths=()=>y26.map(m=>`<div class="g mo cl" data-g="M"><div class="gl">${chR}<span><b>${m.lab}</b><small>${m.n} DO</small></span></div>${num(m.b,m.m,null)}</div>`).join('');
+const tabs=`<div class="tabs"><button>${I('M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',22,2)}Position</button><button class="on">${I('M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8Z M14 3v5h5 M9 13h6 M9 17h6',22,2)}DOs</button><button>${I('M5 20V12 M12 20V5 M19 20v-9',22,2.6)}Reports</button><button>${I('M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z M3 7l12-4v4 M16 14h.01',22,2)}Accounting</button></div>`;
+const cmd=(sel='Money')=>`<div class="cmd"><div class="seg" role="tablist">${['Money','Status','Trip'].map(x=>`<span role="tab" aria-selected="${x==sel}" class="${x==sel?'on':''}">${x}${x=='Status'?` <i class="nb">${TODO}</i>`:''}</span>`).join('')}</div><button class="plus" aria-label="New DO">${PLUS}</button></div>`;
+const pill=(t='Muatku',s='23:47 WIB')=>`<div class="pill"><span class="logo">${TRUCK}</span><span><b class="ttl">${t}</b><small>${s}</small></span></div>`;
+const bell=(c='')=>`<button class="rd ${c}" aria-label="Alerts">${BELL}</button>`,av=`<button class="rd av" aria-label="Profile">A</button>`;
+const pad=h=>`<div style="height:${h}px"></div>`;
+let html='',cmdH=56+8+64+hb+16;
+function list(sc,topPx,inner){return `<div class="sc" id="sc" style="top:${topPx}px">${inner}${pad(cmdH)}</div>`}
+if(V==='d1'){
+  const todoOn=S===2;
+  const ytot=`<div class="g ytot"><div class="gl" style="padding-left:12px;align-items:flex-start;flex-direction:column;gap:1px"><span style="display:flex;align-items:center;gap:4px"><b>2026</b>${chD}</span><small>${Y26[3]} DO</small>${S!==1?`<span class="chip ${todoOn?'on':''} tap" role="button">${todoOn?'✕ ':''}${TODO} to do</span>`:''}</div>
+  <span class="n"><span class="lab">Billed</span>${f(Y26[0],1)}</span><span class="n"><span class="lab">Margin</span>${f(Y26[1],1)}</span><span class="n"><span class="lab">To receive</span>${f(Y26[2],1)}</span></div>`;
+  html=`<div class="hdr1" id="hdr"><div class="row"><div class="wlogo"><span class="logo">${TRUCK}</span><span><b>Muatku</b><small>23:47 WIB</small></span></div><span class="sp"></span>${bell('gl2')}${av}</div>${ytot}</div>`;
+  document.body.classList.add('on-t');
+  let inner=todoOn? `<div class="wt">To do · ${TODO} DO<span>· missing trip, costs or proof</span></div>`+NOV.filter(o=>o.todo).map(o=>doRow(o)).join('') : novRow(0)+weeks(NOV)+'<div class="gap"></div>'+closedMonths();
+  html+=`<div class="sc" id="sc">${inner}${pad(cmdH)}</div>`+cmd()+tabs;
+}
+if(V==='d2'){
+  const col=S===1;
+  html=`<div class="top">${col?pill('DOs','2026 · Money'):pill()}<span class="sp"></span>${bell()}${av}</div>`;
+  if(!col)html+=`<div class="big" id="big" style="top:${sbh+62}px"><div class="tl"><h1>DOs</h1><span class="ysel tap" role="button">2026 ${chD}</span><span class="sp"></span><button class="plus" aria-label="New DO">${PLUS}</button></div><div class="seg" role="tablist"><span class="on">Money</span><span>Status <i class="nb">${TODO}</i></span><span>Trip</span></div></div>`;
+  html+=`<div class="sc" id="sc">${HD()}${yearBand(true)}${novRow(50)}${weeks(NOV)}<div class="gap"></div>${closedMonths()}${pad(64+hb+20)}</div>`+tabs;
+  if(S===2){html+=`<div class="scrim"></div><div class="menu" id="menu"><div class="mi"><span style="color:var(--t)">${I('M5 12l5 5L20 7',20,2.6)}</span><span><b>2026</b><small>${Y26[3]} DO · ${TODO} to do</small></span><span class="n">${f(Y26[0],1)}<i>${f(Y26[1],1)}</i></span></div><div class="mi"><span></span><span><b>2025</b><small>14 DO · since 1 Dec</small></span><span class="n">${f(MON.at(-1).b)}<i>${f(MON.at(-1).m)}</i></span></div></div>`}
+}
+if(V==='d3'){
+  const y25=S===2;
+  html=`<div class="top">${pill()}<div class="ytabs" role="tablist"><span class="ytab tap ${y25?'on':''}" role="tab">2025</span><span class="ytab tap ${y25?'':'on'}" role="tab">2026</span></div>${bell()}${av}</div>`;
+  let inner;
+  if(y25){const m=MON.at(-1);inner=`<div class="g yr" style="position:sticky;top:0;z-index:4"><div class="gl" style="padding-left:12px"><span><b>2025</b><small>14 DO · test data starts 1 Dec</small></span></div>${num(m.b,m.m,null,false)}</div>${HD()}<div class="g mo op"><div class="gl">${chD}<span><b>Dec 2025</b><small>14 DO</small></span></div>${num(m.b,m.m,null)}</div>`+DATA.dec25.map(o=>doRow({...o,r:null})).join('')}
+  else inner=`<div class="g yr" style="position:sticky;top:0;z-index:4"><div class="gl" style="padding-left:12px"><span><b>${Y26[3]} DO</b><small>${TODO} to do</small></span></div>${num(Y26[0],Y26[1],Y26[2],true)}</div>${HD()}${novRow(50)}${weeks(NOV)}<div class="gap"></div>${closedMonths()}`;
+  html+=`<div class="sc" id="sc">${inner}${pad(cmdH)}</div>`+cmd()+tabs;
+}
+if(V==='d4'){
+  const typing=S===2;
+  html=`<div class="top"><span class="mini" aria-label="Muatku 23:47 WIB">${TRUCK}</span><label class="srch ${typing?'foc':''}"><span style="color:var(--ink3)">${SEARCH}</span>${typing?`<span style="font-size:16px;font-weight:600;flex:1">Rumbai<i class="caret"></i></span>`:`<input placeholder="Client, cargo, place…" aria-label="Search DOs">`}</label>${typing?`<button style="font-weight:700;color:var(--t8);height:44px;padding:0 4px">Cancel</button>`:bell()+av}</div>`;
+  html+=`<div class="tok" style="top:${sbh+62}px"><span class="tap ${typing?'':''}">${ring.replace('mk','mk')}${TODO} to do</span><span class="tap">Unpaid</span><span class="tap t">2026 ${chD}</span></div>`;
+  let inner;
+  if(typing){const a=NOV.filter(o=>/rumbai/i.test(o.client||''));inner=`<div class="g yr" style="position:sticky;top:0;z-index:4"><div class="gl" style="padding-left:12px"><span><b>“Rumbai”</b><small>${a.length} DO · Nov 2026</small></span></div>${num(sum(a,'b'),sum(a,'m'),sum(a,'r'))}</div>`+a.map(o=>doRow(o,'Rumbai')).join('')}
+  else inner=HD()+yearBand(false)+novRow(0)+weeks(NOV)+'<div class="gap"></div>'+closedMonths();
+  html+=`<div class="sc" id="sc">${inner}${pad(cmdH)}</div>`+(typing?`<div class="kb">${['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div>${[...r].map(c=>`<i>${c}</i>`).join('')}</div>`).join('')}</div>`:cmd()+tabs);
+}
+if(V==='d5'){
+  const sc1=S>=1;
+  let ctx;
+  if(S===0)ctx=pill();
+  else if(S===1)ctx=`<div class="ctx tap" role="button"><div class="gl"><span class="logo" style="width:36px;height:36px">${TRUCK}</span><span><b>Nov 2026</b><small>W47 · <em>${TODO} to do</em></small></span></div><span class="n" style="color:var(--in)">${f(novT[0],1)}</span><span class="n" style="color:var(--t8)">${f(novT[1],1)}</span><span class="n">${f(novT[2],1)}</span></div>`;
+  else ctx=`<div class="ctx yr2 tap" role="button"><div class="gl"><span class="logo" style="width:36px;height:36px;box-shadow:0 0 0 2px #fff">${TRUCK}</span><span><b>2026</b><small>${Y26[3]} DO</small></span></div><span class="n">${f(Y26[0],1)}</span><span class="n">${f(Y26[1],1)}</span><span class="n">${f(Y26[2],1)}</span></div>`;
+  html=`<div class="top">${ctx}${S===0?'<span class="sp"></span>'+bell()+av:''}</div>`;
+  html+=`<div class="sc" id="sc">${HD()}${yearBand(false)}${novRow(0)}${weeks(NOV)}<div class="gap"></div>${closedMonths()}${pad(64+hb+90)}</div>`;
+  html+=(S===0?cmd():`<button class="modepill">Money ${chD}</button><button class="fab" aria-label="New DO">${PLUS}</button>`)+tabs;
+}
+document.getElementById('app').innerHTML=html;
+const sc=document.getElementById('sc');
+// placement de la liste sous l'en-tête
+let topY=sbh+62;
+if(V==='d1'){topY=document.getElementById('hdr').getBoundingClientRect().bottom;sc.style.top=topY+'px';sc.insertAdjacentHTML('afterbegin',HD());const hd=sc.querySelector('[data-hd]');hd.style.position='sticky';hd.style.top='0';hd.style.zIndex=5;
+  sc.querySelectorAll('.mo.op').forEach(e=>{e.style.position='sticky';e.style.top='30px';e.style.zIndex=4})}
+if(V==='d2'){const b=document.getElementById('big');topY=b?b.getBoundingClientRect().bottom:sbh+62;sc.style.top=topY+'px';const hd=sc.querySelector('[data-hd]');hd.style.position='sticky';hd.style.top=0;hd.style.zIndex=5;sc.querySelector('.yr').style.top='30px';sc.querySelector('.mo.op').style.top='80px';
+  const m=document.getElementById('menu');if(m){const ys=b.querySelector('.ysel').getBoundingClientRect();m.style.top=(ys.bottom+6)+'px';m.style.left=Math.min(ys.left,W-262)+'px'}}
+if(V==='d3'){sc.style.top=topY+'px';sc.style.borderTop='0'}
+if(V==='d4'){topY=sbh+62+44;sc.style.top=topY+'px';const hd=sc.querySelector('[data-hd]');if(hd){hd.style.position='sticky';hd.style.top=0;hd.style.zIndex=5}}
+if(V==='d5'){sc.style.top=topY+'px';const hd=sc.querySelector('[data-hd]');hd.style.position='sticky';hd.style.top=0;hd.style.zIndex=5}
+// défilé
+if(S===1||(V==='d5'&&S===2)){
+  if(V==='d5'&&S===2){sc.scrollTop=sc.querySelector('.gap').offsetTop-30}
+  else{const w=sc.querySelector('[data-w="47"]');let stick=0;sc.querySelectorAll('[style*="sticky"]').forEach(e=>stick+=e.offsetHeight);
+   if(V==='d1')topY=document.getElementById('hdr').getBoundingClientRect().bottom,sc.style.top=topY+'px';
+   if(V==='d5'){sc.querySelector('.yr').remove();sc.querySelector('.mo.op').style.cssText='';stick=30}
+   sc.scrollTop=w.offsetTop-stick}
+}
+window.__ready=true;
+</script></body></html>
