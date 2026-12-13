@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Muatku · Accounting v4 · E · entry where the line is</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tosca:#007879;--tdk:#004f51;--tint:#d6f2ef;--ink:#1d2424;--ink2:#4b5656;--ink3:#5f6a6a;--in:#1f7a3d;--inbg:#e5f4ea;--out:#8a3f14;--outbg:#f6ebe3;--rl:#e9eded;--fb:#c5d3d2;--page:#F6F3EF}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button,a,input,[role=button]{touch-action:manipulation;font-family:inherit}
+button{border:0;background:none;color:inherit;cursor:pointer}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.app{position:relative;height:100vh;overflow:hidden;background:var(--page)}
+.scroll{height:100%;overflow-y:auto;padding-bottom:112px}
+.top{display:flex;align-items:center;gap:10px;padding:12px 16px 2px}
+.logo{width:40px;height:40px;border-radius:50%;background:#c0281c;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px #e6dcdc}
+.brand b{display:block;font-size:16px;font-weight:800;line-height:1.1}.brand span{font-size:13px;color:var(--ink3);font-weight:600}
+.sp{flex:1}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#ebeeed}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tosca);color:#fff;font-weight:800;font-size:15px}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 2px}
+.ttl h1{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.loupe{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid var(--fb);color:var(--tdk)}
+.loupe svg{width:21px;height:21px}
+/* années + mois */
+.yrs{display:flex;gap:4px;padding:6px 16px 0}
+.yrs button{height:44px;min-width:64px;padding:0 10px;border-radius:12px;font:700 15px 'Plus Jakarta Sans';color:var(--ink2)}
+.yrs button.on{background:var(--tint);color:var(--tdk)}
+.mos{display:flex;gap:2px;padding:2px 16px 4px;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 18px),transparent 100%)}
+.mos::-webkit-scrollbar{display:none}
+.mos button{flex:none;height:44px;min-width:48px;padding:0 8px;border-radius:12px;font:700 14px 'Plus Jakarta Sans';color:var(--ink3)}
+.mos button.on{background:var(--ink);color:#fff}
+/* verdict */
+.vd{padding:10px 16px 8px}
+.vd h2{font-size:19px;font-weight:800;line-height:1.2}
+.vd .per{font-size:13px;font-weight:600;color:var(--ink3);margin-top:1px}
+.vd .res{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.vd .w{font-size:15px;font-weight:800;padding:3px 10px;border-radius:8px}
+.vd .w.p{background:var(--inbg);color:var(--in)}.vd .w.l{background:var(--outbg);color:var(--out)}
+.vd .amt{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.vd .amt small{font-size:14px;font-weight:700;color:var(--ink3);margin-right:4px;letter-spacing:0}
+.vd .dl{font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px;line-height:1.4}
+/* relevé */
+.card{background:#fff;margin:0 12px;border-radius:18px;padding:0 14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(40,30,20,.05)}
+.colh{display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ink3);padding:10px 30px 6px 0;border-bottom:1.5px solid var(--ink)}
+.cl{display:flex;align-items:center;gap:8px;padding:9px 0;min-height:58px;border-bottom:1px solid var(--rl);width:100%;text-align:left}
+.cl .sg{align-self:flex-start;line-height:20px;width:14px;flex:none;font-size:17px;font-weight:800;color:var(--ink3);text-align:center}
+.cl .l{flex:1;min-width:0}.cl .l b{font-size:15px;font-weight:700;display:block;line-height:1.25}
+.cl .l small{font-size:12.5px;color:var(--ink3);font-weight:600;display:flex;align-items:center;gap:4px;line-height:1.3;margin-top:2px;flex-wrap:wrap}
+.cl .l small svg{width:14px;height:14px;flex:none}
+.cl .l small .here{color:var(--tdk);font-weight:700}
+.cl .l small .st{flex-basis:100%;display:flex;align-items:center;gap:4px}
+.cl .l small .st.dim2{color:var(--ink2)}
+.fsum{position:sticky;top:0;z-index:3;background:var(--page);padding:8px 12px 8px}
+.fsum .in2{background:#fff;border-radius:16px;padding:6px 6px 6px 12px;display:flex;align-items:center;gap:6px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(40,30,20,.05)}
+.fchips{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13.5px;font-weight:700;color:var(--ink);padding:4px 0}
+.fchips span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.fchips em{font-style:normal;font-weight:600;color:var(--ink3)}
+.fchips svg{width:15px;height:15px;color:var(--tosca)}
+.edit{height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--fb);font:700 14px "Plus Jakarta Sans";color:var(--tdk);flex:none}
+.cl .v{font-size:15px;font-weight:700;text-align:right}
+.cl .ch{width:22px;flex:none;color:#93a0a0;display:grid;place-items:center}
+.cl .ch svg{width:18px;height:18px}
+.cl.eq{background:#eef6f5;margin:0 -14px;padding:9px 14px;width:calc(100% + 28px);border-bottom:0;border-top:1.5px solid var(--ink)}
+.cl.eq .l b,.cl.eq .v,.cl.eq .sg{color:var(--tosca)}
+.cl.net{border-top:1.5px solid var(--ink);border-bottom:0;padding:12px 0 14px}
+.cl.net .l b{font-size:17px;font-weight:800}.cl.net .v{font-size:20px;font-weight:800}
+.in{color:var(--in)}.out{color:var(--out)}.tos{color:var(--tosca)}
+.how{display:flex;gap:10px;margin:12px 16px 0;padding:12px 14px;border-radius:14px;border:1.5px solid #dcd5cc;background:#fff;font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.45}
+.how svg{width:20px;height:20px;flex:none;color:var(--tdk);margin-top:1px}
+.how b{color:var(--ink)}
+.sim{font-size:11.5px;color:var(--ink3);font-weight:600;text-align:center;margin:14px 0 0}
+/* feuille */
+.dim{position:absolute;inset:0;background:rgba(29,36,36,.22);z-index:6}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;z-index:7;box-shadow:0 -6px 30px rgba(0,0,0,.14);display:flex;flex-direction:column}
+.grab{width:36px;height:5px;border-radius:3px;background:rgb(60 60 67 / .3);margin:8px auto 0}
+.sh{position:relative;text-align:center;padding:8px 56px 10px}
+.sh h3{font-size:17px;font-weight:800;line-height:1.25}
+.sh p{font-size:13px;font-weight:600;color:var(--ink3);margin-top:2px;line-height:1.35}
+.sh .x{position:absolute;right:12px;top:4px;width:44px;height:44px;display:grid;place-items:center}
+.sh .x i{width:30px;height:30px;border-radius:50%;background:#eceff0;display:grid;place-items:center;color:var(--ink2)}
+.sh .x svg{width:14px;height:14px}
+.sb{flex:1;overflow-y:auto;padding:0 16px 24px}
+.addbig{width:100%;height:52px;border-radius:14px;background:var(--tosca);color:#fff;font:800 16px 'Plus Jakarta Sans';display:flex;align-items:center;justify-content:center;gap:8px}
+.addbig svg{width:20px;height:20px}
+.addbig.o{background:#fff;color:var(--tdk);border:1.5px solid var(--tosca)}
+.note{font-size:12.5px;font-weight:600;color:var(--ink3);line-height:1.45;margin-top:8px}
+.note a{color:var(--tdk);font-weight:700}
+.grp{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 6px;border-bottom:1.5px solid var(--ink);font-size:14px;font-weight:800}
+.er{display:flex;align-items:center;gap:10px;min-height:54px;border-bottom:1px solid var(--rl)}
+.er .ic{width:22px;flex:none;color:var(--ink3);display:grid;place-items:center}.er .ic svg{width:20px;height:20px}
+.er .t{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.3}.er .t small{display:block;font-size:12.5px;color:var(--ink3);font-weight:600}
+.er .v{font-size:15px;font-weight:700;text-align:right}
+.er .ch{width:18px;color:#93a0a0}.er .ch svg{width:18px;height:18px;display:block}
+.lnk{display:flex;align-items:center;gap:8px;min-height:50px;border-bottom:1px solid var(--rl);font-size:14.5px;font-weight:700;color:var(--tdk)}
+.lnk svg{width:19px;height:19px;flex:none}
+.lnk span{flex:1}
+.callout{border:1.5px solid #9ccfc9;background:#eef7f6;border-radius:14px;padding:12px 14px;margin:2px 0 12px}
+.callout b{display:block;font-size:15px;font-weight:800;color:var(--tdk);line-height:1.3}
+.callout p{font-size:13.5px;font-weight:600;color:var(--ink2);line-height:1.45;margin-top:3px}
+.fx{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--rl)}
+.fx .t{flex:1;font-size:15px;font-weight:700;line-height:1.3}.fx .t small{display:block;font-size:12.5px;color:var(--ink3);font-weight:600}
+.fx .v{font-size:15px;font-weight:700}
+.fx.hl{background:#f4faf9;margin:0 -16px;padding:0 16px}
+.ok{display:inline-flex;align-items:center;gap:4px;color:var(--in);font-weight:700}
+.ok svg{width:14px;height:14px}
+/* formulaire */
+.fld{margin-top:12px}
+.fn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:5px}
+.fn svg{width:16px;height:16px;color:var(--tosca)}
+.fn em{font-style:normal;font-weight:600;color:var(--ink3)}
+.box{display:flex;align-items:center;gap:8px;height:50px;border-radius:12px;border:1.5px solid var(--fb);background:#fff;padding:0 12px;font:600 16px 'Plus Jakarta Sans';color:var(--ink)}
+.box input{flex:1;min-width:0;width:100%;height:100%;border:0;outline:0;font:600 16px 'Plus Jakarta Sans';color:var(--ink);background:none}
+.box input::placeholder{color:#7d8888;font-weight:500}
+.box .pre{color:var(--ink3);font-weight:700}
+.box.f{border-color:var(--tosca);box-shadow:0 0 0 3px rgba(0,120,121,.16)}
+.box .cur{display:inline-block;width:2px;height:20px;background:var(--tosca);margin-left:1px;vertical-align:middle}
+.box .tic{width:20px;height:20px;color:var(--tosca);flex:none}
+.box .dd{width:18px;height:18px;color:var(--ink3);flex:none}
+.box.ro{background:#f3f6f6;border-color:#dde5e4;color:var(--ink2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.two>*{min-width:0}
+.dup{margin-top:12px;border:1.5px solid #d8b8a2;background:#fbf4ef;border-radius:14px;padding:12px 14px}
+.dup .h{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;font-weight:800;color:var(--out);line-height:1.35}
+.dup .h svg{width:20px;height:20px;flex:none;margin-top:0}
+.dup p{font-size:13px;font-weight:600;color:var(--ink2);line-height:1.45;margin-top:4px}
+.dup .row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;font-weight:700}
+.dup .row small{display:block;font-size:12px;font-weight:600;color:var(--ink3)}
+.dup .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.dup .bt button{height:44px;border-radius:12px;border:1.5px solid #cfb19c;background:#fff;font:700 14px 'Plus Jakarta Sans';color:var(--out)}
+.foot{padding:10px 16px 26px;border-top:1px solid var(--rl);background:#fff;display:grid;grid-template-columns:1fr 2fr;gap:10px;border-radius:0}
+.foot button{height:50px;border-radius:14px;font:800 16px 'Plus Jakarta Sans'}
+.foot .c{border:1.5px solid var(--fb);color:var(--ink2);background:#fff}
+.foot .s{background:var(--tosca);color:#fff}
+/* recherche */
+.bk{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px 0 6px;font:700 15px 'Plus Jakarta Sans';color:var(--tdk)}
+.bk svg{width:22px;height:22px}
+.shd{display:flex;align-items:center;justify-content:space-between;padding:8px 10px 0}
+.shd h1{font-size:17px;font-weight:800;position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.filt{background:#fff;margin:8px 12px 0;border-radius:18px;padding:4px 14px 14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(40,30,20,.05)}
+.seg{display:flex;background:#eef1f1;border-radius:13px;padding:2px;height:48px}
+.seg button{flex:1;border-radius:9px;font:700 14px 'Plus Jakarta Sans';color:var(--ink2);padding:0 4px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.rd{font-size:12.5px;font-weight:600;color:var(--ink3);margin-top:4px;line-height:1.4}
+.rd b{color:var(--ink)}
+.rsum{font-size:13.5px;font-weight:600;color:var(--ink2);padding:14px 16px 0;line-height:1.45}
+.rsum b{color:var(--ink)}
+.res{padding:0 16px}
+.near{margin-top:14px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);padding-bottom:6px;border-bottom:1px solid var(--rl)}
+.near span{text-transform:none;letter-spacing:0;font-weight:600}
+.er .t mark{background:#fdf0a8;color:inherit;border-radius:3px;padding:0 1px}
+.mjump{display:flex;gap:6px;padding:10px 16px 0;overflow-x:auto;scrollbar-width:none}
+/* barre d'onglets */
+.tabs{position:absolute;left:12px;right:12px;bottom:14px;height:66px;border-radius:33px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);display:grid;grid-template-columns:repeat(4,1fr);padding:5px;z-index:5}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--ink);border-radius:28px}
+.tab.on{background:#eef2f1;color:var(--tosca)}
+.tab svg{width:22px;height:22px}
+.tch{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #e0a100;background:rgba(255,196,0,.18);transform:translate(-50%,-50%);z-index:9;pointer-events:none}
+.tch b{position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:#e0a100;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+</style></head><body>
+<div class="app" id="app"></div>
+<script>
+const D=__DATA__;
+const Q=new URLSearchParams(location.search),S=+(Q.get('s')||1),L=Q.get('lang')||'en';
+const I={
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/>',
+ file:'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M8 12h8M8 16h8" stroke="#fff" stroke-width="1.8"/>',
+ fileo:'<path d="M6.5 3h7l4.5 4.5V20a1 1 0 0 1-1 1h-10.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M13.5 3v4.5H18 M9 12.5h6M9 16h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ chart:'<rect x="4" y="11" width="4" height="10" rx="1" fill="currentColor"/><rect x="10" y="4" width="4" height="17" rx="1" fill="currentColor"/><rect x="16" y="8" width="4" height="13" rx="1" fill="currentColor"/>',
+ wallet:'<rect x="2" y="6" width="20" height="15" rx="3" fill="currentColor"/><path d="M5 6l11-3 1 3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="13.5" r="1.8" fill="#fff"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" stroke="#1d2424" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ truck:'<path d="M2 7h11v8H2zM13 10h4l3 3v2h-7z" fill="#fff"/><circle cx="6" cy="16.5" r="1.8" fill="#fff"/><circle cx="16" cy="16.5" r="1.8" fill="#fff"/>',
+ loupe:'<circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2.2" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ chev:'<path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ back:'<path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ cdown:'<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ x:'<path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ plus:'<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16z M13.5 6.5l4 4" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>',
+ wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5a4 4 0 0 1-2-2z M14.5 6.5l3-3a4 4 0 0 0-3 3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ tyre:'<circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9" fill="none"/><circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 3.5v5.3M12 15.2v5.3M3.5 12h5.3M15.2 12h5.3" stroke="currentColor" stroke-width="1.6"/>',
+ drop:'<path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>',
+ gear:'<circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+ coins:'<ellipse cx="9" cy="7" rx="6" ry="2.6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M3 7v4c0 1.4 2.7 2.6 6 2.6s6-1.2 6-2.6V7M3 11v4c0 1.4 2.7 2.6 6 2.6 1 0 1.9-.1 2.7-.3" stroke="currentColor" stroke-width="1.8" fill="none"/><circle cx="17" cy="16" r="4.2" stroke="currentColor" stroke-width="1.8" fill="none"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.5" fill="currentColor"/>',
+ note:'<path d="M5 4h14v12l-4 4H5z M15 20v-4h4 M8 9h8M8 12.5h5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ cam:'<path d="M4 8h3l2-2.5h6L17 8h3v11H4z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.3" stroke="currentColor" stroke-width="1.9" fill="none"/>',
+ alert:'<path d="M12 4l9 16H3z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ user:'<circle cx="12" cy="8" r="3.8" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M4.5 20c.8-3.8 3.8-5.8 7.5-5.8s6.7 2 7.5 5.8" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>',
+ shield:'<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8-7.5 9.5-4.3-1.5-7.5-4.9-7.5-9.5V6z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>',
+ gps:'<circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="12" cy="12" r="7.5" stroke="currentColor" stroke-width="1.9" fill="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
+ undo:'<path d="M9 7L4 12l5 5 M4 12h10a6 6 0 0 1 0 12" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(0,-3)"/>',
+ scrap:'<path d="M4 17l4-9 4 5 3-6 5 10z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>',
+ ticket:'<path d="M4 6h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"/>',
+};
+const svg=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${I[k]}</svg>`;
+const fmt=n=>Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const NB='\u00a0';
+const sgn=n=>n<0?'−'+NB:'+'+NB;
+const MS=L==='id'?['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MN=L==='id'?['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+const mname=k=>`${MN[+k.slice(5)-1]} ${k.slice(0,4)}`;
+const dshort=d=>`${+d.slice(8)} ${MS[+d.slice(5,7)-1]}`;
+const CUR='2026-12';
+const T={en:{acc:'Accounting',billed:'Billed to clients',trip:'Trip costs',ws:'Workshop & tyres',left:'Left after trips & workshop',inc:'Other income',oexp:'Other expenses',fix:'Fixed costs',profit:'Profit',loss:'Loss',sofar:' so far',
+ billedS:(n,t)=>`${n} DOs delivered · ${t}`,fromDO:'comes from the DOs',tripS:'fuel, tolls, allowance',onDO:'entered on each DO',
+ wsS:'repairs, parts, tyres · not tied to a DO',incS:'refunds, scrap sold',oexpS:'fines, permits, one-off costs',fixS:'salary, insurance, GPS',auto:'counted every month by itself',
+ addHere:n=>`${n} · add here`,none:'nothing yet · add here',entries:n=>n===1?'1 entry':`${n} entries`,
+ leftS:p=>`billed − trip costs − workshop · ${p} % of billed`,netS:'all lines above added up',
+ per:'1–12 Dec · month not finished',cmp:'Fixed costs are counted for the whole month. Compared with November once December is over.',
+ howT:'To add an expense or an income,',howB:'tap the line it belongs to.',howC:' Each line says if you add it here or where it comes from.',sim:'Simulated data',tabs:['Position','DOs','Reports','Accounting'],loupe:'Search'},
+ id:{acc:'Akuntansi',billed:'Tagihan ke klien',trip:'Biaya perjalanan',ws:'Bengkel & ban',left:'Sisa setelah perjalanan & bengkel',inc:'Pemasukan lain',oexp:'Pengeluaran lain',fix:'Biaya tetap',profit:'Untung',loss:'Rugi',sofar:' sementara',
+ billedS:(n,t)=>`${n} DO terkirim · ${t}`,fromDO:'dari DO',tripS:'solar, tol, uang jalan',onDO:'diisi di tiap DO',
+ wsS:'perbaikan, suku cadang, ban · di luar DO',incS:'refund, jual besi bekas',oexpS:'tilang, izin, biaya sekali',fixS:'gaji, asuransi, GPS',auto:'dihitung otomatis tiap bulan',
+ addHere:n=>`${n} · isi di sini`,none:'belum ada · isi di sini',entries:n=>`${n} catatan`,
+ leftS:p=>`tagihan − biaya perjalanan − bengkel · ${p} % dari tagihan`,netS:'semua baris di atas dijumlah',
+ per:'1–12 Des · bulan belum selesai',cmp:'Biaya tetap dihitung untuk sebulan penuh. Dibandingkan dengan November setelah Desember selesai.',
+ howT:'Untuk mencatat pengeluaran atau pemasukan,',howB:'sentuh baris tempatnya.',howC:' Tiap baris bilang apakah diisi di sini atau berasal dari mana.',sim:'Data simulasi',tabs:['Posisi','DO','Laporan','Akuntansi'],loupe:'Cari'}}[L];
+const topRow=()=>`<div class="top"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22">${I.truck}</svg></div><div class="brand"><b>Muatku</b><span>07:21 WIB</span></div><div class="sp"></div><div class="rb"><svg viewBox="0 0 24 24" width="22" height="22">${I.bell}</svg></div><div class="av">A</div></div>`;
+const tabs=()=>`<nav class="tabs">${['pin','file','chart','wallet'].map((k,i)=>`<div class="tab ${i===3?'on':''}">${svg(k)}${T.tabs[i]}</div>`).join('')}</nav>`;
+/* ---------- écran d'ouverture ---------- */
+function home(k){
+ const o=D.M[k],p=o.net>=0,pct=Math.round(o.left/o.billed*100),t=String(o.qty).replace('.',',')+NB+'t';
+ const row=(s,lab,sub,v,cls,ex='',chev=true,key='')=>`<div class="cl ${ex}" role="button" data-row="${key}"><span class="sg">${s}</span><div class="l"><b>${lab}</b>${sub?`<small>${sub}</small>`:''}</div><div class="v num ${cls}">${v}</div><span class="ch">${chev?svg('chev'):''}</span></div>`;
+ const here=n=>`<span class="st here">${svg('pen')}${n?T.addHere(T.entries(n)):T.none}</span>`;
+ return `${topRow()}
+ <div class="ttl"><h1>${T.acc}</h1><button class="loupe" aria-label="${T.loupe}">${svg('loupe')}</button></div>
+ <div class="yrs">${['2024','2025','2026'].map(y=>`<button class="${y===k.slice(0,4)?'on':''}">${y}</button>`).join('')}</div>
+ <div class="mos" id="mos">${MS.map((m,i)=>`<button class="${i+1===+k.slice(5)?'on':''}">${m}</button>`).join('')}</div>
+ <div class="vd"><h2>${mname(k)}</h2><div class="per">${T.per}</div>
+  <div class="res"><span class="w ${p?'p':'l'}">${p?T.profit:T.loss}${T.sofar}</span><span class="amt num ${p?'in':'out'}"><small>Rp</small>${sgn(o.net)}${fmt(o.net)}</span></div>
+  <div class="dl">${T.cmp}</div></div>
+ <div class="card"><div class="colh"><span></span><span>RP</span></div>
+ ${row('',T.billed,`${T.billedS(o.nc,t)}<span class="st dim2">${svg('fileo')}${T.fromDO}</span>`,sgn(1)+fmt(o.billed),'in','',true,'billed')}
+ ${row('−',T.trip,`${T.tripS}<span class="st dim2">${svg('fileo')}${T.onDO}</span>`,sgn(-1)+fmt(o.trip),'out','',true,'trip')}
+ ${row('−',T.ws,`${T.wsS}${here(o.nws)}`,sgn(-1)+fmt(o.ws),'out','',true,'ws')}
+ ${row('=',T.left,T.leftS(pct),sgn(o.left)+fmt(o.left),'','eq',false)}
+ ${row('+',T.inc,`${T.incS}${here(o.ninc)}`,sgn(1)+fmt(o.inc),'in','',true,'inc')}
+ ${row('−',T.oexp,`${T.oexpS}${here(o.noexp)}`,(o.oexp?sgn(-1):'')+fmt(o.oexp),'out','',true,'oexp')}
+ ${row('−',T.fix,`${T.fixS}<span class="st dim2">${svg('check')}${T.auto}</span>`,sgn(-1)+fmt(o.fix),'out','',true,'fix')}
+ ${row('=',(p?T.profit:T.loss)+T.sofar,T.netS,sgn(o.net)+fmt(o.net),p?'in':'out','net',false)}
+ </div>
+ <div class="how">${svg('pen')}<div><b>${T.howT} ${T.howB}</b>${T.howC}</div></div>
+ <p class="sim">${T.sim}</p>`}
+/* ---------- feuilles ---------- */
+const sheet=(h,title,sub,body,foot='')=>`<div class="dim"></div><div class="sheet" style="height:${h}"><div class="grab"></div><div class="sh"><h3>${title}</h3><p>${sub}</p><button class="x" aria-label="Close"><i>${svg('x')}</i></button></div><div class="sb">${body}</div>${foot}</div>`;
+const wsIcon=t=>/[Tt]yre/.test(t)?'tyre':/Oil/.test(t)?'drop':/fee/.test(t)?'user':'gear';
+const erow=(e,extra='')=>`<div class="er" role="button"><span class="ic">${svg(e.k==='inc'?'undo':e.k==='oexp'?'ticket':wsIcon(e.t))}</span><div class="t">${e.t}<small>${extra||dshort(e.d)}</small></div><div class="v num ${e.a<0?'out':'in'}">${sgn(e.a)}${fmt(e.a)}</div><span class="ch">${svg('chev')}</span></div>`;
+function wsSheet(){const l=D.E.filter(e=>e.k==='ws'&&e.d.startsWith(CUR)),t=l.reduce((a,e)=>a+e.a,0),pv=D.M['2026-11'];
+ return sheet('86%',T.ws,'December 2026 · repairs, parts and tyres not tied to one DO',
+ `<button class="addbig" id="addws">${svg('plus')}Add workshop</button>
+ <p class="note">Fuel, tolls and allowance of a trip go on its DO, not here.</p>
+ <div class="grp"><span>December 2026 · ${T.entries(l.length)}</span><span class="num out">${sgn(t)}${fmt(t)}</span></div>
+ ${l.map(e=>erow(e)).join('')}
+ <div class="lnk" role="button">${svg('cal')}<span>November 2026 · ${T.entries(pv.nws)} · <span class="num out">${sgn(-1)}${fmt(pv.ws)}</span></span>${svg('chev')}</div>
+ <div class="lnk" role="button">${svg('loupe')}<span>Workshop in other years</span>${svg('chev')}</div>`)}
+function fixSheet(){const o=D.M[CUR];
+ const ic={'Driver salary':'user','Truck insurance':'shield','GPS & phone':'gps'};
+ return sheet('88%',T.fix,'December 2026 · added every month',
+ `<div class="callout"><b>Driver salary is already counted.</b><p>Fixed costs are added to every month by themselves: nothing to enter each month. December includes ${'Rp'+NB}4.500.000 of salary.</p></div>
+ <div class="grp"><span>December 2026 · 3 fixed costs</span><span class="num out">${sgn(-1)}${fmt(o.fix)}</span></div>
+ ${o.fixl.map(([n,a],i)=>`<div class="fx ${i===0?'hl':''}"><span class="ic" style="width:22px;color:var(--ink3)">${svg(ic[n])}</span><div class="t">${n}<small>${i===0?'since Jan 2026<span class="ok" style="display:flex">'+svg('check')+'counted in December</span>':i===1?'since Apr 2026':'since Jan 2024'}</small></div><div class="v num out">${sgn(-1)}${fmt(a)}</div><span class="ch" style="width:18px;color:#93a0a0">${svg('chev')}</span></div>`).join('')}
+ <div style="height:14px"></div>
+ <button class="addbig o">${svg('pen')}Change an amount from a month</button>
+ <p class="note">A new amount applies from the month you choose; past months keep the old one.</p>
+ <div style="height:10px"></div>
+ <button class="addbig o">${svg('plus')}Add fixed cost</button>
+ <div class="lnk" role="button" style="margin-top:8px;border-top:1px solid var(--rl)">${svg('ticket')}<span>One-off bonus or extra pay? Add it in Other expenses</span>${svg('chev')}</div>`)}
+function wsForm(){const dupe=D.E.find(e=>e.d==='2026-12-09'&&e.a===-1250000);
+ return sheet('94%','Add workshop','Workshop & tyres · December 2026',
+ `<div class="fld"><div class="fn">${svg('tag')}Type</div><div class="box"><svg viewBox="0 0 24 24" class="tic">${I.tyre}</svg><span style="flex:1">Tyres</span>${svg('cdown','dd')}</div></div>
+ <div class="fld"><div class="fn">${svg('note')}Name <em>· optional</em></div><div class="box"><input value="Front tyre, left" aria-label="Name"></div></div>
+ <div class="two"><div class="fld"><div class="fn">${svg('coins')}Amount</div><div class="box f"><span class="pre">Rp</span><span class="num" style="flex:1">1.250.000<span class="cur"></span></span></div></div>
+ <div class="fld"><div class="fn">${svg('cal')}Date</div><div class="box"><span style="flex:1">Sun 13 Dec</span></div></div></div>
+ <div class="dup" role="alert"><div class="h">${svg('alert')}<span>Same amount 4 days ago. Already entered?</span></div>
+ <p>Same amount within 7 days, in this line:</p>
+ <div class="row"><span style="width:22px;color:var(--ink3)">${svg('gear')}</span><div style="flex:1">${dupe.t}<small>Wed 9 Dec · Workshop & tyres</small></div><span class="num out">${sgn(-1)}${fmt(1250000)}</span></div>
+ <div class="bt"><button>Open that one</button><button>No, it’s another</button></div></div>
+ <div class="fld"><div class="fn">${svg('cam')}Receipt photo <em>· optional</em></div><div class="box" style="color:var(--tdk);font-weight:700;justify-content:center">${svg('plus','tic')}Add photo</div></div>`,
+ `<div class="foot"><button class="c">Cancel</button><button class="s">Save</button></div>`)}
+/* ---------- recherche ---------- */
+const CAT={ws:T.ws,inc:T.inc,oexp:T.oexp};
+function sHead(){return `<div class="shd" style="position:relative"><button class="bk">${svg('back')}${T.acc}</button><h1>Search</h1><span style="width:44px"></span></div>`}
+function filters(o){
+ return `<div class="filt">
+ <div class="fld"><div class="fn">${svg('note')}Name <em>· optional</em></div><div class="box ${o.nf?'f':''}"><input placeholder="e.g. tyres, oil, fine" value="${o.name||''}" aria-label="Name"></div></div>
+ <div class="fld"><div class="fn">${svg('cal')}Year</div><div class="seg" role="radiogroup">${['All','2026','2025','2024'].map(y=>`<button role="radio" class="${y===o.year?'on':''}">${y==='All'?'All years':y}</button>`).join('')}</div></div>
+ <div class="fld"><div class="fn">${svg('tag')}Line</div><div class="box">${o.cat?`<svg viewBox="0 0 24 24" class="tic">${I.wrench}</svg>`:''}<span style="flex:1">${o.cat||'All lines'}</span>${svg('cdown','dd')}</div></div>
+ <div class="fld"><div class="fn">${svg('coins')}Amount <em>· from … to, Rp</em></div>
+ <div class="two"><div class="box ${o.af?'f':''}"><input value="${o.from||''}" placeholder="from" aria-label="Amount from" inputmode="decimal"></div><div class="box"><input value="${o.to||''}" placeholder="to" aria-label="Amount to" inputmode="decimal"></div></div>
+ ${o.read?`<div class="rd">${o.read}</div>`:`<div class="rd">Type 1.200.000, 1200000 or 1,2 jt. Same number twice = that exact amount.</div>`}</div>
+ </div>`}
+function s5(){
+ const ex=D.E.filter(e=>Math.abs(e.a)===1200000),nr=D.E.filter(e=>Math.abs(e.a)!==1200000&&Math.abs(e.a)>=1140000&&Math.abs(e.a)<=1260000);
+ const xs=(e)=>`${dshort(e.d)} ${e.d.slice(0,4)} · ${CAT[e.k]}`;
+ return `${sHead()}${filters({year:'All',from:'1,2 jt',to:'1,2 jt',af:true,read:'Read as <b>exactly 1.200.000</b> · expenses and income, all years'})}
+ <div class="rsum"><b>${ex.length} entry</b> at exactly 1.200.000</div>
+ <div class="res">${ex.map(e=>erow(e,xs(e))).join('')}
+ <div class="near">Close, not in your range <span>· ± 5 %, 1.140.000 – 1.260.000</span></div>
+ ${nr.sort((a,b)=>b.d.localeCompare(a.d)).map(e=>erow(e,xs(e))).join('')}
+ <p class="note" style="margin-top:10px">To include them, widen the range, e.g. from 1,15 jt to 1,25 jt.</p></div>`}
+function s6(){
+ const l=D.E.filter(e=>e.k==='ws'&&e.d.startsWith('2025')).sort((a,b)=>a.d.localeCompare(b.d));
+ const tot=l.reduce((a,e)=>a+e.a,0);const g={};l.forEach(e=>{(g[e.d.slice(0,7)]=g[e.d.slice(0,7)]||[]).push(e)});
+ return `${sHead()}<div class="fsum"><div class="in2"><div class="fchips"><span>${svg('cal')}<em>Year</em> 2025</span><span>${svg('tag')}<em>Line</em> Workshop & tyres</span><span>${svg('coins')}<em>Amount</em> any</span></div><button class="edit">Filters</button></div></div>
+ <div class="rsum" style="padding-top:4px"><b>${T.entries(l.length)}</b> in Workshop & tyres, 2025 · total <b class="num out">${sgn(tot)}${fmt(tot)}</b></div>
+ <div class="res">${Object.keys(g).map(k=>`<div class="grp" data-k="${k}"><span>${mname(k)} · ${T.entries(g[k].length)}</span><span class="num out">${sgn(-1)}${fmt(-g[k].reduce((a,e)=>a+e.a,0))}</span></div>${g[k].map(e=>erow(e)).join('')}`).join('')}</div>`}
+/* ---------- rendu ---------- */
+let html='',tb=true;
+if(S===1)html=home(CUR);
+if(S===2)html=home(CUR)+'</div>'+wsSheet()+'<div>';
+if(S===3)html=home(CUR)+'</div>'+fixSheet()+'<div>';
+if(S===4)html=home(CUR)+'</div>'+wsForm()+'<div>';
+if(S===5){html=s5();tb=false}
+if(S===6){html=s6();tb=false}
+const app=document.getElementById('app');
+app.innerHTML=`<div class="scroll" id="sc">${html}</div>${tb?tabs():''}`;
+if(S>=2&&S<=4){const sc=document.getElementById('sc');sc.scrollTop=S===3?330:200;}
+const mos=document.getElementById('mos');if(mos)mos.scrollLeft=mos.scrollWidth;
+function mark(el,n){if(!el)return;const r=el.getBoundingClientRect(),a=app.getBoundingClientRect();const d=document.createElement('div');d.className='tch';d.style.left=(r.left+r.width/2-a.left)+'px';d.style.top=(r.top+r.height/2-a.top)+'px';d.innerHTML=`<b>${n}</b>`;app.appendChild(d)}
+if(S===2){const b=document.getElementById('addws').querySelector('svg');mark(b,1)}
+if(S===6){const sc=document.getElementById('sc'),g=document.querySelector('.grp[data-k="2025-03"]'),f=document.querySelector('.fsum');sc.scrollTop=g.offsetTop-f.offsetHeight-8;}
+</script></body></html>

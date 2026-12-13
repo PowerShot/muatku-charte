@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muatku · Accounting v4 : saisir et chercher sans se tromper</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1d2424;background:#fff;margin:0;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+a{color:#007879;font-weight:700}
+.back{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}.back a{display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:20px;margin:34px 0 8px;padding-top:12px;border-top:1px solid #e3eaea}
+p,li{font-size:15px}
+.lead{color:#4b5656}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #edf1f1;vertical-align:top}
+th{font-size:12.5px;color:#5f6a6a;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tw table{min-width:640px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:6px 16px 10px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.swipe{font-size:13px;color:#5f6a6a;font-weight:600;margin:4px 0 0}
+.shots figure{margin:0;flex:none}
+.shots img{display:block;border-radius:18px;box-shadow:0 0 0 1px #e3eaea}
+.shots figcaption{font-size:13px;font-weight:700;color:#4b5656;margin-top:6px;max-width:230px}
+.s402 img{width:230px}.s375 img{width:200px}
+.lbl{font-size:28px;font-weight:800;margin:30px 0 2px;color:#007879}
+.box{border:1.5px solid #c5d3d2;border-radius:14px;padding:12px 14px;margin:10px 0}
+.box b{display:block;margin-bottom:2px}
+.reco{background:#e3f2f0;border-radius:14px;padding:14px 16px}
+small{color:#5f6a6a}
+.tests{padding-left:22px}.tests li{margin:0 0 14px}.tests li>b{display:block}.tests p{margin:4px 0 0}.pp{color:#007879;margin-right:4px}
+.ok{color:#1f7a3d;font-weight:800}.no{color:#8a3f14;font-weight:800}
+
+.fix{padding-left:22px}.fix li{margin:0 0 8px}
+</style></head><body><main>
+<nav class="back"><a href="accounting-v3.html">‹ Accounting v3</a><a href="./">Lot 2</a></nav>
+<h1>Accounting v4 : saisir et chercher sans se tromper</h1>
+<p class="lead">Ta demande (13/12) : « Refais d’autres designs et essaie de capter ce qui ne va pas avec plusieurs agents, surtout sur la façon de saisir et de chercher, qui peut être ambiguë. Il faut que ce soit intuitif. »<br>Trois maquettes (D, E, F), puis 4 testeurs sans contexte ont essayé de saisir et chercher dessus. <b>G</b> réunit ce qui a marché et corrige les 9 pièges qu’ils ont trouvés. Maquettes en images, rien sur le test. <small>Données simulées (3 ans, graine fixe).</small></p>
+
+<div class="lbl">G · recommandée</div>
+<p><b>La saisie de F</b> (« + New entry », Expense / Income, « What is it? » avec suggestions) <b>avec les garde-fous de D</b> (ce qui va sur un DO est intercepté), et <b>la recherche de D</b> (une barre, montant lu, ± 5 %, années) <b>dans la mise en page de F</b> (date en gros, année visible).</p>
+<div class="shots s402"><figure><a href="accounting-v4/g/?s=1"><img loading="lazy" src="img/accv4-g-1-402.jpg?v=1797130084" alt="G1"></a><figcaption>G1 · Ouverture</figcaption></figure><figure><a href="accounting-v4/g/?s=2"><img loading="lazy" src="img/accv4-g-2-402.jpg?v=1797130084" alt="G2"></a><figcaption>G2 · + New entry, vide</figcaption></figure><figure><a href="accounting-v4/g/?s=3"><img loading="lazy" src="img/accv4-g-3-402.jpg?v=1797130084" alt="G3"></a><figcaption>G3 · On tape « solar »</figcaption></figure><figure><a href="accounting-v4/g/?s=4"><img loading="lazy" src="img/accv4-g-4-402.jpg?v=1797130084" alt="G4"></a><figcaption>G4 · Income : un client a payé un DO ?</figcaption></figure><figure><a href="accounting-v4/g/?s=5"><img loading="lazy" src="img/accv4-g-5-402.jpg?v=1797130084" alt="G5"></a><figcaption>G5 · On tape « gaji »</figcaption></figure><figure><a href="accounting-v4/g/?s=6"><img loading="lazy" src="img/accv4-g-6-402.jpg?v=1797130084" alt="G6"></a><figcaption>G6 · Pneus 1.250.000, même montant trouvé</figcaption></figure><figure><a href="accounting-v4/g/?s=7"><img loading="lazy" src="img/accv4-g-7-402.jpg?v=1797130084" alt="G7"></a><figcaption>G7 · Recherche « 1,2 jt »</figcaption></figure><figure><a href="accounting-v4/g/?s=8"><img loading="lazy" src="img/accv4-g-8-402.jpg?v=1797130084" alt="G8"></a><figcaption>G8 · Atelier mars 2025, une ligne ouverte</figcaption></figure></div><p class="swipe">Glisse pour voir la suite · touche une image pour ouvrir l’écran</p>
+<h2>Comment G règle les 9 pièges</h2>
+<ol class="fix">
+<li><b>Paiement client compté deux fois</b> : dans Income, en tête : « A client paid a DO? » avec les DOs à encaisser (G4) ; il est marqué payé sur le DO, rien n’est ajouté aux recettes.</li>
+<li><b>Salaire</b> : « gaji » montre d’abord « Monthly salary · Rahmat · already counted » (compté ≠ payé, écrit), puis Bonus et Avance (kasbon) nommés, une seule fois (G5). Le salaire mensuel apparaît aussi dans la liste (ligne Fixed costs, G1).</li>
+<li><b>Carburant, péage, uang jalan</b> : le garde-fou ne disparaît plus en tapant : « solar » ouvre « Fuel goes on its DO » avec les DOs récents, hier en tête (G3). Aucun nouveau type en un toucher : « Other: write what it is » demande confirmation.</li>
+<li><b>Recherche qui oublie les DOs</b> : « Found 9: 6 in Accounting · 3 on DOs » en haut, puis deux sections, chaque frais de DO avec son n° (G7). Filtres année et Paid / Received, tri par proximité, ± 5 % symétrique (1.250.000 est inclus).</li>
+<li><b>Montants</b> : la case accepte 850rb, 1,2jt, 1200000 et dit comment elle lit (« Read as Rp 1.250.000 », « 1.200 alone = Rp 1.200 ») ; l’écart s’écrit « 50.000 more / 20.000 less » (G6, G7).</li>
+<li><b>Catégorie et date</b> : jamais de type pré-rempli ; date en tête du formulaire, Today / Yesterday en un toucher ; la saisie ne dépend pas du mois regardé (G2).</li>
+<li><b>Doublon</b> : à la saisie, « See it » (garde le brouillon) est le bouton principal, Save demande « new or same? » (G6) ; après coup, marque « 2 identical » dans la liste et fiche avec Edit / Delete visibles (G8).</li>
+<li><b>Libellés</b> : « Profit so far » sur les jours 1–12 avec les frais fixes au prorata (2.554.839 sur 6.600.000, écrit) au lieu d’un « Loss so far » qui fait peur ; « Other: write what it is » ; une liste de types sans doublon (Service = vidange, révision ; Spare parts ; New tyres ; Tyre repair ; Mechanic labour), icône différente pour chacun ; le remboursement d’atelier réduit l’atelier (G1, G4) ; plus de tuile « Insurance or GPS changed » touchable par erreur.</li>
+<li><b>Rien caché</b> : la liste se termine au-dessus de la barre d’onglets et du bouton « New entry » (marge en bas de la zone qui défile).</li>
+</ol>
+<div class="box"><b>Où va une avance (kasbon) retenue ensuite sur la paie</b>Le code n’a pas de type « kasbon ». La seule retenue existante est la table <code>deductions</code> (« Driver deduction / Potongan sopir », <code>src/shared/deductions.ts</code>) : elle naît sur un DO, s’applique sur UN DO suivant du même chauffeur et baisse le coût de ce DO (paie nette = paie du trajet − retenues). G propose donc : l’avance se saisit ici une fois (Other expenses), puis la reprise se pose en « Driver deduction » sur le DO où on la retient ; le total reste juste. <small>Ce chemin pour la kasbon est une proposition : le code l’a prévu pour une faute de chauffeur, pas pour une avance.</small></div>
+<h2>Ce qui change / ce que ça coûte</h2>
+<div class="tw"><table><tr><th>Change</th><th>Coût</th></tr>
+<tr><td>Formulaire : date en tête (Today / Yesterday), liste de types en 3 groupes avec « Entered elsewhere » en tête</td><td>Petit : même feuille, champs réordonnés</td></tr>
+<tr><td>Mots interceptés pendant la frappe (solar, bbm, tol, uang jalan, parkir, gaji, kasbon…) et liste des DOs récents</td><td>Moyen : une table de mots EN + ID, et la liste des DOs dans la feuille</td></tr>
+<tr><td>Income « A client paid a DO? » qui marque le DO payé</td><td>Moyen : réutilise le paiement du DO</td></tr>
+<tr><td>Recherche qui couvre aussi les frais des DOs</td><td>Moyen : une requête de plus côté serveur</td></tr>
+<tr><td>Résultat au prorata des jours, remboursement d’atelier qui réduit l’atelier</td><td>Petit côté calcul ; à valider : change le chiffre affiché en cours de mois</td></tr>
+<tr><td>Marque « 2 identical » et fiche Edit / Delete</td><td>Petit</td></tr></table></div>
+
+<h2>Ce qu’ont dit les 4 testeurs à froid sur D, E, F</h2>
+<ul class="tests">
+<li><b>Notes : D 5/10 · E 5/10 · F 5/10.</b><p>Saisie la plus naturelle : F. Meilleurs garde-fous : D (« Trip cost → Open the DO », « A client paid a DO », « Salary → already counted »). E : « Add workshop » lu « ajouter un garage », à jeter.</p></li>
+<li><b>Recherche</b><p>Meilleure : D (« Read as », ± 5 % qui inclut 1.250.000, écart affiché, années en filtres) ; mise en page préférée : F (date en gros, année visible). À jeter : le formulaire « Line / from / to » de E, l’exclusion de 1.250.000 et les puces « Same search » de F.</p></li>
+<li><b>Pièges communs</b><p>Paiement client saisi en recette (compté deux fois) ; salaire mensuel invisible et « one-off » pris pour le mois ; avertissements carburant qui disparaissent en tapant ; recherche muette sur les frais des DOs ; « 1.200 » ambigu ; doublons ; « Loss so far » qui fait paniquer ; types en doublon (Service / Oil change / Mechanic) ; contenu sous le bouton flottant.</p></li>
+</ul>
+
+<div class="lbl">D</div><div class="shots s402"><figure><a href="accounting-v4/d/?s=1"><img loading="lazy" src="img/accv4-d-1-402.jpg?v=1797130084" alt="D1"></a><figcaption>D1 · Ouverture</figcaption></figure><figure><a href="accounting-v4/d/?s=2"><img loading="lazy" src="img/accv4-d-2-402.jpg?v=1797130084" alt="D2"></a><figcaption>D2 · Toucher +</figcaption></figure><figure><a href="accounting-v4/d/?s=3"><img loading="lazy" src="img/accv4-d-3-402.jpg?v=1797130084" alt="D3"></a><figcaption>D3 · Salaire</figcaption></figure><figure><a href="accounting-v4/d/?s=4"><img loading="lazy" src="img/accv4-d-4-402.jpg?v=1797130084" alt="D4"></a><figcaption>D4 · Pneus, doublon</figcaption></figure><figure><a href="accounting-v4/d/?s=5"><img loading="lazy" src="img/accv4-d-5-402.jpg?v=1797130084" alt="D5"></a><figcaption>D5 · Recherche 1,2 jt</figcaption></figure><figure><a href="accounting-v4/d/?s=6"><img loading="lazy" src="img/accv4-d-6-402.jpg?v=1797130084" alt="D6"></a><figcaption>D6 · Atelier mars 2025</figcaption></figure></div><p class="swipe">Glisse pour voir la suite · touche une image pour ouvrir l’écran</p>
+<div class="lbl">E</div><div class="shots s402"><figure><a href="accounting-v4/e/?s=1"><img loading="lazy" src="img/accv4-e-1-402.jpg?v=1797130084" alt="E1"></a><figcaption>E1 · Ouverture</figcaption></figure><figure><a href="accounting-v4/e/?s=2"><img loading="lazy" src="img/accv4-e-2-402.jpg?v=1797130084" alt="E2"></a><figcaption>E2 · Toucher +</figcaption></figure><figure><a href="accounting-v4/e/?s=3"><img loading="lazy" src="img/accv4-e-3-402.jpg?v=1797130084" alt="E3"></a><figcaption>E3 · Salaire</figcaption></figure><figure><a href="accounting-v4/e/?s=4"><img loading="lazy" src="img/accv4-e-4-402.jpg?v=1797130084" alt="E4"></a><figcaption>E4 · Pneus, doublon</figcaption></figure><figure><a href="accounting-v4/e/?s=5"><img loading="lazy" src="img/accv4-e-5-402.jpg?v=1797130084" alt="E5"></a><figcaption>E5 · Recherche 1,2 jt</figcaption></figure><figure><a href="accounting-v4/e/?s=6"><img loading="lazy" src="img/accv4-e-6-402.jpg?v=1797130084" alt="E6"></a><figcaption>E6 · Atelier mars 2025</figcaption></figure></div><p class="swipe">Glisse pour voir la suite · touche une image pour ouvrir l’écran</p>
+<div class="lbl">F</div><div class="shots s402"><figure><a href="accounting-v4/f/?s=1"><img loading="lazy" src="img/accv4-f-1-402.jpg?v=1797130084" alt="F1"></a><figcaption>F1 · Ouverture</figcaption></figure><figure><a href="accounting-v4/f/?s=2"><img loading="lazy" src="img/accv4-f-2-402.jpg?v=1797130084" alt="F2"></a><figcaption>F2 · Toucher +</figcaption></figure><figure><a href="accounting-v4/f/?s=3"><img loading="lazy" src="img/accv4-f-3-402.jpg?v=1797130084" alt="F3"></a><figcaption>F3 · Salaire</figcaption></figure><figure><a href="accounting-v4/f/?s=4"><img loading="lazy" src="img/accv4-f-4-402.jpg?v=1797130084" alt="F4"></a><figcaption>F4 · Pneus, doublon</figcaption></figure><figure><a href="accounting-v4/f/?s=5"><img loading="lazy" src="img/accv4-f-5-402.jpg?v=1797130084" alt="F5"></a><figcaption>F5 · Recherche 1,2 jt</figcaption></figure><figure><a href="accounting-v4/f/?s=6"><img loading="lazy" src="img/accv4-f-6-402.jpg?v=1797130084" alt="F6"></a><figcaption>F6 · Atelier mars 2025</figcaption></figure></div><p class="swipe">Glisse pour voir la suite · touche une image pour ouvrir l’écran</p>
+<p><small>Données simulées. Les maquettes s’ouvrent aussi seules : accounting-v4/g/?s=1 à 8 (&amp;lang=id pour l’indonésien, écrans 1 et 3).</small></p>
+</main></body></html>
