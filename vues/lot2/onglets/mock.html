@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Muatku · onglets · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tosca:#007879;--tint:#d6f2ef;--ink:#1d2424;--ink2:#4b5656;--ink3:#5f6a6a;--in:#1f7a3d;--inbg:#e5f4ea;--out:#8a3f14;--line:#e3eaea;--rl:#edf1f1;--drive:#1a9e4b;--idle:#776b9c;--off:#d9dddc;--offk:#7a7068}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;touch-action:manipulation;user-select:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.u{font-size:.72em;color:var(--ink3);font-weight:600;margin-left:1px}
+.app{position:relative;height:100vh;overflow:hidden}
+.scroll{height:100%;overflow-y:auto;padding-bottom:110px}
+/* rangée appli (logo, heure, cloche, avatar) */
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+.logo{width:40px;height:40px;border-radius:50%;background:#c0281c;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px #e6dcdc}
+.brand b{display:block;font-size:16px;font-weight:800;line-height:1.1}.brand span{font-size:13px;color:var(--ink3);font-weight:600}
+.sp{flex:1}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0f3f3}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tosca);color:#fff;font-weight:800;font-size:15px}
+/* titre de page */
+.ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:8px 16px 10px}
+.ttl h1{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.ttl p{font-size:13.5px;color:var(--ink3);font-weight:600;margin-top:2px}
+.mnav{display:flex;align-items:center;border:1.5px solid #c5d3d2;border-radius:12px;height:44px;background:#fff}
+.mnav button{width:40px;height:44px;border:0;background:none;color:var(--tosca);font:700 20px inherit;touch-action:manipulation}
+.mnav span{font-size:14.5px;font-weight:700;min-width:74px;text-align:center}
+/* barre d'onglets flottante (comme D1) */
+.tabs{position:absolute;left:12px;right:12px;bottom:14px;height:66px;border-radius:33px;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);display:grid;grid-template-columns:repeat(4,1fr);padding:5px}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--ink);border-radius:28px}
+.tab.on{background:#eef2f1;color:var(--tosca)}
+.tab svg{width:22px;height:22px}
+/* ====== A · relevé ====== */
+.paper{padding:4px 16px 0}
+.st{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--rl)}
+.st .l{flex:1;min-width:0}.st .l b{font-size:15px;font-weight:700;display:block}.st .l small{font-size:12.5px;color:var(--ink3);font-weight:600;display:block;margin-top:1px}
+.st .v{font-size:15px;font-weight:700;text-align:right;min-width:122px}
+.st .sg{width:14px;font-weight:800;color:var(--ink3);font-size:15px;text-align:center}
+.st.sub{border-bottom:0;border-top:1.5px solid var(--ink)}
+.st.sub .v,.st.sub b{color:var(--tosca)}
+.st.tot{border-top:1.5px solid var(--ink);border-bottom:4px double var(--ink);padding:14px 0}
+.st.tot b{font-size:17px;font-weight:800}.st.tot .v{font-size:22px;font-weight:800}
+.in{color:var(--in)}.out{color:var(--out)}.tos{color:var(--tosca)}
+.ed{color:var(--tosca);font-weight:700;font-size:13.5px;padding:0 0 0 6px}
+.note{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink2);font-weight:600;padding:9px 0;border-bottom:1px solid var(--rl)}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 6px}
+.btn{height:48px;border-radius:14px;border:1.5px solid var(--tosca);color:var(--tosca);background:#fff;font:700 15px 'Plus Jakarta Sans';display:flex;align-items:center;justify-content:center;gap:6px}
+.hint{font-size:12.5px;color:var(--ink3);font-weight:600;text-align:center;margin-top:4px}
+.sect{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;margin:20px 0 4px}
+/* ====== Reports commun ====== */
+.grey{background:#f2f4f4}
+.card{background:#fff;border-radius:18px;padding:14px 16px;margin:0 12px 12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font-size:15px;font-weight:800}
+.card .k{font-size:13px;color:var(--ink3);font-weight:600}
+.big{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.bars{display:flex;align-items:flex-end;gap:4px;height:96px;margin-top:12px}
+.bars div{flex:1;background:var(--drive);border-radius:4px 4px 1px 1px;position:relative}
+.bars div.td{background:#c9e6d2}
+.blab{display:flex;gap:4px;margin-top:4px}.blab span{flex:1;text-align:center;font-size:10.5px;color:var(--ink3);font-weight:600}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 0 4px}
+.lg{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--rl);font-size:14.5px;font-weight:700}
+.lg:last-child{border-bottom:0}
+.dot{width:11px;height:11px;border-radius:3px;flex:none}
+.lg .r{margin-left:auto;text-align:right}
+.lg small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 12px 12px}
+.two .card{margin:0}
+.hid{margin:4px 16px 0;font-size:12.5px;color:var(--ink3);font-weight:600;line-height:1.45}
+/* ====== B · cascade ====== */
+.wf{padding:2px 16px}
+.wr{padding:8px 0 9px;border-bottom:1px solid var(--rl)}
+.wr .h{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;font-weight:700}
+.wr .h small{font-weight:600;color:var(--ink3);font-size:12px;margin-left:6px}
+.wr .tr{position:relative;height:12px;margin-top:6px;background:#f2f4f4;border-radius:3px}
+.wr .tr i{position:absolute;top:0;bottom:0;border-radius:3px}
+.wr.eq .h{font-weight:800}
+.wr.net{border-bottom:0;padding-top:12px}
+.wr.net .h{font-size:17px;font-weight:800}
+.wr.net .tr{height:18px}
+.entries .er{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--rl);font-size:14px;font-weight:700}
+.entries .er small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.entries .er .num{margin-left:auto}
+.ico{width:20px;height:20px;flex:none;color:var(--ink2)}
+.sh{display:flex;align-items:center;justify-content:space-between;margin:18px 0 2px}
+.sh h3{font-size:15px;font-weight:800}
+.pill{height:44px;padding:0 16px;border-radius:22px;background:var(--tosca);color:#fff;font:700 14.5px 'Plus Jakarta Sans';border:0;display:flex;align-items:center;gap:6px}
+.netbig{padding:2px 16px 12px;display:flex;align-items:baseline;justify-content:space-between}
+/* calendrier */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.cal .wd{font-size:11px;font-weight:700;color:var(--ink3);text-align:center;padding-bottom:2px}
+.cal .c{height:62px;border-radius:10px;background:#fff;min-width:0;padding:5px 5px 4px;display:flex;flex-direction:column;position:relative}
+.cal .c.e{background:none}
+.cal .c .d{font-size:11px;font-weight:700;color:var(--ink3)}
+.cal .c .km{font-size:13px;letter-spacing:-.01em;font-weight:800;margin-top:auto}
+.cal .c .km span{font-size:9.5px;color:var(--ink3);font-weight:700}
+.cal .c .mb{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:3px;background:#fff}
+.cal .c.now{box-shadow:inset 0 0 0 1.5px var(--tosca);background:#fff}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:4px}
+.kp{padding:10px 0;border-top:1px solid var(--rl)}
+.kp:nth-child(odd){padding-right:10px;border-right:1px solid var(--rl)}.kp:nth-child(even){padding-left:12px}
+.kp b{display:block;font-size:19px;font-weight:800}.kp>span{font-size:12.5px;color:var(--ink3);font-weight:600;display:flex;align-items:center;gap:6px}
+/* C · année */
+.yr{display:flex;align-items:flex-end;gap:5px;height:74px;padding:0 16px}
+.yr div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:3px}
+.yr i{display:block;width:100%;background:#cfe7e3;border-radius:4px 4px 1px 1px}
+.yr div.on i{background:var(--tosca)}
+.yl{display:flex;gap:5px;padding:4px 16px 0}.yl span{flex:1;text-align:center;font-size:10.5px;font-weight:700;color:var(--ink3);height:22px;line-height:22px;border-radius:8px}
+.yl span.on{background:var(--tint);color:#004f51}
+.cl{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--rl)}
+.cl .l{flex:1;min-width:0}.cl .l b{font-size:15px;font-weight:700;display:block}.cl .l small{font-size:12.5px;color:var(--ink3);font-weight:600}
+.cl .v{font-size:15px;font-weight:700;text-align:right}
+.plus{width:44px;height:44px;border-radius:50%;border:1.5px solid #c5d3d2;color:var(--tosca);display:grid;place-items:center;font-size:22px;font-weight:600;flex:none;margin:-6px 0}
+.nop{width:44px;flex:none}
+.cl.eq{background:#f3f8f7;margin:0 -16px;padding:10px 16px;border-bottom:0}
+.cl.eq b,.cl.eq .v{color:var(--tosca)}
+.cl.net{border-bottom:0;border-top:1.5px solid var(--ink);padding-top:12px}
+.cl.net b{font-size:17px;font-weight:800}.cl.net .v{font-size:21px;font-weight:800}
+/* journées 24 h */
+.days{margin-top:8px}
+.dr{display:flex;align-items:center;gap:8px;height:30px}
+.dr .dl{width:46px;font-size:12.5px;font-weight:700;flex:none}.dr .dl span{color:var(--ink3);font-weight:600}
+.rib{flex:1;display:flex;height:16px;border-radius:4px;overflow:hidden;background:#eef0ef}
+.rib i{flex:1}
+.dr .k{width:46px;text-align:right;font-size:13px;font-weight:800;flex:none}
+.hrs{display:flex;justify-content:space-between;margin:0 54px 0 54px;font-size:10.5px;color:var(--ink3);font-weight:700}
+.sum3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 16px 12px}
+.sum3 div b{display:block;font-size:19px;font-weight:800}.sum3 div>span{font-size:12px;color:var(--ink3);font-weight:600;display:flex;align-items:center;gap:5px}
+</style></head><body>
+<div class="app" id="app"></div>
+<script>
+const Q=new URLSearchParams(location.search),P=Q.get('p')||'a',V=Q.get('v')||'acc';
+const W=innerWidth;
+const I={
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/>',
+ file:'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M8 12h8M8 16h8" stroke="#fff" stroke-width="1.8"/>',
+ chart:'<rect x="4" y="11" width="4" height="10" rx="1" fill="currentColor"/><rect x="10" y="4" width="4" height="17" rx="1" fill="currentColor"/><rect x="16" y="8" width="4" height="13" rx="1" fill="currentColor"/>',
+ wallet:'<rect x="2" y="6" width="20" height="15" rx="3" fill="currentColor"/><path d="M5 6l11-3 1 3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="13.5" r="1.8" fill="#fff"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" stroke="#1d2424" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ truck:'<path d="M2 7h11v8H2zM13 10h4l3 3v2h-7z" fill="#fff"/><circle cx="6" cy="16.5" r="1.8" fill="#fff"/><circle cx="16" cy="16.5" r="1.8" fill="#fff"/>',
+ wrench:'<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/>',
+ user:'<circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5" stroke="currentColor" stroke-width="1.7" fill="none"/>',
+ down:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round"/>',
+ cal:'<rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M4 10h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7"/>',
+ alert:'<path d="M12 4l9 16H3z" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+const svg=(k,c='',s='0 0 24 24')=>`<svg viewBox="${s}" class="${c}">${I[k]}</svg>`;
+const rp=n=>'Rp\u00a0'+Math.abs(n).toLocaleString('id-ID');
+const dur=m=>`${Math.floor(m/60)}<span class="u">h</span>\u00a0${m%60}<span class="u">m</span>`;
+const topRow=()=>`<div class="top"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22">${I.truck}</svg></div><div class="brand"><b>Muatku</b><span>07:21 WIB</span></div><div class="sp"></div><div class="rb"><svg viewBox="0 0 24 24" width="22" height="22">${I.bell}</svg></div><div class="av">A</div></div>`;
+const tabs=on=>`<nav class="tabs">${[['Position','pin'],['DOs','file'],['Reports','chart'],['Accounting','wallet']].map(([l,k])=>`<div class="tab ${l===on?'on':''}">${svg(k)}${l}</div>`).join('')}</nav>`;
+const mnav=t=>`<div class="mnav"><button aria-label="Previous month">‹</button><span>${t}</span><button aria-label="Next month">›</button></div>`;
+/* ---------- données ---------- */
+// Accounting : base de TEST, novembre 2026 (recount.json, recompté par script)
+const A={billed:74895940,doc:45050000,ws:4350000,margin:25495940,inc:1200000,oth:4100000,fix:7500000,net:15095940,est:12222000,rec:17720680};
+const NET={Jan:27684700,Feb:13968140,Mar:60091520,Apr:33331200,May:38491680,Jun:45548870,Jul:34960170,Aug:16160770,Sep:32864090,Oct:22587600,Nov:15095940};
+const ENT=[['23 Nov','Tyres','wrench',-1400000,'Workshop'],['23 Nov','Spare parts','wrench',-250000,'Workshop'],['22 Nov','Spare parts','wrench',-1650000,'Workshop'],['22 Nov','Mechanic fee','wrench',-600000,'Workshop'],['21 Nov','Service','wrench',-450000,'Workshop'],['19 Nov','Unexpected','alert',-600000,'Other expense'],['18 Nov','Refund · faulty tyre','down',1200000,'Other income'],['15 Nov','Salary','user',-3500000,'Other expense']];
+// Reports : base de PROD, 1–13 déc. 2026 (gps.py / bins.py)
+const R={km:2420,eng:7679,mov:4713,idle:2966,max:75,over:0,days:12,
+ kmDay:[214,180,173,247,187,310,166,164,69,176,319,215,0],
+ st:[[398,514],[295,237],[310,149],[475,264],[376,262],[671,402],[299,189],[377,242],[121,81],[346,188],[664,259],[379,179],[0,0]]};
+const BINS={"2026-12-01": "mmiimmiiiiiimimmmmmmiimi...............iimimmmimoo.mmmmiioimmmmmiiiiiiooiiiii.iioiii.iii........", "2026-12-02": ".........oo.iiiiiiiiii...............iimmmmimmmmmmmmmmimmimmmmmmo............oo.................", "2026-12-03": "..........................................io....mmmmmmmmmmmmmiimmi.............iimmmiiimmmmii...", "2026-12-04": "immmmmiimmmmiimmmiimiimmmiimmiimmmiiimi.immmommmmmmmi...i.......................................", "2026-12-05": "............................oo.....ii.iimmimmmmmmmmmmimmiiiiiiiiiiimmmi............iimmmmmmmmii.", "2026-12-06": "immmmmmimiiimmmiiimi....oo...iiiimimmmmmmii...immmmiio...immmimmmmmiiimmmimmmmmmmm.immmimmmmoo..", "2026-12-07": ".......................................................iiiioo.immmmmmmmmmmmi.iiimmiiiimmmo..immm", "2026-12-08": "mmmmmmii.mmmmmiimmmmmmm.............immmimm...iimmmimmiiiii.....i.iii.............oo............", "2026-12-09": ".oi.........................iimmmmmmmiii...........mo.....o.................................oo..", "2026-12-10": ".......................................o.........imo..immmmmmmm.mii.immmmmmiimmiiiimmmo..iiimmmm", "2026-12-11": "mmmmi...immmmmmi.mmmmmmiimmmmimmi.mmmmii.immmi...mmmmmmmmiimmio.iio.....o...........iiimmmmmmmmm", "2026-12-12": "immimmmmmmmmo.............................iimmmmmmmmmmmmmmmooi.........immmi...oo.......i...iiii", "2026-12-13": "...oo...oo............oo........................................................................"};
+const hidden=`<p class="hid">Hidden for now: loaded / empty km, waits at loading, routes, losses. They need loading and unloading times, which nobody enters yet. Money of the month is in Accounting.</p>`;
+/* ---------- A ---------- */
+function accA(){return `${topRow()}
+<div class="ttl"><div><h1>Accounting</h1><p>Result of the month · 20 DO</p></div>${mnav('Nov 2026')}</div>
+<div class="paper">
+<div class="st" style="border-top:1px solid var(--line)"><span class="sg"></span><div class="l"><b>Billed</b><small>17 DO · 337.32 t unloaded</small></div><div class="v num in">${rp(A.billed)}</div></div>
+<div class="st"><span class="sg">−</span><div class="l"><b>DO costs</b><small>road 42.6 M · DO purchase 2.85 M · driver deductions −0.4 M</small></div><div class="v num out">${rp(A.doc)}</div></div>
+<div class="st" style="border-bottom:0"><span class="sg">−</span><div class="l"><b>Workshop outside DOs</b><small>5 entries</small></div><div class="v num out">${rp(A.ws)}</div></div>
+<div class="st sub"><span class="sg">=</span><div class="l"><b>Trip margin · 34 %</b></div><div class="v num">${rp(A.margin)}</div></div>
+<div class="st" style="border-top:1px solid var(--line)"><span class="sg">+</span><div class="l"><b>Other income</b><small>1 entry · refund</small></div><div class="v num in">${rp(A.inc)}</div></div>
+<div class="st"><span class="sg">−</span><div class="l"><b>Other expenses</b><small>salary 3.5 M · unexpected 0.6 M</small></div><div class="v num out">${rp(A.oth)}</div></div>
+<div class="st" style="border-bottom:0"><span class="sg">−</span><div class="l"><b>Monthly fixed costs <span class="ed">Edit</span></b><small>3 items</small></div><div class="v num out">${rp(A.fix)}</div></div>
+<div class="st tot"><span class="sg">=</span><div class="l"><b>Net result</b></div><div class="v num">${rp(A.net)}</div></div>
+<div class="note"><span>Not yet counted · 3 DO without unloaded qty</span><span class="num">≈ 12.2 M</span></div>
+<div class="note"><span>Received on these DOs · cash, not income</span><span class="num">17.7 M</span></div>
+<div class="sect">Add outside a DO</div>
+<div class="addrow"><button class="btn">+ Expense</button><button class="btn">+ Other income</button></div>
+<p class="hint">Costs of a DO are added on the DO.</p>
+</div>${tabs('Accounting')}`}
+function repA(){const mx=Math.max(...R.kmDay);const lab=['1','2','3','4','5','6','7','8','9','10','11','12','13'];
+return `${topRow()}
+<div class="ttl"><div><h1>Reports</h1><p>1–13 Dec · from GPS</p></div>${mnav('Dec 2026')}</div>
+<div class="card"><div class="k">Distance driven</div><div class="big num">2,420<span class="u" style="font-size:16px"> km</span></div>
+<div class="k" style="margin-top:2px">12 days driven · ≈ 202 km per driving day</div>
+<div class="bars">${R.kmDay.map((v,i)=>`<div class="${i===12?'td':''}" style="height:${Math.max(2,v/mx*100)}%"></div>`).join('')}</div>
+<div class="blab">${lab.map(l=>`<span>${l}</span>`).join('')}</div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>Engine on</h3><b class="num" style="font-size:17px">${dur(R.eng)}</b></div>
+<div class="stack"><i style="flex:${R.mov};background:var(--drive)"></i><i style="flex:${R.idle};background:var(--idle)"></i></div>
+<div class="lg"><span class="dot" style="background:var(--drive)"></span>Driving<span class="r num">${dur(R.mov)}<small>61 %</small></span></div>
+<div class="lg"><span class="dot" style="background:var(--idle)"></span>Idling · engine on, stopped<span class="r num">${dur(R.idle)}<small>39 %</small></span></div></div>
+<div class="two"><div class="card"><div class="k">Top speed</div><b class="num" style="font-size:22px">75<span class="u"> km/h</span></b></div><div class="card"><div class="k">Over 80 km/h</div><b class="num" style="font-size:22px">0<span class="u">×</span></b></div></div>
+${hidden}${tabs('Reports')}`}
+/* ---------- B ---------- */
+function accB(){const S=A.billed+A.inc;const sc=v=>v/S*100;
+const row=(lab,det,v,cls,from,to,col,ex='')=>`<div class="wr ${ex}"><div class="h"><span>${lab}${det?`<small>${det}</small>`:''}</span><span class="num ${cls}">${v}</span></div><div class="tr"><i style="left:${sc(from)}%;width:${sc(to-from)}%;background:${col}"></i></div></div>`;
+let m=A.margin;
+return `${topRow()}
+<div class="ttl"><div><h1>Accounting</h1><p>November 2026 · 20 DO</p></div>${mnav('Nov 2026')}</div>
+<div class="wf">
+${row('Billed','17 DO','+ '+rp(A.billed),'in',0,A.billed,'var(--in)')}
+${row('DO costs','road, purchase','− '+rp(A.doc),'out',A.billed-A.doc,A.billed,'var(--out)')}
+${row('Workshop outside DOs','','− '+rp(A.ws),'out',m,m+A.ws,'var(--out)')}
+${row('= Trip margin · 34 %','',rp(m),'tos',0,m,'var(--tosca)','eq')}
+${row('Other income','','+ '+rp(A.inc),'in',m,m+A.inc,'var(--in)')}
+${row('Other expenses','','− '+rp(A.oth),'out',m+A.inc-A.oth,m+A.inc,'var(--out)')}
+${row('Monthly fixed costs','','− '+rp(A.fix),'out',A.net,A.net+A.fix,'var(--out)')}
+${row('= Net result','',rp(A.net),'',0,A.net,'#004f51','net')}
+<div class="note" style="border-top:1px solid var(--rl)"><span>Not yet counted · 3 DO without unloaded qty</span><span class="num">≈ 12.2 M</span></div>
+<div class="sh"><h3>Outside DOs · 8 entries</h3><button class="pill">+ Add</button></div>
+<div class="entries">${ENT.slice(0,3).map(e=>`<div class="er">${svg(e[2],'ico')}<div>${e[1]}<small>${e[0]} · ${e[4]}</small></div><span class="num ${e[3]>0?'in':'out'}">${e[3]>0?'+ ':'− '}${rp(e[3])}</span></div>`).join('')}
+<div class="er" style="color:var(--tosca);border-bottom:0">See all 8 entries ›</div></div>
+<p class="hint" style="text-align:left">+ Add: expense (workshop, salary, unexpected…) or other income. Costs of a DO are added on the DO.</p>
+</div>${tabs('Accounting')}`}
+function repB(){const wd=['Mo','Tu','We','Th','Fr','Sa','Su'];let cells='';
+for(let i=0;i<1;i++)cells+='<div class="c e"></div>';// 1 déc. 2026 = mardi
+for(let d=1;d<=31;d++){const i=d-1,k=R.kmDay[i],s=R.st[i];
+ if(d<=13){cells+=`<div class="c ${d===13?'now':''}"><span class="d">${d}</span><span class="km num">${k}<span> km</span></span><div class="mb">${s[0]+s[1]?`<i style="flex:${s[0]};background:var(--drive)"></i><i style="flex:${s[1]};background:var(--idle)"></i>`:''}</div></div>`}
+ else cells+=`<div class="c" style="background:#e9eded"><span class="d" style="opacity:.7">${d}</span></div>`}
+return `${topRow()}
+<div class="ttl"><div><h1>Reports</h1><p>December 2026 · from GPS</p></div>${mnav('Dec 2026')}</div>
+<div style="padding:0 12px"><div class="cal">${wd.map(w=>`<div class="wd">${w}</div>`).join('')}${cells}</div></div>
+<div style="padding:10px 16px 0"><div class="kpis">
+<div class="kp"><b class="num">2,420<span class="u"> km</span></b><span>12 days driven</span></div>
+<div class="kp"><b class="num">75<span class="u"> km/h</span></b><span>top speed · 0× over 80</span></div>
+<div class="kp"><b class="num">${dur(R.mov)}</b><span><i class="dot" style="background:var(--drive)"></i>Driving</span></div>
+<div class="kp"><b class="num">${dur(R.idle)}</b><span><i class="dot" style="background:var(--idle)"></i>Idling, engine on</span></div>
+</div></div>${hidden}${tabs('Reports')}`}
+/* ---------- C ---------- */
+function accC(){const ms=Object.keys(NET),mx=Math.max(...Object.values(NET));
+const line=(lab,det,v,cls,plus,ex='')=>`<div class="cl ${ex}"><div class="l"><b>${lab}</b>${det?`<small>${det}</small>`:''}</div><div class="v num ${cls}">${v}</div>${plus===1?'<span class="plus" aria-label="Add">+</span>':plus===2?'<span class="ed" style="width:44px;padding:0;text-align:center">Edit</span>':'<span class="nop"></span>'}</div>`;
+return `${topRow()}
+<div class="ttl" style="padding-bottom:4px"><div><h1>Accounting</h1><p>Net result per month · 2026</p></div><div style="text-align:right"><div class="num" style="font-size:22px;font-weight:800">${rp(A.net)}</div><p style="font-size:12.5px;color:var(--ink3);font-weight:600">Nov · net result</p></div></div>
+<div class="yr">${ms.map(k=>`<div class="${k==='Nov'?'on':''}"><i style="height:${NET[k]/mx*100}%"></i></div>`).join('')}<div><i style="height:2px;background:#e4eded"></i></div></div>
+<div class="yl">${ms.map(k=>`<span class="${k==='Nov'?'on':''}">${k[0]}${k==='Nov'?'ov':''}</span>`).join('')}<span>D</span></div>
+<div style="padding:6px 16px 0">
+${line('Billed','17 DO · 337.32 t',rp(A.billed),'in',0)}
+${line('DO costs','entered on each DO','− '+rp(A.doc),'out',0)}
+${line('Workshop outside DOs','5 entries','− '+rp(A.ws),'out',1)}
+${line('Trip margin · 34 %','',rp(A.margin),'',0,'eq')}
+${line('Other income','1 entry · refund','+ '+rp(A.inc),'in',1)}
+${line('Other expenses','salary · unexpected','− '+rp(A.oth),'out',1)}
+${line('Monthly fixed costs','3 items','− '+rp(A.fix),'out',2)}
+${line('Net result','',rp(A.net),'',0,'net')}
+<div class="note"><span>Not yet counted · 3 DO without unloaded qty</span><span class="num">≈ 12.2 M</span></div>
+<div class="note"><span>Received on these DOs · cash, not income</span><span class="num">17.7 M</span></div>
+</div>${tabs('Accounting')}`}
+function repC(){const days=Object.keys(BINS).sort();const wd=['Tue','Wed','Thu','Fri','Sat','Sun','Mon'];
+const col={m:'var(--drive)',i:'var(--idle)',o:'#c3bdb6','.':'transparent'};
+return `${topRow()}
+<div class="ttl"><div><h1>Reports</h1><p>1–13 Dec · each day, 0 h → 24 h</p></div>${mnav('Dec 2026')}</div>
+<div class="sum3"><div><b class="num">2,420<span class="u"> km</span></b><span>12 days driven</span></div><div><b class="num">${dur(R.mov)}</b><span><i class="dot" style="background:var(--drive)"></i>Driving</span></div><div><b class="num">${dur(R.idle)}</b><span><i class="dot" style="background:var(--idle)"></i>Idling</span></div></div>
+<div style="padding:0 8px"><div class="hrs"><span>0</span><span>6</span><span>12</span><span>18</span><span>24</span></div>
+<div class="days">${days.map((k,i)=>`<div class="dr"><span class="dl">${+k.slice(8)} <span>${wd[i%7]}</span></span><div class="rib">${[...BINS[k]].map(c=>`<i style="background:${col[c]}"></i>`).join('')}</div><span class="k num">${R.kmDay[i]}<span class="u">km</span></span></div>`).join('')}</div></div>
+<p class="hid" style="margin-top:8px"><i class="dot" style="display:inline-block;background:#c3bdb6;vertical-align:-1px"></i> engine off · blank = no signal (the tracker sleeps when the engine is off). Top speed 75 km/h, 0× over 80.</p>
+${hidden}${tabs('Reports')}`}
+const F={a:{acc:accA,rep:repA},b:{acc:accB,rep:repB},c:{acc:accC,rep:repC}};
+document.getElementById('app').innerHTML=`<div class="scroll ${V==='rep'&&P!=='c'?'grey':''}">${F[P][V]()}</div>`;
+if(V==='rep'&&P!=='c'){document.querySelector('.tabs')&&document.getElementById('app').appendChild(document.querySelector('.tabs'))}else{document.getElementById('app').appendChild(document.querySelector('.tabs'))}
+</script></body></html>

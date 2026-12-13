@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muatku · Accounting et Reports : chacun son visage</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1d2424;background:#fff;margin:0;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+a{color:#007879;font-weight:700}
+.back{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}.back a{display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:20px;margin:34px 0 8px;padding-top:12px;border-top:1px solid #e3eaea}
+h3{font-size:16px;margin:18px 0 6px}
+p,li{font-size:15px}
+.lead{color:#4b5656}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid #edf1f1;vertical-align:top}
+th{font-size:12.5px;color:#5f6a6a;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tw table{min-width:620px}
+.ok{color:#1f7a3d;font-weight:800}.no{color:#8a3f14;font-weight:800}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:6px 0 10px}
+.shots figure{margin:0;flex:none}
+.shots img{display:block;border-radius:18px;box-shadow:0 0 0 1px #e3eaea}
+.shots figcaption{font-size:13px;font-weight:700;color:#4b5656;margin-top:6px}
+.s402 img{width:230px}.s375 img{width:200px}
+.lbl{font-size:28px;font-weight:800;margin:30px 0 2px}
+.box{border:1.5px solid #c5d3d2;border-radius:14px;padding:12px 14px;margin:10px 0}
+.box b{display:block;margin-bottom:2px}
+.reco{background:#e3f2f0;border-radius:14px;padding:14px 16px}
+small{color:#5f6a6a}
+</style></head><body><main>
+<nav class="back"><a href="accounting-reports.html">‹ Accounting et Reports (R1)</a><a href="./">Lot 2</a></nav>
+<h1>Accounting et Reports : chacun son visage, Reports seulement avec ce qui est fiable</h1>
+<p class="lead">Ta demande (12/12) : « le Money ressemble trop à DOs, on perd nos marquages visuels » ; garder Reports, « juste les datas fiables qu'on a pour le moment ». On garde les 4 onglets et la règle de R1 (une seule saisie par type de dépense : frais de trajet sur le DO ; atelier, salaires, imprévus, autres entrées et frais fixes dans Accounting). Ni Accounting ni Reports ne reprennent la tête tosca pleine ni les cartes de mois de DOs. Maquettes en images, rien sur le test.</p>
+
+<h2>1 · Ce qui est fiable aujourd'hui</h2>
+<p>Recompté sur la base de PROD (lecture seule, 13/12) : 60 334 points GPS du 20/11 au 13/12 06:57 WIB ; 4 DO (3 avec quantité déchargée, 1 avec quantité chargée, 1 avec client) ; 23 moments chargement / déchargement saisis, dont 4 encore actifs ; 6 dépenses, 5 entrées.</p>
+<div class="tw"><table>
+<tr><th>Chiffre de Reports aujourd'hui</th><th>Vient de</th><th>Verdict</th><th>Pourquoi</th></tr>
+<tr><td>Distance (km), km par jour</td><td>GPS (vitesse × temps)</td><td class="ok">Fiable</td><td>Chaque point compte, aucun geste humain.</td></tr>
+<tr><td>Jours roulés</td><td>GPS</td><td class="ok">Fiable</td><td>Jour avec vitesse &gt; 3 km/h.</td></tr>
+<tr><td>Moteur tournant : roule / à l'arrêt moteur tournant</td><td>GPS + contact</td><td class="ok">Fiable</td><td>Le contact est lu par le boîtier.</td></tr>
+<tr><td>Vitesse max, passages au-dessus de 80 km/h</td><td>GPS</td><td class="ok">Fiable</td><td>—</td></tr>
+<tr><td>Moteur coupé vs « pas de signal »</td><td>GPS</td><td class="no">Regroupés</td><td>Le boîtier se tait souvent moteur coupé : décembre = 7 h de « coupé » mesuré contre 160 h de silence. Montrés ensemble, jamais comme deux chiffres.</td></tr>
+<tr><td>Gasoil perdu au ralenti</td><td>GPS × litres/h réglés à la main</td><td class="no">Caché pour l'instant</td><td>Le débit est une supposition, pas une mesure.</td></tr>
+<tr><td>Km chargé / à vide, % à vide</td><td>Moments de chargement / déchargement</td><td class="no">Caché pour l'instant</td><td>Personne ne les saisit (4 actifs sur 23).</td></tr>
+<tr><td>Attente au chargement, trajets (A → B), allers-retours</td><td>Moments + lieux de chargement</td><td class="no">Caché pour l'instant</td><td>Même cause.</td></tr>
+<tr><td>Volumes, pertes chargé / déchargé</td><td>Quantités des DO</td><td class="no">Caché pour l'instant</td><td>1 DO sur 4 a sa quantité chargée.</td></tr>
+<tr><td>Coût de route au km, frais par nature, nombre de DO</td><td>Argent des DO</td><td class="no">Retiré de Reports</td><td>Déjà dans Accounting : on ne le répète pas.</td></tr>
+</table></div>
+
+<h2>2 · Les trois propositions</h2>
+<p>Chaque rangée : DOs tel qu'il est sur le test (D1), puis Accounting et Reports de la proposition. Accounting = <b>base de TEST, novembre 2026</b> (la prod n'a que 6 dépenses). Reports = <b>base de PROD, 1–13 décembre 2026</b> (vrais chiffres du camion). Textes de l'app en anglais.</p>
+
+<div class="lbl">A — Relevé et compteur</div>
+<div class="shots s402">
+<figure><img src="img/onglets-d1-402.jpg" alt="DOs D1"><figcaption>DOs (D1, actuel)</figcaption></figure>
+<figure><img src="img/onglets-a-acc-402.jpg?v=1" alt="Accounting A 402"><figcaption>A · Accounting · 402</figcaption></figure>
+<figure><img src="img/onglets-a-rep-402.jpg?v=1" alt="Reports A 402"><figcaption>A · Reports · 402</figcaption></figure></div>
+<div class="shots s375">
+<figure><img src="img/onglets-a-acc-375.jpg?v=1" alt="Accounting A 375"><figcaption>A · Accounting · 375×667</figcaption></figure>
+<figure><img src="img/onglets-a-rep-375.jpg?v=1" alt="Reports A 375"><figcaption>A · Reports · 375×667</figcaption></figure></div>
+<div class="box"><b>Ce qui change</b>Accounting devient une feuille blanche façon relevé : signes − + = dans une colonne, filet sous les sous-totaux, double filet sous Net result, mois choisi par ‹ Nov 2026 ›. En bas, « + Expense » et « + Other income » ; « Edit » sur les frais fixes. Reports passe sur fond gris avec 3 blocs blancs : la distance et ses barres par jour (bloc dominant), le temps moteur (roule / ralenti), la vitesse.</div>
+<div class="box"><b>Comment on distingue les onglets</b>DOs = tête tosca pleine + tableur. Accounting = tout blanc, sans tête colorée, lignes de relevé. Reports = fond gris, gros chiffre « 2,420 km » et barres vertes.</div>
+<div class="box"><b>Ce que ça coûte</b>Le plus léger : le compte de résultat existe déjà, seule la présentation change ; Reports perd des blocs. Accounting et Reports partagent le même en-tête (titre + mois) : on les distingue par le fond et le contenu, pas par la tête.</div>
+
+<div class="lbl">B — Cascade et calendrier</div>
+<div class="shots s402">
+<figure><img src="img/onglets-d1-402.jpg" alt="DOs D1"><figcaption>DOs (D1, actuel)</figcaption></figure>
+<figure><img src="img/onglets-b-acc-402.jpg?v=1" alt="Accounting B 402"><figcaption>B · Accounting · 402</figcaption></figure>
+<figure><img src="img/onglets-b-rep-402.jpg?v=1" alt="Reports B 402"><figcaption>B · Reports · 402</figcaption></figure></div>
+<div class="shots s375">
+<figure><img src="img/onglets-b-acc-375.jpg?v=1" alt="Accounting B 375"><figcaption>B · Accounting · 375×667</figcaption></figure>
+<figure><img src="img/onglets-b-rep-375.jpg?v=1" alt="Reports B 375"><figcaption>B · Reports · 375×667</figcaption></figure></div>
+<div class="box"><b>Ce qui change</b>Accounting : chaque ligne de l'addition porte une barre posée là où elle tombe (cascade) : Billed vert entier, les frais bruns qui mangent la barre, Trip margin tosca, puis Net result. Dessous, les saisies hors DO du mois avec un seul « + Add » (dépense ou autre entrée). Reports : un calendrier du mois, chaque jour avec ses km et une mini-barre roule / ralenti ; 4 chiffres dessous.</div>
+<div class="box"><b>Comment on distingue les onglets</b>DOs = tableur. Accounting = barres horizontales colorées par type d'argent. Reports = grille de calendrier sur fond gris.</div>
+<div class="box"><b>Ce que ça coûte</b>Moyen : un composant de cascade (barres calculées depuis les mêmes chiffres), un calendrier. Le calendrier montre aussi les jours à venir vides : moins de place pour les chiffres du mois.</div>
+
+<div class="lbl">C — Année en barres et journées 24 h</div>
+<div class="shots s402">
+<figure><img src="img/onglets-d1-402.jpg" alt="DOs D1"><figcaption>DOs (D1, actuel)</figcaption></figure>
+<figure><img src="img/onglets-c-acc-402.jpg?v=1" alt="Accounting C 402"><figcaption>C · Accounting · 402</figcaption></figure>
+<figure><img src="img/onglets-c-rep-402.jpg?v=1" alt="Reports C 402"><figcaption>C · Reports · 402</figcaption></figure></div>
+<div class="shots s375">
+<figure><img src="img/onglets-c-acc-375.jpg?v=1" alt="Accounting C 375"><figcaption>C · Accounting · 375×667</figcaption></figure>
+<figure><img src="img/onglets-c-rep-375.jpg?v=1" alt="Reports C 375"><figcaption>C · Reports · 375×667</figcaption></figure></div>
+<div class="box"><b>Ce qui change</b>Accounting : en tête, le Net result de chaque mois de l'année en barres ; toucher une barre choisit le mois (seul choix de mois, pas de ‹ › en plus). L'addition dessous, avec un « + » rond au bout des seules lignes qui se saisissent ici (atelier, autres entrées, autres dépenses) et « Edit » sur les frais fixes : on saisit là où le chiffre bouge. Reports : une ligne par jour, ruban de 0 h à 24 h (vert = roule, mauve = ralenti, gris = coupé, vide = pas de signal), km du jour à droite.</div>
+<div class="box"><b>Comment on distingue les onglets</b>DOs = tête tosca pleine. Accounting = barres tosca pâle de l'année en haut. Reports = rubans verts et mauves, aucun montant.</div>
+<div class="box"><b>Ce que ça coûte</b>Le plus cher : choix du mois par les barres (geste à coder et à tester au doigt), rubans par quart d'heure calculés pour chaque jour. Le ruban montre une chose que les autres n'ont pas : à quelle heure le camion roule.</div>
+
+<h2>3 · Recommandation</h2>
+<div class="reco"><b>C pour Accounting, A pour Reports</b> si on veut le meilleur des deux ; sinon <b>A</b> en entier, le plus sûr et le moins cher. C Accounting fait une seule chose de plus que R1 : le « + » sur la ligne qu'on saisit, et l'année visible d'un coup. A Reports répond aux trois questions (combien de km, combien de temps moteur, quelle vitesse) sans rien de deviné.</div>
+
+<h2>4 · Non vérifié</h2>
+<ul>
+<li>Maquettes HTML, pas l'app : polices et marges proches de l'app, pas identiques. Rien sur le test.</li>
+<li>Accounting en données de test (novembre) et Reports en données réelles (décembre) : les deux mois ne se comparent pas.</li>
+<li>Choix du mois par les barres (C) et rendu en indonésien : non essayés.</li>
+</ul>
+<p><small>Chiffres recomptés par script : <code>gps.py</code> et <code>bins.py</code> (même calcul que <code>rangeStats</code> de l'app : écart &gt; 20 min ignoré, arrêt &lt; 2 km/h, roule ≥ 3 km/h) ; compte de résultat repris de <code>recount.json</code> (addition vérifiée : 74 895 940 − 45 050 000 − 4 350 000 = 25 495 940 ; + 1 200 000 − 4 100 000 − 7 500 000 = 15 095 940).</small></p>
+</main></body></html>
