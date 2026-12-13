@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Muatku · Accounting v3 : retrouver une vieille donnée, comprendre sans formation</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1d2424;background:#fff;margin:0;line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+a{color:#007879;font-weight:700}
+.back{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}.back a{display:inline-flex;align-items:center;min-height:44px}
+h1{font-size:24px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:20px;margin:34px 0 8px;padding-top:12px;border-top:1px solid #e3eaea}
+p,li{font-size:15px}
+.lead{color:#4b5656}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #edf1f1;vertical-align:top}
+th{font-size:12.5px;color:#5f6a6a;text-transform:uppercase;letter-spacing:.04em}
+.tw{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
+.tw table{min-width:640px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:6px 16px 10px 0;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.swipe{font-size:13px;color:#5f6a6a;font-weight:600;margin:4px 0 0}
+.shots figure{margin:0;flex:none}
+.shots img{display:block;border-radius:18px;box-shadow:0 0 0 1px #e3eaea}
+.shots figcaption{font-size:13px;font-weight:700;color:#4b5656;margin-top:6px;max-width:230px}
+.s402 img{width:230px}.s375 img{width:200px}
+.lbl{font-size:28px;font-weight:800;margin:30px 0 2px;color:#007879}
+.box{border:1.5px solid #c5d3d2;border-radius:14px;padding:12px 14px;margin:10px 0}
+.box b{display:block;margin-bottom:2px}
+.reco{background:#e3f2f0;border-radius:14px;padding:14px 16px}
+small{color:#5f6a6a}
+.ok{color:#1f7a3d;font-weight:800}.no{color:#8a3f14;font-weight:800}
+</style></head><body><main>
+<nav class="back"><a href="onglets.html">‹ Accounting et Reports (onglets)</a><a href="./">Lot 2</a></nav>
+<h1>Accounting v3 : retrouver une vieille donnée, comprendre sans formation</h1>
+<p class="lead">Ta demande (13/12) : « on navigue difficilement pour trouver une ancienne data, et fais en sorte que les vues soient directement compréhensibles sans formation ». Deux propositions complètes, parties de l'Accounting C (barres du résultat par mois en tête, addition dessous). Elles ne diffèrent que par la façon de remonter le temps. Maquettes en images, rien sur le test. <b>Données simulées</b> : 3 ans de DOs (428) + 155 saisies hors DO (atelier, pneus, imprévus, autres entrées), 6 mois en perte ; totaux recomptés par script.</p>
+
+<h2>Ce qu'ont trouvé 3 testeurs à froid (gérant novice, comptable, expert apps finance)</h2>
+<div class="tw"><table>
+<tr><th>Constat</th><th>P1 · frise d'années + barres</th><th>P2 · relevés par année</th></tr>
+<tr><td>Personne ne retrouve une vieille donnée : 14 à 24 touchers sur « ‹ », pas de recherche, pas de vue Année, C ne va pas en 2025.</td><td>Mars 2025 en <b>2 touchers</b> (2025, puis la barre Mar). Vue Année en 1 toucher (Month / Year). Loupe « Search ».</td><td>Mars 2025 en <b>2 touchers</b> après un défilement (2025, puis Mar). Champ de recherche toujours visible en haut.</td></tr>
+<tr><td>« M » se lit « miliar », le point sert à la fois de décimale et de milliers.</td><td colspan="2">Une seule règle : le point = milliers, la virgule = décimale, partout. Montants complets dans l'addition (« 12.292.000 »), « RP » une fois en tête de colonne. Abrégé seulement sur les barres et les écarts : « 29,8 jt » en indonésien, « 29,8 M » en anglais.</td></tr>
+<tr><td>Résultat sans signe ni mot, pas d'écart avec le mois d'avant.</td><td colspan="2">« Profit » / « Loss » (« Untung » / « Rugi ») écrit, vert ou brun, signe −. Ligne d'écart : « ▼ 29,8 M less than Nov 2026 ». Mois pas fini : « Loss so far · fixed costs counted for the whole month ».</td></tr>
+<tr><td>Barres sans valeurs, pas de zéro, pas de perte ; colonne de signes − + = perdue.</td><td>Valeur sur chaque barre, trait du zéro, mois en perte en brun SOUS le zéro.</td><td>Chaque mois = une ligne : petite barre signée autour d'un zéro + « Profit / Loss » + montant.</td></tr>
+<tr><td>Lignes qui ne se touchent pas, « Edit » fait peur, « + » ronds ambigus.</td><td colspan="2">Chaque ligne a son chevron et ouvre ses écritures (écran 5). Plus de « + » rond ni de « Edit » : deux boutons nommés « + Expense » et « + Income ».</td></tr>
+<tr><td>Termes incompris (Trip margin, 34 %, Not yet counted, Received… cash, outside DOs, 20 DO / 17 DO), salaire : dépense ou frais fixe ?</td><td colspan="2">Libellés réécrits : « Billed to clients · 3 DOs delivered », « Trip costs · entered on each DO », « Workshop &amp; tyres · repairs not tied to a trip », « Left after trips · 22 % of what you billed », « Fixed costs · driver salary, insurance, GPS · every month ». « 2 DOs not counted yet: unloaded weight missing ». « Received » retiré (il vit dans DOs). Sous les boutons, une seule réponse : « Driver salary? It is a fixed cost: change it in Fixed costs ».</td></tr>
+</table></div>
+<p><small>Règles métier gardées : addition pure (Billed − Trip costs − Workshop = Left after trips ; + Other income − Other expenses − Fixed costs = Profit / Loss) ; pas de « margin per t » ; paiements reçus hors d'Accounting ; frais fixes versionnés « à partir de ce mois » (salaire de 4,0 à 4,5 millions en juillet 2025 dans les données) ; frais de trajet seulement sur le DO.</small></p>
+
+<div class="lbl">P1 · frise d'années + barres touchables</div>
+<p>Tout sur un écran : 2024 · 2025 · 2026 en haut, Month / Year à droite, les 12 barres signées dessous ; toucher une barre ouvre son mois. La loupe ouvre une recherche sur tout l'historique.</p>
+<p class="swipe">Glisser → les 5 écrans à 402 px, puis à 375×667.</p>
+<div class="shots s402">
+<figure><img src="img/accv3-p1-1-402.jpg?v=1" alt=""><figcaption>1 · Ouverture : décembre 2026 (en cours)</figcaption></figure>
+<figure><img src="img/accv3-p1-2-402.jpg?v=1" alt=""><figcaption>2 · Mars 2025 : 2 touchers (2025 puis Mar)</figcaption></figure>
+<figure><img src="img/accv3-p1-3-402.jpg?v=1" alt=""><figcaption>3 · Year 2025 : total + mois par mois (2025, Year)</figcaption></figure>
+<figure><img src="img/accv3-p1-4-402.jpg?v=1" alt=""><figcaption>4 · Recherche « tyres » : 8 résultats groupés par mois</figcaption></figure>
+<figure><img src="img/accv3-p1-5-402.jpg?v=1" alt=""><figcaption>5 · Toucher « Workshop &amp; tyres » : ses écritures</figcaption></figure>
+<figure><img src="img/accv3-p1-1-402-id.jpg?v=1" alt=""><figcaption>1 en indonésien : « jt », « Rugi sementara »</figcaption></figure>
+</div>
+<div class="shots s375">
+<figure><img src="img/accv3-p1-1-375.jpg?v=1" alt=""><figcaption>1 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p1-2-375.jpg?v=1" alt=""><figcaption>2 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p1-3-375.jpg?v=1" alt=""><figcaption>3 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p1-4-375.jpg?v=1" alt=""><figcaption>4 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p1-5-375.jpg?v=1" alt=""><figcaption>5 · 375×667</figcaption></figure>
+</div>
+<div class="box"><b>Touchers</b>Mars 2025 : 2. Année 2025 : 2 (2025, Year). Une saisie de pneus d'il y a 2 ans : 1 toucher + taper « tyres ». Les écritures d'une ligne : 1.</div>
+<div class="box"><b>Limite</b>12 barres à 375 px : chaque colonne fait ~29 px de large (176 px de haut), sous les 44 px. On peut aussi glisser le doigt sur les barres (le mois suit le doigt, façon Santé) : à éprouver au doigt.</div>
+
+<div class="lbl">P2 · relevés groupés par année (façon Apple Card)</div>
+<p>Le mois en cours en haut, puis « All months » : une ligne par année avec son résultat, qui se déplie en 12 lignes de mois (résultat signé + barre). Champ de recherche toujours visible. L'écran 5 change de période sans quitter la liste (Dec 2026 · 2026 · All years).</p>
+<p class="swipe">Glisser → les 5 écrans à 402 px, puis à 375×667.</p>
+<div class="shots s402">
+<figure><img src="img/accv3-p2-1-402.jpg?v=1" alt=""><figcaption>1 · Ouverture : décembre 2026, recherche en haut</figcaption></figure>
+<figure><img src="img/accv3-p2-2-402.jpg?v=1" alt=""><figcaption>2 · Mars 2025 : défiler, 2025, Mar (2 touchers)</figcaption></figure>
+<figure><img src="img/accv3-p2-3-402.jpg?v=1" alt=""><figcaption>3 · Year 2025 : relevé de l'année, ‹ 2024 · 2026 ›</figcaption></figure>
+<figure><img src="img/accv3-p2-4-402.jpg?v=1" alt=""><figcaption>4 · Recherche « tyres »</figcaption></figure>
+<figure><img src="img/accv3-p2-5-402.jpg?v=1" alt=""><figcaption>5 · « Workshop &amp; tyres » sur 2026, groupé par mois</figcaption></figure>
+</div>
+<div class="shots s375">
+<figure><img src="img/accv3-p2-1-375.jpg?v=1" alt=""><figcaption>1 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p2-2-375.jpg?v=1" alt=""><figcaption>2 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p2-3-375.jpg?v=1" alt=""><figcaption>3 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p2-4-375.jpg?v=1" alt=""><figcaption>4 · 375×667</figcaption></figure>
+<figure><img src="img/accv3-p2-5-375.jpg?v=1" alt=""><figcaption>5 · 375×667</figcaption></figure>
+</div>
+<div class="box"><b>Touchers</b>Mars 2025 : 2 + un défilement. Année 2025 : 2 (2025, « Whole year 2025 · statement »). Recherche : 0 toucher pour l'atteindre, le champ est là. Écritures d'une ligne : 1, puis la période en 1.</div>
+<div class="box"><b>Ce que P2 perd</b>Le graphique de l'année : on ne voit plus d'un coup d'œil quel mois a été mauvais sans dérouler la liste. Il passe mieux à 5 ou 10 ans (la liste grandit, la frise de P1 devra défiler).</div>
+
+<h2>Recommandation</h2>
+<div class="reco"><b>P1</b>, avec l'écran 5 de P2 (choix de période Dec 2026 · 2026 · All years dans les écritures d'une ligne). P1 reste le plus près de C (barres en tête, addition dessous), tient sur un écran, et la frise répond d'un coup d'œil à « quel mois a été mauvais ». P2 se défend si l'historique dépasse 4-5 ans.</div>
+
+<h2>Non vérifié</h2>
+<ul>
+<li>Maquettes HTML, pas l'app : glisser sur les barres, recherche par montant et dépliage des années sont décrits, pas jouables.</li>
+<li>Pas encore de 2e test à froid sur ces écrans (les JPG sont prêts pour ça).</li>
+<li>Données simulées : ni la prod ni la base de test ne contiennent 3 ans de saisies hors DO.</li>
+<li>Colonnes des barres de P1 sous 44 px de large à 375.</li>
+</ul>
+<p><small>Source : <a href="accounting-v3/mock.html?p=1&amp;s=1">maquette</a> (paramètres p=1|2, s=1…5, lang=id). Contrôles : 0 élément qui déborde (script, 21 écrans), additions recomptées dans la page (ligne = somme des lignes, 10 écrans) et dans les données (mois et années).</small></p>
+</main></body></html>

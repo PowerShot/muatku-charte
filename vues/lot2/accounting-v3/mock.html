@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Muatku · Accounting v3 · maquette</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--tosca:#007879;--tint:#d6f2ef;--ink:#1d2424;--ink2:#4b5656;--ink3:#5f6a6a;--in:#1f7a3d;--out:#8a3f14;--outbg:#f6ebe3;--line:#e3eaea;--rl:#edf1f1;--fb:#c5d3d2}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button,a,[role=button]{touch-action:manipulation}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.app{position:relative;height:100vh;overflow:hidden}
+.scroll{height:100%;overflow-y:auto;padding-bottom:110px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 16px 4px}
+.logo{width:40px;height:40px;border-radius:50%;background:#c0281c;display:grid;place-items:center;border:2px solid #fff;box-shadow:0 0 0 1px #e6dcdc}
+.brand b{display:block;font-size:16px;font-weight:800;line-height:1.1}.brand span{font-size:13px;color:var(--ink3);font-weight:600}
+.sp{flex:1}
+.rb{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#f0f3f3}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tosca);color:#fff;font-weight:800;font-size:15px}
+.ttl{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 16px 6px}
+.ttl h1{font-size:24px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.srch{height:44px;padding:0 14px 0 11px;border-radius:22px;border:1.5px solid var(--fb);background:#fff;display:flex;align-items:center;gap:6px;font:700 14.5px 'Plus Jakarta Sans';color:var(--tosca)}
+.srch svg{width:20px;height:20px}
+/* frise d'années + segmenté */
+.ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 16px 2px}
+.yrs{display:flex;gap:4px}
+.yrs button{height:44px;min-width:56px;padding:0 8px;border-radius:12px;border:0;background:none;font:700 15px 'Plus Jakarta Sans';color:var(--ink2)}
+.yrs button.on{background:var(--tint);color:#004f51}
+.seg{display:flex;background:#eef1f1;border-radius:12px;padding:3px;height:44px}
+.seg button{border:0;background:none;border-radius:9px;font:700 14px 'Plus Jakarta Sans';color:var(--ink2);padding:0 12px;min-width:60px}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* barres signées */
+.chart{padding:6px 16px 0}
+.chart .cap{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--ink3);margin-bottom:2px}
+.bars{position:relative;display:flex;gap:4px}
+.bars .col{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;border-radius:8px}
+.bars .col.on{background:#f1f6f5}
+.bars .pz,.bars .nz{width:100%;position:relative}
+.bars .pz{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bars .nz{display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.bars i{display:block;width:72%;border-radius:3px 3px 1px 1px;background:#bfe0db}
+.bars .nz i{border-radius:1px 1px 3px 3px;background:#e9c9b3}
+.bars .col.on .pz i{background:var(--tosca)}.bars .col.on .nz i{background:var(--out)}
+.bars.all .pz i{background:#5fa9a6}.bars.all .nz i{background:#b5754d}
+.bars b{font-size:10px;font-weight:700;color:var(--ink2);letter-spacing:-.02em;line-height:13px;height:13px}
+.bars .nz b{color:var(--out)}
+.bars .col.on b{color:var(--ink);font-weight:800}.bars .col.on .nz b{color:var(--out)}
+.bars .zero{position:absolute;left:0;right:0;height:1.5px;background:#9aa6a6}
+.bars .ml{font-size:11px;font-weight:700;color:var(--ink3);height:24px;line-height:24px;text-align:center;width:100%}
+.bars .col.on .ml{color:#004f51;font-weight:800}
+.bars .fut i{background:repeating-linear-gradient(90deg,#dfe6e6 0 2px,transparent 2px 4px)}
+/* verdict */
+.vd{padding:12px 16px 6px}
+.vd .per{font-size:13px;font-weight:600;color:var(--ink3)}
+.vd h2{font-size:19px;font-weight:800;line-height:1.2}
+.vd .res{display:flex;align-items:baseline;gap:10px;margin-top:6px;flex-wrap:wrap}
+.vd .w{font-size:15px;font-weight:800;padding:3px 10px;border-radius:8px}
+.vd .w.p{background:#e5f4ea;color:var(--in)}.vd .w.l{background:var(--outbg);color:var(--out)}
+.vd .amt{font-size:28px;font-weight:800;letter-spacing:-.02em}
+.vd .amt small{font-size:14px;font-weight:700;color:var(--ink3);margin-right:4px;letter-spacing:0}
+.vd .dl{font-size:13px;font-weight:700;color:var(--ink2);margin-top:4px}
+.vd .dl .up{color:var(--in)}.vd .dl .dn{color:var(--out)}
+/* addition */
+.add{padding:0 16px}
+.colh{display:flex;justify-content:flex-end;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:var(--ink3);padding:6px 40px 2px 0;border-bottom:1.5px solid var(--ink)}
+.cl{display:flex;align-items:center;gap:8px;padding:9px 0;min-height:56px;border-bottom:1px solid var(--rl);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit;color:inherit}
+.cl .sg{align-self:flex-start;line-height:19px;width:14px;flex:none;font-size:17px;font-weight:800;color:var(--ink3);text-align:center}
+.cl .l{flex:1;min-width:0}.cl .l b{font-size:15px;font-weight:700;display:block;line-height:1.25}.cl .l small{font-size:12.5px;color:var(--ink3);font-weight:600;display:block;line-height:1.3;margin-top:1px}
+.cl .v{font-size:15px;font-weight:700;text-align:right}
+.cl .ch{width:26px;flex:none;color:#93a0a0;display:grid;place-items:center}
+.cl .ch svg{width:18px;height:18px}
+.cl.eq{background:#f1f7f6;margin:0 -16px;padding:9px 16px;width:calc(100% + 32px);border-bottom:0;border-top:1.5px solid var(--ink)}
+.cl.eq .l b,.cl.eq .v,.cl.eq .sg{color:var(--tosca)}
+.cl.net{border-top:1.5px solid var(--ink);border-bottom:4px double var(--ink);padding:12px 0}
+.cl.net .l b{font-size:17px;font-weight:800}.cl.net .v{font-size:20px;font-weight:800}
+.in{color:var(--in)}.out{color:var(--out)}.tos{color:var(--tosca)}
+.warn{display:flex;align-items:center;gap:8px;min-height:48px;font-size:13px;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--rl)}
+.warn svg{width:18px;height:18px;flex:none;color:#a0651a}
+.warn span{flex:1}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 6px}
+.btn{height:48px;border-radius:14px;border:1.5px solid var(--tosca);color:var(--tosca);background:#fff;font:700 15px 'Plus Jakarta Sans';display:flex;align-items:center;justify-content:center;gap:6px}
+.btn.f{background:var(--tosca);color:#fff}
+.hint{font-size:12.5px;color:var(--ink3);font-weight:600;line-height:1.45;margin-top:6px}
+.hint a{color:var(--tosca);font-weight:700;text-decoration:none}
+.sim{font-size:11.5px;color:var(--ink3);font-weight:600;text-align:center;margin:14px 0 0}
+.sect{font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--ink3);text-transform:uppercase;margin:22px 16px 4px}
+/* liste de mois */
+.ml2{padding:0 16px}
+.mr{display:flex;align-items:center;gap:10px;min-height:52px;border-bottom:1px solid var(--rl)}
+.mr .mn{width:84px;flex:none;font-size:15px;font-weight:700}.mr .mn small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.mr .mb{flex:1;height:10px;position:relative}
+.mr .mb i{position:absolute;top:0;bottom:0;border-radius:2px}
+.mr .mb:before{content:'';position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:#c9d2d2}
+.mr .v{font-size:14.5px;font-weight:700;text-align:right;min-width:118px}
+.mr .v small{display:block;font-size:11.5px;font-weight:700}
+.mr .ch{width:20px;color:#93a0a0}.mr .ch svg{width:18px;height:18px;display:block}
+.yh{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1.5px solid var(--ink);margin-top:6px}
+.yh b{font-size:19px;font-weight:800;width:84px}
+.yh .v{margin-left:auto;text-align:right;font-size:14.5px;font-weight:700}.yh .v small{display:block;font-size:11.5px;font-weight:700}
+.yh .ch{width:20px;color:var(--ink2)}.yh .ch svg{width:20px;height:20px;display:block}
+.yh.closed{border-bottom:1px solid var(--rl)}
+.wy{display:flex;align-items:center;gap:8px;min-height:48px;border-bottom:1px solid var(--rl);font-size:14.5px;font-weight:700;color:var(--tosca)}
+.wy svg{width:18px;height:18px;flex:none}
+/* page poussée */
+.bk{display:flex;align-items:center;gap:2px;height:44px;padding:0 10px 0 8px;margin:6px 0 0 8px;font:700 15px 'Plus Jakarta Sans';color:var(--tosca);border:0;background:none}
+.bk svg{width:22px;height:22px}
+.ph{padding:2px 16px 4px}.ph h1{font-size:22px;font-weight:800;line-height:1.15}.ph p{font-size:13px;color:var(--ink3);font-weight:600;line-height:1.45;margin-top:4px}
+.tot{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:10px 16px 8px;border-bottom:1.5px solid var(--ink);margin:0 16px;padding-left:0;padding-right:0}
+.tot b{font-size:15px;font-weight:800}.tot .v{font-size:20px;font-weight:800}
+.er{display:flex;align-items:center;gap:10px;min-height:56px;border-bottom:1px solid var(--rl)}
+.er .d{width:46px;flex:none;font-size:13px;font-weight:700;color:var(--ink2);line-height:1.2}.er .d small{display:block;font-size:11.5px;color:var(--ink3);font-weight:600}
+.er .t{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.3}.er .t small{display:block;font-size:12px;color:var(--ink3);font-weight:600}
+.er .t mark{background:#fdf0a8;color:inherit;border-radius:3px;padding:0 1px}
+.er .v{font-size:15px;font-weight:700;text-align:right}
+.er .ch{width:18px;color:#93a0a0}.er .ch svg{width:18px;height:18px;display:block}
+.mh{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;border-bottom:1.5px solid var(--ink);font-size:14px;font-weight:800}
+.mh span{font-size:13px;font-weight:700}
+.nbn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0}
+/* recherche */
+.sfield{display:flex;align-items:center;gap:8px;margin:8px 16px 0;height:50px;border-radius:14px;border:1.5px solid var(--fb);background:#fff;padding:0 12px}
+.sfield svg{width:20px;height:20px;color:var(--ink3);flex:none}
+.sfield input{flex:1;min-width:0;border:0;outline:0;font:600 16px 'Plus Jakarta Sans';color:var(--ink);background:none}
+.sfield input::placeholder{color:#7d8888}
+.sfield.f{border-color:var(--tosca);box-shadow:0 0 0 3px rgba(0,120,121,.16)}
+.sfield .cur{width:2px;height:20px;background:var(--tosca);margin-left:-8px;animation:none}
+.sfield .x{width:28px;height:28px;border-radius:50%;background:#e4eaea;display:grid;place-items:center;color:var(--ink2);font-size:15px;font-weight:800}
+.shead{display:flex;align-items:center;gap:10px;padding:8px 16px 0}
+.shead .sfield{flex:1;margin:0}
+.cancel{font:700 15px 'Plus Jakarta Sans';color:var(--tosca);border:0;background:none;height:44px}
+.pills{display:flex;gap:6px;padding:10px 16px 2px;overflow-x:auto}
+.pills button{height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--fb);background:#fff;font:700 14px 'Plus Jakarta Sans';color:var(--ink2);flex:none}
+.pills button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.sres{padding:2px 16px}
+.ssum{font-size:13px;font-weight:600;color:var(--ink2);padding:8px 16px 0}
+.ssum b{color:var(--ink)}
+/* barre d'onglets */
+.tabs{position:absolute;left:12px;right:12px;bottom:14px;height:66px;border-radius:33px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 24px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.05);display:grid;grid-template-columns:repeat(4,1fr);padding:5px;z-index:5}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12.5px;font-weight:600;color:var(--ink);border-radius:28px}
+.tab.on{background:#eef2f1;color:var(--tosca)}
+.tab svg{width:22px;height:22px}
+/* repères de toucher (écran 2) */
+.tch{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid #e0a100;background:rgba(255,196,0,.18);transform:translate(-50%,-50%);z-index:9;pointer-events:none}
+.tch b{position:absolute;right:-9px;top:-9px;width:22px;height:22px;border-radius:50%;background:#e0a100;color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center}
+</style></head><body>
+<div class="app" id="app"></div>
+<script>
+const D={"M":{"2024-01":{"n":10,"nc":10,"nest":0,"qty":208.91,"qm3":86.9,"billed":43691000,"trip":23272000,"ws":2450000,"nws":2,"inc":0,"ninc":0,"oexp":0,"noexp":0,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":17969000,"net":12119000},"2024-02":{"n":16,"nc":16,"nest":0,"qty":436.87,"qm3":81.5,"billed":98075000,"trip":58924000,"ws":8650000,"nws":2,"inc":950000,"ninc":1,"oexp":990000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":30501000,"net":24611000},"2024-03":{"n":6,"nc":6,"nest":0,"qty":138.89,"qm3":38.6,"billed":31723000,"trip":26493000,"ws":1100000,"nws":2,"inc":950000,"ninc":1,"oexp":0,"noexp":0,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":4130000,"net":-770000},"2024-04":{"n":11,"nc":11,"nest":0,"qty":333.82,"qm3":25.9,"billed":66904000,"trip":33386000,"ws":1950000,"nws":2,"inc":1100000,"ninc":1,"oexp":1300000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":31568000,"net":25518000},"2024-05":{"n":15,"nc":15,"nest":0,"qty":289.99,"qm3":151.5,"billed":68807000,"trip":38237000,"ws":800000,"nws":1,"inc":950000,"ninc":1,"oexp":1990000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":29770000,"net":22880000},"2024-06":{"n":16,"nc":16,"nest":0,"qty":338.34,"qm3":143.9,"billed":91582000,"trip":46930000,"ws":1750000,"nws":2,"inc":0,"ninc":0,"oexp":70000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":42902000,"net":36982000},"2024-07":{"n":17,"nc":17,"nest":0,"qty":353.68,"qm3":150.6,"billed":85751000,"trip":46761000,"ws":9600000,"nws":4,"inc":0,"ninc":0,"oexp":920000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":29390000,"net":22620000},"2024-08":{"n":8,"nc":8,"nest":0,"qty":215.58,"qm3":37.8,"billed":57113000,"trip":28969000,"ws":15350000,"nws":3,"inc":0,"ninc":0,"oexp":2030000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":12794000,"net":4914000},"2024-09":{"n":9,"nc":9,"nest":0,"qty":183.64,"qm3":86.7,"billed":58846000,"trip":33012000,"ws":2450000,"nws":3,"inc":0,"ninc":0,"oexp":630000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":23384000,"net":16904000},"2024-10":{"n":13,"nc":13,"nest":0,"qty":352.9,"qm3":60.4,"billed":77861000,"trip":40494000,"ws":1900000,"nws":3,"inc":1000000,"ninc":1,"oexp":1570000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":35467000,"net":29047000},"2024-11":{"n":15,"nc":15,"nest":0,"qty":373.8,"qm3":86.0,"billed":84746000,"trip":46248000,"ws":7600000,"nws":2,"inc":0,"ninc":0,"oexp":450000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":30898000,"net":24598000},"2024-12":{"n":10,"nc":10,"nest":0,"qty":247.13,"qm3":58.1,"billed":44425000,"trip":27826000,"ws":1400000,"nws":3,"inc":1350000,"ninc":1,"oexp":2100000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":15199000,"net":8599000},"2025-01":{"n":13,"nc":13,"nest":0,"qty":336.69,"qm3":65.8,"billed":57631000,"trip":28639000,"ws":650000,"nws":2,"inc":2450000,"ninc":1,"oexp":0,"noexp":0,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":28342000,"net":24942000},"2025-02":{"n":14,"nc":14,"nest":0,"qty":292.61,"qm3":132.7,"billed":61620000,"trip":33545000,"ws":1750000,"nws":3,"inc":0,"ninc":0,"oexp":720000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":26325000,"net":19755000},"2025-03":{"n":6,"nc":6,"nest":0,"qty":106.27,"qm3":67.2,"billed":32118000,"trip":16796000,"ws":17700000,"nws":5,"inc":0,"ninc":0,"oexp":0,"noexp":0,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":-2378000,"net":-8228000},"2025-04":{"n":13,"nc":13,"nest":0,"qty":282.95,"qm3":112.6,"billed":55669000,"trip":32722000,"ws":500000,"nws":1,"inc":0,"ninc":0,"oexp":1220000,"noexp":1,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":22447000,"net":15377000},"2025-05":{"n":15,"nc":15,"nest":0,"qty":335.78,"qm3":121.4,"billed":66389000,"trip":34842000,"ws":600000,"nws":2,"inc":500000,"ninc":1,"oexp":480000,"noexp":2,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":30947000,"net":25117000},"2025-06":{"n":7,"nc":7,"nest":0,"qty":103.93,"qm3":88.2,"billed":27296000,"trip":16407000,"ws":12850000,"nws":3,"inc":1050000,"ninc":1,"oexp":0,"noexp":0,"fix":5850000,"fixl":[["Driver salary",4000000],["Truck insurance",1500000],["GPS & phone",350000]],"left":-1961000,"net":-6761000},"2025-07":{"n":15,"nc":15,"nest":0,"qty":312.95,"qm3":122.6,"billed":78210000,"trip":47756000,"ws":850000,"nws":3,"inc":650000,"ninc":1,"oexp":770000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":29604000,"net":23134000},"2025-08":{"n":13,"nc":13,"nest":0,"qty":286.01,"qm3":110.1,"billed":71811000,"trip":39987000,"ws":7900000,"nws":3,"inc":0,"ninc":0,"oexp":860000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":23924000,"net":16714000},"2025-09":{"n":12,"nc":12,"nest":0,"qty":323.5,"qm3":69.9,"billed":69604000,"trip":32965000,"ws":650000,"nws":1,"inc":0,"ninc":0,"oexp":3330000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":35989000,"net":26309000},"2025-10":{"n":12,"nc":12,"nest":0,"qty":314.19,"qm3":62.0,"billed":55274000,"trip":28788000,"ws":650000,"nws":1,"inc":500000,"ninc":1,"oexp":150000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":25836000,"net":19836000},"2025-11":{"n":7,"nc":7,"nest":0,"qty":39.79,"qm3":137.9,"billed":31552000,"trip":18795000,"ws":18000000,"nws":4,"inc":0,"ninc":0,"oexp":2170000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":-5243000,"net":-13763000},"2025-12":{"n":12,"nc":12,"nest":0,"qty":417.01,"qm3":0,"billed":77463000,"trip":34200000,"ws":800000,"nws":1,"inc":0,"ninc":0,"oexp":470000,"noexp":1,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":42463000,"net":35643000},"2026-01":{"n":12,"nc":12,"nest":0,"qty":319.9,"qm3":56.6,"billed":54307000,"trip":31385000,"ws":7200000,"nws":4,"inc":1050000,"ninc":1,"oexp":1960000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":15722000,"net":8462000},"2026-02":{"n":7,"nc":7,"nest":0,"qty":173.82,"qm3":44.4,"billed":46316000,"trip":26686000,"ws":2200000,"nws":3,"inc":750000,"ninc":1,"oexp":50000,"noexp":1,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":17430000,"net":11780000},"2026-03":{"n":6,"nc":6,"nest":0,"qty":35.59,"qm3":115.9,"billed":23056000,"trip":12081000,"ws":1800000,"nws":3,"inc":0,"ninc":0,"oexp":2170000,"noexp":2,"fix":6350000,"fixl":[["Driver salary",4500000],["Truck insurance",1500000],["GPS & phone",350000]],"left":9175000,"net":655000},"2026-04":{"n":14,"nc":14,"nest":0,"qty":166.57,"qm3":194.4,"billed":55858000,"trip":33382000,"ws":1350000,"nws":3,"inc":950000,"ninc":1,"oexp":0,"noexp":0,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":21126000,"net":15476000},"2026-05":{"n":15,"nc":15,"nest":0,"qty":339.27,"qm3":106.9,"billed":72583000,"trip":36977000,"ws":8500000,"nws":2,"inc":1000000,"ninc":1,"oexp":2060000,"noexp":2,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":27106000,"net":19446000},"2026-06":{"n":13,"nc":13,"nest":0,"qty":251.99,"qm3":137.1,"billed":63932000,"trip":33595000,"ws":1250000,"nws":2,"inc":0,"ninc":0,"oexp":280000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":29087000,"net":22207000},"2026-07":{"n":11,"nc":11,"nest":0,"qty":169.28,"qm3":134.2,"billed":51537000,"trip":35838000,"ws":13300000,"nws":3,"inc":0,"ninc":0,"oexp":50000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":2399000,"net":-4251000},"2026-08":{"n":14,"nc":14,"nest":0,"qty":400.19,"qm3":66.2,"billed":80844000,"trip":37927000,"ws":1300000,"nws":2,"inc":0,"ninc":0,"oexp":1770000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":41617000,"net":33247000},"2026-09":{"n":17,"nc":16,"nest":1,"qty":285.46,"qm3":181.6,"billed":80547000,"trip":49840000,"ws":10650000,"nws":4,"inc":0,"ninc":0,"oexp":1240000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":20057000,"net":12217000},"2026-10":{"n":14,"nc":10,"nest":4,"qty":297.5,"qm3":48.2,"billed":71771000,"trip":33767000,"ws":1450000,"nws":2,"inc":1050000,"ninc":1,"oexp":1180000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":36554000,"net":29824000},"2026-11":{"n":15,"nc":15,"nest":0,"qty":421.39,"qm3":57.9,"billed":74140000,"trip":37220000,"ws":1450000,"nws":2,"inc":0,"ninc":0,"oexp":270000,"noexp":1,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":35470000,"net":28600000},"2026-12":{"n":5,"nc":3,"nest":2,"qty":68.5,"qm3":19.5,"billed":12292000,"trip":6436000,"ws":3100000,"nws":5,"inc":2650000,"ninc":2,"oexp":0,"noexp":0,"fix":6600000,"fixl":[["Driver salary",4500000],["Truck insurance",1750000],["GPS & phone",350000]],"left":2756000,"net":-1194000}},"Y":{"2024":{"n":146,"nc":146,"nest":0,"billed":809524000,"trip":450552000,"ws":55000000,"inc":6300000,"oexp":12050000,"fix":70200000,"left":303972000,"net":228022000,"nws":29,"ninc":6,"noexp":15,"qty":3473.55},"2025":{"n":139,"nc":139,"nest":0,"billed":684637000,"trip":365442000,"ws":62900000,"inc":5150000,"oexp":10170000,"fix":73200000,"left":256295000,"net":178075000,"nws":29,"ninc":5,"noexp":16,"qty":3151.68},"2026":{"n":143,"nc":136,"nest":7,"billed":687183000,"trip":375134000,"ws":53550000,"inc":7450000,"oexp":11030000,"fix":78450000,"left":258499000,"net":176469000,"nws":35,"ninc":7,"noexp":13,"qty":2929.46}},"E":[{"d":"2026-12-12","k":"ws","t":"Oil change","a":-650000},{"d":"2026-12-11","k":"inc","t":"Refund \u00b7 faulty tyre","a":1200000},{"d":"2026-12-09","k":"ws","t":"Spare parts","a":-1250000},{"d":"2026-12-08","k":"ws","t":"Mechanic fee","a":-300000},{"d":"2026-12-08","k":"inc","t":"Deposit returned","a":1450000},{"d":"2026-12-07","k":"ws","t":"Spare parts","a":-250000},{"d":"2026-12-03","k":"ws","t":"Oil change","a":-650000},{"d":"2026-11-16","k":"ws","t":"Oil change","a":-500000},{"d":"2026-11-02","k":"ws","t":"Brake pads","a":-950000},{"d":"2026-11-02","k":"oexp","t":"Traffic fine","a":-270000},{"d":"2026-10-30","k":"inc","t":"Scrap metal sold","a":1050000},{"d":"2026-10-29","k":"ws","t":"Brake pads","a":-850000},{"d":"2026-10-10","k":"ws","t":"Brake pads","a":-600000},{"d":"2026-10-09","k":"oexp","t":"Unexpected \u00b7 towing","a":-1180000},{"d":"2026-09-30","k":"ws","t":"Spare parts","a":-650000},{"d":"2026-09-20","k":"ws","t":"New tyres \u00d74","a":-8200000},{"d":"2026-09-19","k":"oexp","t":"Phone for driver","a":-1240000},{"d":"2026-09-10","k":"ws","t":"Brake pads","a":-800000},{"d":"2026-09-09","k":"ws","t":"Brake pads","a":-1000000},{"d":"2026-08-22","k":"ws","t":"Oil change","a":-500000},{"d":"2026-08-09","k":"ws","t":"Brake pads","a":-800000},{"d":"2026-08-03","k":"oexp","t":"Unexpected \u00b7 towing","a":-1770000},{"d":"2026-07-27","k":"ws","t":"Tyre repair","a":-250000},{"d":"2026-07-27","k":"ws","t":"Oil change","a":-650000},{"d":"2026-07-22","k":"oexp","t":"Bank fees","a":-50000},{"d":"2026-07-19","k":"ws","t":"Clutch + suspension","a":-12400000},{"d":"2026-06-26","k":"ws","t":"Oil change","a":-700000},{"d":"2026-06-09","k":"ws","t":"Mechanic fee","a":-550000},{"d":"2026-06-01","k":"oexp","t":"Traffic fine","a":-280000},{"d":"2026-05-22","k":"oexp","t":"Phone for driver","a":-1430000},{"d":"2026-05-16","k":"oexp","t":"KIR inspection permit","a":-630000},{"d":"2026-05-12","k":"ws","t":"New tyres \u00d74","a":-7800000},{"d":"2026-05-10","k":"ws","t":"Spare parts","a":-700000},{"d":"2026-05-04","k":"inc","t":"Scrap metal sold","a":1000000},{"d":"2026-04-14","k":"ws","t":"Oil change","a":-750000},{"d":"2026-04-13","k":"ws","t":"Tyre repair","a":-150000},{"d":"2026-04-06","k":"inc","t":"Refund \u00b7 faulty tyre","a":950000},{"d":"2026-04-01","k":"ws","t":"Mechanic fee","a":-450000},{"d":"2026-03-27","k":"oexp","t":"Unexpected \u00b7 towing","a":-1410000},{"d":"2026-03-22","k":"ws","t":"Mechanic fee","a":-450000},{"d":"2026-03-16","k":"ws","t":"Brake pads","a":-600000},{"d":"2026-03-14","k":"ws","t":"Brake pads","a":-750000},{"d":"2026-03-07","k":"oexp","t":"KIR inspection permit","a":-760000},{"d":"2026-02-20","k":"oexp","t":"Bank fees","a":-50000},{"d":"2026-02-19","k":"ws","t":"Mechanic fee","a":-350000},{"d":"2026-02-07","k":"ws","t":"Spare parts","a":-1500000},{"d":"2026-02-06","k":"ws","t":"Mechanic fee","a":-350000},{"d":"2026-02-01","k":"inc","t":"Scrap metal sold","a":750000},{"d":"2026-01-30","k":"ws","t":"Spare parts","a":-250000},{"d":"2026-01-21","k":"ws","t":"Tyre repair","a":-200000},{"d":"2026-01-15","k":"inc","t":"Refund \u00b7 faulty tyre","a":1050000},{"d":"2026-01-14","k":"oexp","t":"Unexpected \u00b7 towing","a":-1870000},{"d":"2026-01-13","k":"oexp","t":"Bank fees","a":-90000},{"d":"2026-01-05","k":"ws","t":"Oil change","a":-450000},{"d":"2026-01-05","k":"ws","t":"New tyres \u00d74","a":-6300000},{"d":"2025-12-19","k":"ws","t":"Oil change","a":-800000},{"d":"2025-12-07","k":"oexp","t":"Traffic fine","a":-470000},{"d":"2025-11-18","k":"ws","t":"Oil change","a":-700000},{"d":"2025-11-13","k":"ws","t":"Oil change","a":-850000},{"d":"2025-11-08","k":"ws","t":"Tyre repair","a":-250000},{"d":"2025-11-07","k":"ws","t":"Engine overhaul","a":-16200000},{"d":"2025-11-06","k":"oexp","t":"Phone for driver","a":-1570000},{"d":"2025-11-05","k":"oexp","t":"Traffic fine","a":-600000},{"d":"2025-10-30","k":"inc","t":"Scrap metal sold","a":500000},{"d":"2025-10-28","k":"oexp","t":"Bank fees","a":-70000},{"d":"2025-10-22","k":"ws","t":"Oil change","a":-650000},{"d":"2025-10-15","k":"oexp","t":"Bank fees","a":-80000},{"d":"2025-09-26","k":"ws","t":"Oil change","a":-650000},{"d":"2025-09-06","k":"oexp","t":"Phone for driver","a":-1580000},{"d":"2025-09-04","k":"oexp","t":"Phone for driver","a":-1750000},{"d":"2025-08-27","k":"oexp","t":"Bank fees","a":-50000},{"d":"2025-08-26","k":"ws","t":"New tyres \u00d74","a":-7000000},{"d":"2025-08-23","k":"ws","t":"Tyre repair","a":-300000},{"d":"2025-08-10","k":"ws","t":"Mechanic fee","a":-600000},{"d":"2025-08-09","k":"oexp","t":"KIR inspection permit","a":-810000},{"d":"2025-07-28","k":"oexp","t":"Traffic fine","a":-340000},{"d":"2025-07-24","k":"ws","t":"Tyre repair","a":-350000},{"d":"2025-07-21","k":"oexp","t":"Traffic fine","a":-430000},{"d":"2025-07-20","k":"inc","t":"Scrap metal sold","a":650000},{"d":"2025-07-13","k":"ws","t":"Tyre repair","a":-350000},{"d":"2025-07-11","k":"ws","t":"Tyre repair","a":-150000},{"d":"2025-06-17","k":"ws","t":"Oil change","a":-850000},{"d":"2025-06-16","k":"ws","t":"Gearbox repair","a":-11800000},{"d":"2025-06-04","k":"inc","t":"Refund \u00b7 faulty tyre","a":1050000},{"d":"2025-06-03","k":"ws","t":"Tyre repair","a":-200000},{"d":"2025-05-30","k":"ws","t":"Mechanic fee","a":-300000},{"d":"2025-05-30","k":"ws","t":"Mechanic fee","a":-300000},{"d":"2025-05-22","k":"oexp","t":"Bank fees","a":-110000},{"d":"2025-05-14","k":"oexp","t":"Traffic fine","a":-370000},{"d":"2025-05-05","k":"inc","t":"Scrap metal sold","a":500000},{"d":"2025-04-21","k":"oexp","t":"Phone for driver","a":-1220000},{"d":"2025-04-05","k":"ws","t":"Oil change","a":-500000},{"d":"2025-03-21","k":"ws","t":"Brake pads","a":-800000},{"d":"2025-03-20","k":"ws","t":"New tyres \u00d74","a":-6400000},{"d":"2025-03-15","k":"ws","t":"Oil change","a":-500000},{"d":"2025-03-10","k":"ws","t":"Chassis welding","a":-9800000},{"d":"2025-03-03","k":"ws","t":"Tyre repair","a":-200000},{"d":"2025-02-26","k":"ws","t":"Mechanic fee","a":-350000},{"d":"2025-02-26","k":"ws","t":"Brake pads","a":-900000},{"d":"2025-02-16","k":"oexp","t":"KIR inspection permit","a":-670000},{"d":"2025-02-15","k":"ws","t":"Oil change","a":-500000},{"d":"2025-02-02","k":"oexp","t":"Bank fees","a":-50000},{"d":"2025-01-30","k":"ws","t":"Spare parts","a":-400000},{"d":"2025-01-30","k":"inc","t":"Deposit returned","a":2450000},{"d":"2025-01-03","k":"ws","t":"Tyre repair","a":-250000},{"d":"2024-12-19","k":"ws","t":"Brake pads","a":-750000},{"d":"2024-12-16","k":"inc","t":"Refund \u00b7 faulty tyre","a":1350000},{"d":"2024-12-09","k":"ws","t":"Tyre repair","a":-250000},{"d":"2024-12-09","k":"oexp","t":"Unexpected \u00b7 towing","a":-1750000},{"d":"2024-12-04","k":"ws","t":"Mechanic fee","a":-400000},{"d":"2024-12-04","k":"oexp","t":"Traffic fine","a":-350000},{"d":"2024-11-20","k":"ws","t":"Brake pads","a":-700000},{"d":"2024-11-07","k":"ws","t":"New tyres \u00d74","a":-6900000},{"d":"2024-11-02","k":"oexp","t":"Traffic fine","a":-450000},{"d":"2024-10-29","k":"ws","t":"Brake pads","a":-900000},{"d":"2024-10-29","k":"ws","t":"Oil change","a":-750000},{"d":"2024-10-24","k":"oexp","t":"KIR inspection permit","a":-630000},{"d":"2024-10-24","k":"oexp","t":"Unexpected \u00b7 towing","a":-940000},{"d":"2024-10-23","k":"ws","t":"Spare parts","a":-250000},{"d":"2024-10-22","k":"inc","t":"Scrap metal sold","a":1000000},{"d":"2024-09-28","k":"ws","t":"Oil change","a":-850000},{"d":"2024-09-26","k":"ws","t":"Oil change","a":-550000},{"d":"2024-09-21","k":"oexp","t":"KIR inspection permit","a":-630000},{"d":"2024-09-08","k":"ws","t":"Spare parts","a":-1050000},{"d":"2024-08-21","k":"ws","t":"Engine overhaul","a":-14600000},{"d":"2024-08-20","k":"ws","t":"Oil change","a":-500000},{"d":"2024-08-19","k":"oexp","t":"Phone for driver","a":-1780000},{"d":"2024-08-17","k":"oexp","t":"Traffic fine","a":-250000},{"d":"2024-08-07","k":"ws","t":"Tyre repair","a":-250000},{"d":"2024-07-31","k":"ws","t":"Oil change","a":-850000},{"d":"2024-07-31","k":"ws","t":"New tyres \u00d74","a":-7400000},{"d":"2024-07-29","k":"ws","t":"Oil change","a":-500000},{"d":"2024-07-22","k":"oexp","t":"KIR inspection permit","a":-620000},{"d":"2024-07-16","k":"ws","t":"Brake pads","a":-850000},{"d":"2024-07-10","k":"oexp","t":"Traffic fine","a":-300000},{"d":"2024-06-26","k":"oexp","t":"Bank fees","a":-70000},{"d":"2024-06-14","k":"ws","t":"Spare parts","a":-1300000},{"d":"2024-06-08","k":"ws","t":"Mechanic fee","a":-450000},{"d":"2024-05-27","k":"oexp","t":"Phone for driver","a":-1220000},{"d":"2024-05-13","k":"inc","t":"Refund \u00b7 faulty tyre","a":950000},{"d":"2024-05-05","k":"oexp","t":"KIR inspection permit","a":-770000},{"d":"2024-05-01","k":"ws","t":"Oil change","a":-800000},{"d":"2024-04-22","k":"ws","t":"Oil change","a":-850000},{"d":"2024-04-18","k":"oexp","t":"Unexpected \u00b7 towing","a":-1300000},{"d":"2024-04-13","k":"inc","t":"Refund \u00b7 faulty tyre","a":1100000},{"d":"2024-04-07","k":"ws","t":"Spare parts","a":-1100000},{"d":"2024-03-18","k":"ws","t":"Oil change","a":-750000},{"d":"2024-03-08","k":"inc","t":"Refund \u00b7 faulty tyre","a":950000},{"d":"2024-03-03","k":"ws","t":"Mechanic fee","a":-350000},{"d":"2024-02-26","k":"ws","t":"New tyres \u00d74","a":-7800000},{"d":"2024-02-17","k":"oexp","t":"Unexpected \u00b7 towing","a":-990000},{"d":"2024-02-07","k":"ws","t":"Brake pads","a":-850000},{"d":"2024-02-02","k":"inc","t":"Refund \u00b7 faulty tyre","a":950000},{"d":"2024-01-19","k":"ws","t":"Spare parts","a":-1450000},{"d":"2024-01-10","k":"ws","t":"Brake pads","a":-1000000}]};
+const Q=new URLSearchParams(location.search),P=Q.get('p')||'1',S=+(Q.get('s')||1),L=Q.get('lang')||'en';
+const TX={en:{acc:'Accounting',search:'Search',billed:'Billed to clients',trip:'Trip costs',tripd:'fuel, tolls, driver allowance · entered on each DO',ws:'Workshop & tyres',wsd:'repairs not tied to a trip',left:'Left after trips',leftd:p=>`${p} % of what you billed`,inc:'Other income',incd:'refunds, scrap sold, deposits',oexp:'Other expenses',oexpd:'fines, permits, one-off costs',fix:'Fixed costs',fixd:'driver salary, insurance, GPS · every month',profit:'Profit',loss:'Loss',sofar:' so far',entry:n=>n===1?'1 entry':`${n} entries`,none:'nothing entered',dos:(c,t)=>`${c} DOs delivered`+(t?` · ${t}`:''),notc:n=>`${n} DOs not counted yet: unloaded weight missing`,addE:'+ Expense',addI:'+ Income',sal:'Driver salary? It is a fixed cost: change it in',salL:'Fixed costs ›',sim:'Simulated data',month:'Month',year:'Year',cap:'Result per month · million Rp',vs:'vs',more:'more than',less:'less than',fullmo:'fixed costs counted for the whole month',days:'1–12 Dec · month not finished'},
+ id:{acc:'Akuntansi',search:'Cari',billed:'Tagihan ke klien',trip:'Biaya perjalanan',tripd:'solar, tol, uang jalan · diisi di tiap DO',ws:'Bengkel & ban',wsd:'perbaikan di luar perjalanan',left:'Sisa setelah perjalanan',leftd:p=>`${p} % dari tagihan`,inc:'Pemasukan lain',incd:'refund, jual besi bekas, deposit',oexp:'Pengeluaran lain',oexpd:'tilang, izin, biaya sekali',fix:'Biaya tetap',fixd:'gaji sopir, asuransi, GPS · tiap bulan',profit:'Untung',loss:'Rugi',sofar:' sementara',entry:n=>`${n} catatan`,none:'belum ada catatan',dos:(c,t)=>`${c} DO terkirim`+(t?` · ${t}`:''),notc:n=>`${n} DO belum dihitung: berat bongkar belum diisi`,addE:'+ Pengeluaran',addI:'+ Pemasukan',sal:'Gaji sopir? Itu biaya tetap: ubah di',salL:'Biaya tetap ›',sim:'Data simulasi',month:'Bulan',year:'Tahun',cap:'Hasil per bulan · juta Rp',vs:'vs',more:'lebih dari',less:'kurang dari',fullmo:'biaya tetap dihitung untuk sebulan penuh',days:'1–12 Des · bulan belum selesai'}};
+const T=TX[L];
+const MN={en:['January','February','March','April','May','June','July','August','September','October','November','December'],id:['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember']}[L];
+const MS={en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],id:['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']}[L];
+const I={
+ pin:'<path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/>',
+ file:'<path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="currentColor"/><path d="M8 12h8M8 16h8" stroke="#fff" stroke-width="1.8"/>',
+ chart:'<rect x="4" y="11" width="4" height="10" rx="1" fill="currentColor"/><rect x="10" y="4" width="4" height="17" rx="1" fill="currentColor"/><rect x="16" y="8" width="4" height="13" rx="1" fill="currentColor"/>',
+ wallet:'<rect x="2" y="6" width="20" height="15" rx="3" fill="currentColor"/><path d="M5 6l11-3 1 3" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="13.5" r="1.8" fill="#fff"/>',
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0" stroke="#1d2424" stroke-width="1.8" fill="none" stroke-linejoin="round"/>',
+ truck:'<path d="M2 7h11v8H2zM13 10h4l3 3v2h-7z" fill="#fff"/><circle cx="6" cy="16.5" r="1.8" fill="#fff"/><circle cx="16" cy="16.5" r="1.8" fill="#fff"/>',
+ loupe:'<circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 15l5 5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ chev:'<path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ back:'<path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ cdown:'<path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+ alert:'<path d="M12 4l9 16H3z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>'};
+const svg=(k,c='')=>`<svg viewBox="0 0 24 24" class="${c}" aria-hidden="true">${I[k]}</svg>`;
+const fmt=n=>Math.abs(Math.round(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const sg=n=>n<0?'−\u00a0':'';
+const cmp=n=>{const m=n/1e6,a=Math.abs(m);return (m<0?'−':'')+(a>=9.95?Math.round(a):a.toFixed(1).replace('.',','))};
+const cmpU=n=>(n/1e6).toFixed(1).replace('.',',').replace('-','−')+(L==='id'?'\u00a0jt':'\u00a0M');
+const ym=(y,m)=>`${y}-${String(m).padStart(2,'0')}`;
+const mname=k=>`${MN[+k.slice(5)-1]} ${k.slice(0,4)}`;
+const CUR='2026-12';
+const topRow=()=>`<div class="top"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22">${I.truck}</svg></div><div class="brand"><b>Muatku</b><span>07:21 WIB</span></div><div class="sp"></div><div class="rb"><svg viewBox="0 0 24 24" width="22" height="22">${I.bell}</svg></div><div class="av">A</div></div>`;
+const TABN=L==='id'?['Posisi','DO','Laporan','Akuntansi']:['Position','DOs','Reports','Accounting'];
+const tabs=()=>`<nav class="tabs">${['pin','file','chart','wallet'].map((k,i)=>`<div class="tab ${i===3?'on':''}">${svg(k)}${TABN[i]}</div>`).join('')}</nav>`;
+const prevKey=k=>{let y=+k.slice(0,4),m=+k.slice(5)-1;if(m<1){m=12;y--}return ym(y,m)};
+const nextKey=k=>{let y=+k.slice(0,4),m=+k.slice(5)+1;if(m>12){m=1;y++}return ym(y,m)};
+/* ---- bloc verdict + addition ---- */
+function verdict(o,per,title,prevNet,prevLab,partial){
+ const p=o.net>=0,d=o.net-prevNet;
+ return `<div class="vd"><h2>${title}</h2>${per?`<div class="per">${per}</div>`:''}
+ <div class="res"><span class="w ${p?'p':'l'}">${p?T.profit:T.loss}${partial?T.sofar:''}</span><span class="amt num ${p?'':'out'}"><small>Rp</small>${sg(o.net)}${fmt(o.net)}</span></div>
+ ${prevLab?`<div class="dl"><span class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${cmpU(Math.abs(d))}</span> ${d>=0?T.more:T.less} ${prevLab}${partial?' · '+T.fullmo:''}</div>`:''}</div>`}
+function addition(o,isYear){
+ const pct=o.billed?Math.round(o.left/o.billed*100):0;
+ const row=(s,lab,det,v,cls,ex='',chev=true)=>`<div class="cl ${ex}" role="button"><span class="sg">${s}</span><div class="l"><b>${lab}</b>${det?`<small>${det}</small>`:''}</div><div class="v num ${cls}">${v}</div><span class="ch">${chev?svg('chev'):''}</span></div>`;
+ const ent=(n)=>n?T.entry(n):T.none;
+ const t=o.qty?`${String(o.qty).replace('.',',')}\u00a0t`:'';
+ return `<div class="add"><div class="colh">RP</div>
+ ${row('',T.billed,T.dos(o.nc,t),fmt(o.billed),'in')}
+ ${row('−',T.trip,T.tripd,fmt(o.trip),'out')}
+ ${row('−',T.ws,`${T.wsd} · ${ent(o.nws)}`,fmt(o.ws),'out')}
+ ${row('=',T.left,T.leftd(pct),sg(o.left)+fmt(o.left),o.left<0?'out':'','eq',false)}
+ ${row('+',T.inc,`${T.incd} · ${ent(o.ninc)}`,fmt(o.inc),'in')}
+ ${row('−',T.oexp,`${T.oexpd} · ${ent(o.noexp)}`,fmt(o.oexp),'out')}
+ ${row('−',T.fix,isYear?(L==='id'?'gaji sopir, asuransi, GPS · 12 bulan':'driver salary, insurance, GPS · 12 months'):T.fixd,fmt(o.fix),'out')}
+ ${row('=',o.net>=0?T.profit:T.loss,'',sg(o.net)+fmt(o.net),o.net<0?'out':'in','net',false)}
+ ${o.nest?`<div class="warn" role="button">${svg('alert')}<span>${T.notc(o.nest)}</span><span class="ch" style="width:26px;color:#93a0a0;display:grid;place-items:center">${svg('chev')}</span></div>`:''}
+ </div>`}
+function actions(){return `<div class="add"><div class="addrow"><button class="btn">${T.addE}</button><button class="btn">${T.addI}</button></div>
+ <p class="hint">${T.sal} <a>${T.salL}</a></p><p class="sim">${T.sim}</p></div>`}
+/* ---- barres signées d'une année ---- */
+const MAXP=Math.max(...Object.values(D.M).map(o=>o.net)),MAXN=Math.max(...Object.values(D.M).map(o=>-o.net));
+function bars(y,sel,all){
+ const HP=92,HN=Math.round(HP*MAXN/MAXP);
+ let h='';for(let m=1;m<=12;m++){const k=ym(y,m),o=D.M[k],fut=!o||k>CUR;const v=o?o.net:0;
+  const hp=v>0?Math.max(2,v/MAXP*HP):0,hn=v<0?Math.max(2,-v/MAXN*HN):0;
+  h+=`<div class="col ${k===sel?'on':''} ${fut?'fut':''}" role="button" data-k="${k}"><div class="pz" style="height:${HP+13}px">${!fut&&v>=0?`<b class="num">${cmp(v)}</b>`:''}<i style="height:${hp}px"></i></div><div class="nz" style="height:${HN+13}px">${hn?`<i style="height:${hn}px"></i><b class="num">${cmp(v)}</b>`:''}</div><div class="ml">${MS[m-1]}</div></div>`}
+ return `<div class="chart"><div class="cap"><span>${T.cap}</span></div><div class="bars ${all?'all':''}">${h}<div class="zero" style="top:${HP+13}px"></div></div></div>`}
+function yearCtl(y,mode){return `<div class="ctl"><div class="yrs">${['2024','2025','2026'].map(k=>`<button class="${k===y?'on':''}" data-y="${k}">${k}</button>`).join('')}</div><div class="seg" role="tablist"><button role="tab" class="${mode==='m'?'on':''}">${T.month}</button><button role="tab" class="${mode==='y'?'on':''}" data-seg="y">${T.year}</button></div></div>`}
+function monthList(keys){return `<div class="ml2">${keys.map(k=>{const o=D.M[k];const w=Math.min(50,Math.abs(o.net)/Math.max(MAXP,MAXN)*50);const p=o.net>=0;
+ return `<div class="mr" role="button" data-k="${k}"><div class="mn">${MS[+k.slice(5)-1]}${k===CUR?'<small>'+(L==='id'?'sementara':'so far')+'</small>':`<small>${o.nc} DOs</small>`}</div><div class="mb"><i style="${p?`left:50%;width:${w}%;background:#5fa9a6`:`right:50%;width:${w}%;background:#b5754d`}"></i></div><div class="v num ${p?'in':'out'}"><small>${p?T.profit:T.loss}</small>${sg(o.net)}${fmt(o.net)}</div><span class="ch">${svg('chev')}</span></div>`}).join('')}</div>`}
+function yearVerdict(y){const o=D.Y[y],pv=D.Y[String(+y-1)];return verdict(o,y==='2026'?(L==='id'?'Jan – 12 Des':'Jan – 12 Dec · year not finished'):(L==='id'?'Jan – Des, 12 bulan':'Jan – Dec · 12 months'),(L==='id'?'Tahun ':'Year ')+y,pv?pv.net:0,pv?String(+y-1):'',false)}
+function monthVerdict(k){const o=D.M[k],pk=prevKey(k),po=D.M[pk];return verdict(o,k===CUR?T.days:'',mname(k),po?po.net:0,po?MS[+pk.slice(5)-1]+' '+pk.slice(0,4):'',k===CUR)}
+/* ---- recherche ---- */
+function results(q){const E=D.E.filter(e=>e.t.toLowerCase().includes(q));const g={};E.forEach(e=>{(g[e.d.slice(0,7)]=g[e.d.slice(0,7)]||[]).push(e)});
+ const tot=E.reduce((a,e)=>a+e.a,0);const cat={ws:T.ws,inc:T.inc,oexp:T.oexp};
+ const hl=t=>t.replace(new RegExp('('+q+')','i'),'<mark>$1</mark>');
+ return {n:E.length,tot,html:Object.keys(g).map(k=>`<div class="mh"><span style="font-size:14px;font-weight:800">${mname(k)}</span><span class="num out">${sg(g[k].reduce((a,e)=>a+e.a,0))}${fmt(g[k].reduce((a,e)=>a+e.a,0))}</span></div>${g[k].map(e=>`<div class="er" role="button"><div class="d">${+e.d.slice(8)} ${MS[+e.d.slice(5,7)-1]}</div><div class="t">${hl(e.t)}<small>${cat[e.k]}</small></div><div class="v num ${e.a<0?'out':'in'}">${sg(e.a)}${fmt(e.a)}</div><span class="ch">${svg('chev')}</span></div>`).join('')}`).join('')}}
+const pills=()=>`<div class="pills"><button class="on">${L==='id'?'Semua':'All'}</button><button>${L==='id'?'Pengeluaran':'Expenses'}</button><button>${L==='id'?'Pemasukan':'Income'}</button><button>DOs</button></div>`;
+function searchBody(q){const r=results(q);return `${pills()}<div class="ssum"><b>${r.n} entries</b> found in 2024 – 2026 · total <b class="out num">−\u00a0${fmt(r.tot)}</b><br>You can also type an amount, e.g. 1.200.000</div><div class="sres">${r.html}</div>`}
+const sfield=(v,f)=>`<div class="sfield ${f?'f':''}">${svg('loupe')}${v?`<input value="${v}" aria-label="Search"><span class="x">×</span>`:`<input placeholder="Search name or amount, all years" aria-label="Search">`}</div>`;
+/* ---- écritures d'une catégorie ---- */
+function wsRows(list){return list.map(e=>`<div class="er" role="button"><div class="d">${+e.d.slice(8)} ${MS[+e.d.slice(5,7)-1]}</div><div class="t">${e.t}</div><div class="v num out">${sg(e.a)}${fmt(e.a)}</div><span class="ch">${svg('chev')}</span></div>`).join('')}
+/* =========== P1 : frise d'années + barres =========== */
+function p1(){
+ if(S===1||S===2){const k=S===1?CUR:'2025-03',y=k.slice(0,4);
+  return `${topRow()}<div class="ttl"><h1>${T.acc}</h1><button class="srch">${svg('loupe')}${T.search}</button></div>${yearCtl(y,'m')}${bars(y,k)}${monthVerdict(k)}${addition(D.M[k])}${actions()}`}
+ if(S===3){const y='2025';const ks=[...Array(12)].map((_,i)=>ym(y,12-i));
+  return `${topRow()}<div class="ttl"><h1>${T.acc}</h1><button class="srch">${svg('loupe')}${T.search}</button></div>${yearCtl(y,'y')}${bars(y,null,true)}${yearVerdict(y)}${addition(D.Y[y],true)}<div class="sect">Month by month · 2025</div>${monthList(ks)}<div class="add"><p class="sim">${T.sim}</p></div>`}
+ if(S===4){return `<div style="height:12px"></div><div class="shead">${sfield('tyres',true)}<button class="cancel">Cancel</button></div>${searchBody('tyres')}`}
+ if(S===5){const l=D.E.filter(e=>e.k==='ws'&&e.d.startsWith(CUR)),t=l.reduce((a,e)=>a+e.a,0),pk=prevKey(CUR);
+  return `${topRow()}<button class="bk">${svg('back')}December 2026</button><div class="ph"><h1>${T.ws}</h1><p>Repairs, parts and tyres not tied to one trip. Fuel and tolls are on each DO.</p></div>
+  <div class="tot"><b>December 2026 · ${l.length} entries</b><span class="v num out">−\u00a0${fmt(t)}</span></div><div class="add">${wsRows(l)}
+  <div class="addrow" style="grid-template-columns:1fr"><button class="btn f">+ Add workshop expense</button></div>
+  <div class="wy" role="button"><span style="flex:1">November 2026 · ${D.M[pk].nws} entries · −\u00a0${fmt(D.M[pk].ws)}</span>${svg('chev')}</div>
+  <div class="wy" role="button"><span style="flex:1">Every month, all years</span>${svg('chev')}</div><p class="sim">${T.sim}</p></div>`}}
+/* =========== P2 : relevés groupés par année =========== */
+function yearGroup(y,open){const o=D.Y[y],p=o.net>=0;const ks=[...Array(12)].map((_,i)=>ym(y,12-i)).filter(k=>k<=CUR);
+ return `<div class="yh ${open?'':'closed'}" role="button" data-y="${y}"><b>${y}</b><div class="v num ${p?'in':'out'}"><small>${p?T.profit:T.loss}${y==='2026'?(L==='id'?' sementara':' so far'):''}</small>${sg(o.net)}${fmt(o.net)}</div><span class="ch">${svg(open?'cdown':'chev')}</span></div>
+ ${open?`<div class="wy" role="button"><span style="flex:1">Whole year ${y} · statement</span>${svg('chev')}</div>${monthList(ks).replace('<div class="ml2">','<div>')}`:''}`}
+function p2(){
+ if(S===1){const k=CUR;return `${topRow()}<div class="ttl"><h1>${T.acc}</h1></div>${sfield('',false)}${monthVerdict(k)}${addition(D.M[k])}${actions()}
+  <div class="sect">All months</div><div class="add">${yearGroup('2026',true)}${yearGroup('2025',false)}${yearGroup('2024',false)}</div>`}
+ if(S===2){return `${topRow()}<div class="ttl"><h1>${T.acc}</h1></div><div class="sect" style="margin-top:6px">All months</div><div class="add">${yearGroup('2026',false)}${yearGroup('2025',true)}${yearGroup('2024',false)}</div>`}
+ if(S===3){const y='2025';return `${topRow()}<button class="bk">${svg('back')}All months</button>${yearVerdict(y)}${addition(D.Y[y],true)}<div class="add"><div class="nbn"><button class="btn">‹ 2024</button><button class="btn">2026 ›</button></div><p class="sim">${T.sim}</p></div>`}
+ if(S===4){return `${topRow()}<div class="ttl"><h1>${T.acc}</h1></div>${sfield('tyres',true)}${searchBody('tyres')}`}
+ if(S===5){const y='2026',l=D.E.filter(e=>e.k==='ws'&&e.d.startsWith(y)),t=l.reduce((a,e)=>a+e.a,0);const g={};l.forEach(e=>{(g[e.d.slice(0,7)]=g[e.d.slice(0,7)]||[]).push(e)});
+  return `${topRow()}<button class="bk">${svg('back')}December 2026</button><div class="ph"><h1>${T.ws}</h1><p>Repairs, parts and tyres not tied to one trip. Fuel and tolls are on each DO.</p></div>
+  <div class="pills" style="padding-top:4px"><button>Dec 2026</button><button class="on">2026</button><button>All years</button></div>
+  <div class="tot"><b>2026 · ${l.length} entries</b><span class="v num out">−\u00a0${fmt(t)}</span></div>
+  <div class="add">${Object.keys(g).map(k=>`<div class="mh"><span style="font-size:14px;font-weight:800">${mname(k)}</span><span class="num out">−\u00a0${fmt(g[k].reduce((a,e)=>a+e.a,0))}</span></div>${wsRows(g[k])}`).join('')}<p class="sim">${T.sim}</p></div>`}}
+document.getElementById('app').innerHTML=`<div class="scroll">${P==='1'?p1():p2()}</div>${S===4?'':tabs()}`;
+/* repères de toucher : écran 2 */
+function mark(el,n){if(!el)return;const r=el.getBoundingClientRect(),a=document.getElementById('app').getBoundingClientRect();const d=document.createElement('div');d.className='tch';d.style.left=(r.left+r.width/2-a.left)+'px';d.style.top=(r.top+r.height/2-a.top)+'px';d.innerHTML=`<b>${n}</b>`;document.getElementById('app').appendChild(d)}
+if(S===2&&P==='1'){mark(document.querySelector('.yrs button[data-y="2025"]'),1);const c=document.querySelector('.col[data-k="2025-03"] .ml');mark(c,2)}
+if(S===2&&P==='2'){const sc=document.querySelector('.scroll'),yh=document.querySelector('.yh[data-y="2025"]');sc.scrollTop=yh.offsetTop-120;mark(document.querySelector('.yh[data-y="2025"] b'),1);mark(document.querySelector('.mr[data-k="2025-03"] .mn'),2)}
+</script></body></html>
