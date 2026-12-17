@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: Muatku
-description: "v3 (11/12, décisions du 10/12) : iOS pour le comportement et le placement, Muatku pour l'apparence. Tosca pour l'action et le choix, fond Brume tosca, cartes blanches sans bord, champs Encadré avec icône, formulaires courts et groupés (New DO « Trajet »), autocomplétion partout, aucun pré-remplissage de montant, Plus Jakarta Sans, dessins du métier."
+description: "v3 (11/12, décisions du 10/12) : iOS pour le comportement et le placement, Muatku pour l'apparence. Tosca pour l'action et le choix, fond Brume tosca, cartes blanches sans bord, champs Encadré avec icône, formulaires courts et groupés (New DO « Trajet »), autocomplétion partout, aucun pré-remplissage de montant, police système (SF Pro), dessins du métier."
 colors:
   primary: "#007879"
   primary-pressed: "#004f51"
@@ -47,70 +47,70 @@ colors:
   state-driving-ink: "#14693a"
 typography:
   screen-title:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 23px
     fontWeight: 800
     lineHeight: 1.15
     letterSpacing: "-0.025em"
   screen-title-desk:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 28px
     fontWeight: 800
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   sheet-title:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 17px
     fontWeight: 800
     lineHeight: 1.2
   key-figure:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 20px
     fontWeight: 800
     lineHeight: 1.1
     fontFeature: "tnum"
   body:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 14.5px
     fontWeight: 500
     lineHeight: 1.45
   label:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 12.5px
     fontWeight: 600
     lineHeight: 1.3
   city-caps:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 11.5px
     fontWeight: 700
     letterSpacing: "0.08em"
   button:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 15.5px
     fontWeight: 800
     lineHeight: 1
   field-label:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 13px
     fontWeight: 800
     lineHeight: 1.3
   section-caps:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 11.5px
     fontWeight: 800
     letterSpacing: "0.08em"
   tip-title:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 15.5px
     fontWeight: 800
     lineHeight: 1.3
   combobox-row:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 15.5px
     fontWeight: 600
     lineHeight: 1.2
   input:
-    fontFamily: Plus Jakarta Sans
+    fontFamily: system-ui
     fontSize: 16px
     fontWeight: 600
 rounded:
@@ -359,7 +359,7 @@ components:
 Muatku suit un camion-benne et tient la comptabilité du transport, autour de Pekanbaru (Riau). Règle d'or (Mario,
 10/12) : **iOS donne le COMPORTEMENT et le PLACEMENT, Muatku donne la PEAU.** Placement iOS (Plans) : carte plein
 écran, feuilles de verre clair flottantes qui montent du bas, titre centré, ✕ rond à droite, action principale en bas
-à portée de pouce, menus posés par-dessus le contenu. Peau Muatku : tosca, fond Brume tosca, Plus Jakarta Sans,
+à portée de pouce, menus posés par-dessus le contenu. Peau Muatku : tosca, fond Brume tosca, police système (SF Pro sur iPhone),
 champs Encadré, dessins du métier. App pro, dense, lisible d'un coup d'œil, utilisable au pouce. L'app parle anglais
 et indonésien, jamais français.
 
@@ -383,7 +383,7 @@ et indonésien, jamais français.
 
 ## Typography
 
-Plus Jakarta Sans (Tokotype, 2020, OFL), seule police, y compris feuilles et menus. Chiffres tabulaires. Titre de
+Police système (SF Pro sur iPhone, `-apple-system, system-ui`), seule police, y compris feuilles et menus ; Plus Jakarta Sans retirée le 17/12 (Mario « je n'aime pas l'ancienne police »). Pas de chiffres tabulaires dans les pastilles de compteur (« 1 » à pied). Titre de
 feuille 17/800 centré, sous-titre 13/600 gris, nom de champ 13/800, champ 16 minimum, bouton 15,5/800, titre de
 bloc 11,5/800 capitales tosca. Durée « 15h 40m » (unités petites et grises), heure « since 06:12 WIB ».
 
