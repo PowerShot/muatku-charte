@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bank and trip line, to try</title>
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#211b16;--mu:#57504a;--ln:#dfe3e5;--ln2:#8d979c;--g:#1f7a3d;--b:#8a3f14;--t:#007879;--dk:#00585a}
+body{font:15px/20px -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid var(--t);outline-offset:2px}
+.wrap{max-width:1440px;margin:0 auto;padding:14px 24px 60px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--ln)}
+.seg{display:flex;padding:3px;border-radius:12px;background:#eceef0}
+.seg button{min-height:40px;padding:0 16px;border-radius:10px;font-weight:600;white-space:nowrap}
+.seg [aria-pressed=true]{background:#fff;font-weight:700;box-shadow:0 1px 3px rgb(20 30 34/.2)}
+.top .hint{color:var(--mu);font-size:14px}
+.vs button{padding:0 13px}
+.bx{border:1px solid #cdd3d6;border-radius:14px;background:#fff;overflow:hidden}
+table{width:100%;border-collapse:separate;border-spacing:0}
+th{height:36px;padding:0 12px;text-align:left;font-size:13px;font-weight:700;color:var(--mu);background:#f3f4f5;border-bottom:1.5px solid var(--ln2);white-space:nowrap}
+td{height:46px;padding:4px 12px;border-top:1px solid var(--ln)}
+tbody tr:first-child td{border-top:0}
+.r{text-align:right}.in{color:var(--g);font-weight:700}.out{color:var(--b);font-weight:700}.mu{color:var(--mu)}
+td small{display:block;font-size:13px;line-height:17px;color:var(--mu)}
+tr.sel td{background:#e9ecee}
+tr[data-day]{cursor:pointer}tr[data-day] td:first-child{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border-radius:11px;font-weight:700;white-space:nowrap;color:#006264;box-shadow:inset 0 0 0 1px #aab3b7;background:#fff}
+.btn.p{color:#fff;background:var(--t);box-shadow:none}.btn.d{color:#fff;background:#b3261e;box-shadow:none}
+/* bank */
+.band{padding:16px 20px;border-radius:16px;color:#fff;background:var(--dk);margin-bottom:14px}
+.band .btn{color:#fff;background:none;box-shadow:inset 0 0 0 1px #7fb0b1}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
+.per{position:relative;display:inline-flex;align-items:center}
+.per select{appearance:none;min-height:44px;padding:0 34px 0 14px;border:0;border-radius:11px;font-size:16px;font-weight:700;background:#eceef0}
+.band .per select{color:#fff;background:rgb(0 40 42/.45)}.per option{color:var(--ink)}
+.per svg{position:absolute;right:11px;pointer-events:none}
+.kp{display:flex;flex-wrap:wrap;gap:10px 36px}.kp span{display:block;font-size:14px}.kp b{display:block;font-size:24px;line-height:30px;font-weight:800;white-space:nowrap}.kp .big{font-size:32px;line-height:38px}
+.gA{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center;margin-top:10px}
+.gA .kp{flex-direction:column}
+.ch{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:crosshair;border-radius:8px}
+.ch svg{display:block;overflow:visible}
+.ch text{font-size:13px;font-weight:600}.ch text.v{font-size:14px;font-weight:800}
+.lab{transition:opacity 120ms}.on .lab{opacity:0}
+.bub{position:absolute;top:0;z-index:2;padding:8px 12px;border-radius:11px;color:#fff;background:#1c2427;font-size:14px;line-height:19px;pointer-events:none;box-shadow:0 8px 22px -8px rgb(0 0 0/.5);white-space:nowrap;display:none}
+.bub b{font-size:16px}.bub i{font-style:normal;display:flex;justify-content:space-between;gap:18px}.bub .in{color:#8fe0ab}.bub .out{color:#ffb995}
+.on .bub{display:block}
+.card{padding:14px 18px;margin-bottom:14px}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 10px}
+.four button{padding:10px 14px;border-radius:12px;text-align:left;background:#f3f4f5;min-height:64px}
+.four button[aria-pressed=true]{color:#fff;background:var(--dk)}.four span{display:block;font-size:14px}.four b{font-size:19px;line-height:25px;font-weight:800;white-space:nowrap}
+.gD{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;margin-bottom:14px}.gD .card{margin:0}
+.day h3{font-size:16px;margin-bottom:2px}.day .bal{font-size:26px;line-height:34px;font-weight:800;margin-bottom:8px}
+.ln{display:flex;align-items:center;gap:12px;min-height:44px;border-top:1px solid var(--ln)}.ln>span:first-child{flex:1;min-width:0;font-weight:600}.ln small{display:block;font-size:13px;line-height:17px;font-weight:500;color:var(--mu)}.ln>b{white-space:nowrap}
+.mo{display:grid;gap:10px;margin-bottom:12px}
+.mo button{padding:10px 14px;border-radius:12px;text-align:left;background:#f3f4f5}.mo button[aria-pressed=true]{color:#fff;background:var(--dk)}.mo b{display:block;font-size:16px}.mo span{font-size:14px}
+/* trips */
+.tr td{height:52px}.tr tbody tr.row{cursor:pointer}.tr tbody tr.row:hover td{background:#f6f7f8}.tr .rt{font-weight:700}
+.st{display:inline-flex;align-items:center;gap:8px;font-weight:600;white-space:nowrap}.st:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--g)}.st.no:before{background:var(--b)}
+.chev{display:grid;place-items:center;width:44px;height:44px;margin:-4px 0 -4px auto;border-radius:10px}.chev svg{transition:transform 160ms}.open .chev svg{transform:rotate(180deg)}
+.tr tr.open td{border-bottom:0}.tr tr.xp td{padding:0;height:auto;border-top:0}
+.xi{padding:6px 24px 20px 60px}
+.h{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding-bottom:7px;font-weight:800}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 56px}
+.ac{display:flex;flex:none}.ac button{display:grid;place-items:center;width:40px;height:44px;border-radius:9px}.ac button:hover{background:#eceef0}
+.pad{padding-right:92px}
+.add{min-height:44px;padding:0;font-weight:700;color:#006264}
+.sum{border-top:1.5px solid var(--ln2);font-size:17px}.sum>span:first-child,.sum b{font-weight:800!important}
+form.ed{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding:10px 0;border-top:1px solid var(--ln)}
+.ed label{flex:1 1 120px;font-size:13px;font-weight:600;color:var(--mu)}
+input{width:100%;height:44px;padding:0 10px;border:1px solid #aab3b7;border-radius:9px;font-size:16px;font-weight:600;color:var(--ink);background:#fff}
+input.r{text-align:right}input.bad{border:2px solid #b3261e}
+.ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:56px;border-top:1px solid var(--ln);font-weight:700}.ask span{flex:1;min-width:130px}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:8px;align-items:center;justify-content:space-between;color:var(--mu);font-size:14px}
+.tl{display:flex;position:relative;margin:4px 0 10px}.tl button{flex:1;position:relative;padding:26px 6px 8px;text-align:left;border-radius:10px;min-height:44px}.tl button:before{content:'';position:absolute;top:14px;left:0;right:0;height:2px;background:#b9c1c5}.tl button:last-child:before{right:auto;width:8px}
+.tl button:after{content:'';position:absolute;top:8px;left:6px;width:14px;height:14px;border-radius:50%;background:var(--c,#57504a);box-shadow:0 0 0 3px #fff}.tl [aria-pressed=true]{background:#eceef0}.tl [aria-pressed=true]:after{box-shadow:0 0 0 3px #eceef0}.tl b,.tl span{display:block}.tl span{font-size:14px;color:var(--mu)}
+.ms{border:1px solid #cdd3d6;border-radius:12px;overflow:hidden}.ms td{height:46px;padding:0;border-right:1px solid var(--ln)}.ms td:last-child{border-right:0}.ms input{border:0;border-radius:0;background:none}.ms input:focus{outline:2px solid var(--t);outline-offset:-2px}.ms input::placeholder{color:#6b757a;font-weight:500}.ms .x{display:grid;place-items:center;width:44px;height:46px}.ms td.fix{padding:0 10px;font-weight:600}
+.bar{display:flex;height:34px;border-radius:9px;overflow:hidden;background:#dfe3e5;font-weight:700;color:#fff;margin-bottom:8px}.bar span{display:flex;align-items:center;padding:0 10px;white-space:nowrap;overflow:hidden;min-width:0}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:6px 8px 6px 18px;border-radius:14px;color:#fff;background:#1c2427;font-weight:600;z-index:9;white-space:nowrap}.toast button{min-height:44px;padding:0 14px;font-weight:800;color:#8fdcdc}
+.ph,.phc{display:none}
+@media(max-width:760px){
+ .wrap{padding:10px 12px 60px}.top{gap:8px}.top .seg{width:100%}.top .seg button{flex:1;padding:0 6px;min-height:44px}
+ .pc{display:none!important}.ph{display:block}.phc{display:table-cell}td,th{padding-left:8px;padding-right:8px}
+ .band{padding:14px}.gA,.gD,.two{grid-template-columns:minmax(0,1fr);gap:12px}.gA .kp{flex-direction:row}.kp{gap:8px 24px}.kp b{font-size:19px;line-height:25px}.kp .big{font-size:28px;line-height:34px}.kp .f{width:100%}
+ .four{grid-template-columns:1fr 1fr}.four b{font-size:17px}.card{padding:12px}
+ .xi{padding:4px 10px 16px}
+ .tl{display:block}.tl button{display:flex;width:100%;justify-content:space-between;gap:10px;padding:11px 8px 11px 32px}.tl button:before{top:0;bottom:0;left:14px;right:auto;width:2px;height:auto}.tl button:last-child:before{bottom:50%;width:2px}.tl button:first-child:before{top:50%}.tl button:after{top:15px;left:8px}
+ .ms table{table-layout:fixed}.ms input{padding:0 6px}.ms .dt{width:122px}.ms .am{width:102px}.ms input[type=date]::-webkit-calendar-picker-indicator{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div class="seg" id="tabs"></div><div class="seg vs" id="vars"></div><span class="hint" id="hint"></span></div>
+ <main id="app"></main>
+</div>
+<div id="toast"></div>
+<script>
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)]
+const n=v=>String(Math.abs(Math.round(v))).replace(/\B(?=(\d{3})+$)/g,'.')
+const sg=v=>(v<0?'−':'+')+n(v)
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))
+const ic=(d,z=18,c='currentColor')=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`
+const DOWN='M6 9l6 6 6-6',PEN='M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z',BIN='M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5'
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+const day=d=>+d.slice(8)+' '+MN[+d.slice(5,7)-1],dn=d=>Date.parse(d)/864e5
+/* ---------- sample bank lines (invented) */
+const START=88400000,FIRST='2026-10-01',LAST='2026-12-24'
+const LINES=[['10-03','BI-FAST CR',5200000,'Trip 1'],['10-06','TRANSFER DB',-7400000,'New tyres'],['10-11','TRANSFER CR',4850000,'Trip 2'],['10-15','TRANSFER DB',-6100000,'Workshop'],['10-21','BI-FAST CR',6900000,'Trip 3'],['10-28','TRANSFER DB',-9350000,'Salaries'],
+['11-04','TRANSFER DB',-8200000,'Trip money'],['11-09','BI-FAST CR',4400000,'Trip 4'],['11-14','TRANSFER DB',-10700000,'Gearbox repair'],['11-19','CASH IN',5600000,'Trip 5'],['11-24','TRANSFER DB',-7500000,'Salaries'],['11-28','CARD',-4100000,'Fuel'],
+['12-02','TRANSFER CR',6300000,'Trip 6'],['12-02','TRANSFER DB',-5300000,'Workshop'],['12-04','TRANSFER DB',-3100000,'Trip money'],['12-04','TRANSFER DB',-4650000,'Spare parts'],['12-07','CASH IN',5080800,'Trip 7'],['12-09','BI-FAST CR',6635950,'Trip 8'],['12-12','CARD',-1150000,'Cover sheet'],['12-15','BI-FAST CR',7900000,'Trip 9'],['12-18','TRANSFER CR',4355000,'Trip 10'],['12-21','TRANSFER DB',-3620000,'Oil change'],['12-23','TRANSFER DB',-5400000,'Used tyres'],['12-24','CASH OUT',-1000000,'']].map(x=>({d:'2026-'+x[0],bank:x[1],a:x[2],what:x[3]}))
+{let b=START;for(const l of LINES)l.b=b+=l.a}
+const PER={'2026-10':'October 2026','2026-11':'November 2026','2026-12':'December 2026',all:'October to December'}
+let per='2026-12',sel=null
+const lines=()=>LINES.filter(l=>per=='all'||l.d.startsWith(per))
+const bounds=()=>per=='all'?[FIRST,LAST]:[per+'-01',{'2026-10':'2026-10-31','2026-11':'2026-11-30','2026-12':LAST}[per]]
+function points(){const [a,z]=bounds(),L=lines();let b=LINES.filter(l=>l.d<a).at(-1)?.b??START
+ const p=[{d:a,v:b,ls:[]}];for(const l of L){if(p.at(-1).d!=l.d)p.push({d:l.d,v:0,ls:[]});p.at(-1).v=l.b;p.at(-1).ls.push(l)}
+ if(p.at(-1).d!=z)p.push({d:z,v:p.at(-1).v,ls:[]});return p}
+const ext=P=>{let lo=P[0],hi=P[0];for(const p of P){if(p.v<lo.v)lo=p;if(p.v>hi.v)hi=p}return{a:P[0],lo,hi,z:P.at(-1)}}
+/* smooth line through every true balance, never above or below it */
+function smooth(q){const N=q.length,h=[],s=[];for(let i=0;i<N-1;i++){h[i]=q[i+1][0]-q[i][0];s[i]=(q[i+1][1]-q[i][1])/h[i]}
+ const m=q.map((_,i)=>i==0?s[0]:i==N-1?s[N-2]:s[i-1]*s[i]<=0?0:3*(h[i-1]+h[i])/((2*h[i]+h[i-1])/s[i-1]+(h[i]+2*h[i-1])/s[i]))
+ let p=`M${q[0]}`;for(let i=0;i<N-1;i++)p+=`C${q[i][0]+h[i]/3} ${q[i][1]+m[i]*h[i]/3} ${q[i+1][0]-h[i]/3} ${q[i+1][1]-m[i+1]*h[i]/3} ${q[i+1][0]} ${q[i+1][1]}`;return p}
+function chart(el,o){
+ const P=points(),E=ext(P),w=el.clientWidth,h=o.h,bh=o.bars?74:0,T=o.bubble?58:44,Bt=h-24-bh-54
+ const c=o.dark?{l:'#fff',f:'rgb(255 255 255/.12)',t:'#dcebeb',bg:'#00585a',g:'rgb(255 255 255/.25)'}:{l:'#007879',f:'rgb(0 88 90/.07)',t:'#57504a',bg:'#fff',g:'#cdd3d6'}
+ const x0=dn(P[0].d),x1=dn(P.at(-1).d),X=d=>8+(dn(d)-x0)/(x1-x0)*(w-16),Y=v=>T+(E.hi.v-v)/((E.hi.v-E.lo.v)||1)*(Bt-T),base=h-24-bh
+ const q=P.map(p=>[X(p.d),Y(p.v)]),path=smooth(q);let s=`<svg width="${w}" height="${h}" aria-hidden="true"><path d="${path}L${q.at(-1)[0]} ${base}L${q[0][0]} ${base}Z" fill="${c.f}"/><line x1="8" x2="${w-8}" y1="${base}" y2="${base}" stroke="${c.g}"/>`
+ if(per=='all')for(const m of['2026-11-01','2026-12-01'])s+=`<line x1="${X(m)}" x2="${X(m)}" y1="${T-20}" y2="${base}" stroke="${c.g}" stroke-dasharray="3 5"/>`
+ s+=`<path d="${path}" fill="none" stroke="${c.l}" stroke-width="3" stroke-linecap="round"/>`
+ if(o.bars){const mx=Math.max(...P.flatMap(p=>[p.ls.reduce((a,l)=>a+Math.max(l.a,0),0),-p.ls.reduce((a,l)=>a+Math.min(l.a,0),0)])),mid=base+bh/2+4,bw=Math.max(5,Math.min(16,w/70))
+  s+=`<line x1="8" x2="${w-8}" y1="${mid}" y2="${mid}" stroke="${c.g}"/>`
+  for(const p of P){const i=p.ls.reduce((a,l)=>a+Math.max(l.a,0),0)/mx*30,u=-p.ls.reduce((a,l)=>a+Math.min(l.a,0),0)/mx*30,xx=Math.min(Math.max(X(p.d)-bw/2,8),w-8-bw);if(i)s+=`<rect x="${xx}" y="${mid-1-i}" width="${bw}" height="${i}" rx="2" fill="#1f7a3d"/>`;if(u)s+=`<rect x="${xx}" y="${mid+1}" width="${bw}" height="${u}" rx="2" fill="#8a3f14"/>`}}
+ /* first and last day, always written */
+ s+=`<text x="8" y="${h-5}" fill="${c.t}">${day(P[0].d)}</text><text x="${w-8}" y="${h-5}" text-anchor="end" fill="${c.t}">${day(P.at(-1).d)}</text>`
+ const step=per=='all'?14:7;for(let d=x0+step;d<x1-step/2;d+=step){const iso=new Date(d*864e5).toISOString().slice(0,10);if(w>520||((d-x0)/step)%2==1&&per!='all')s+=`<text x="${X(iso)}" y="${h-5}" text-anchor="middle" fill="${c.t}">${day(iso)}</text>`}
+ /* four named points */
+ if(o.labels!==false){const done=[],pts=[];q.forEach((r,i)=>{if(i)for(let f=0;f<=1;f+=.1)pts.push([q[i-1][0]+(r[0]-q[i-1][0])*f,q[i-1][1]+(r[1]-q[i-1][1])*f])})
+  for(const[name,p,dir]of[['Highest',E.hi,-1],['Lowest',E.lo,1],['Start',E.a,-1],['End',E.z,-1]]){if((name=='Start'||name=='End')&&(p==E.hi||p==E.lo))continue
+  const x=X(p.d),y=Y(p.v),nm=(p==E.a&&name!='Start'?'Start, '+name.toLowerCase():p==E.z&&name!='End'?'End, '+name.toLowerCase():name)+' · '+day(p.d),W=Math.max(nm.length*7,84)+6
+  let best=null,cost=1e9;for(const k of[dir,-dir])for(let g=0;g<=60;g+=10)for(const dx of[0,-.35,.35,-.6,.6]){const cx=Math.min(Math.max(x+dx*W,W/2),w-W/2),top=k<0?y-46-g:y+12+g,b=[cx-W/2,top,cx+W/2,top+34];if(top<0||top+34>h-22-bh)continue
+   const z=(done.some(d=>b[0]<d[2]&&b[2]>d[0]&&b[1]<d[3]+2&&b[3]+2>d[1])?1e4:0)+pts.filter(r=>r[0]>b[0]&&r[0]<b[2]&&r[1]>b[1]-3&&r[1]<b[3]+3).length*12+g+Math.abs(dx)*22+(k!=dir?70:0)+[E.a,E.lo,E.hi,E.z].filter(e=>e!=p&&X(e.d)>b[0]-6&&X(e.d)<b[2]+6&&Y(e.v)>b[1]-14&&Y(e.v)<b[3]+14).length*60;if(z<cost){cost=z;best=[...b,cx]}}
+  if(!best)continue;done.push(best)
+  s+=`<circle cx="${x}" cy="${y}" r="5" fill="${c.l}" stroke="${c.bg}" stroke-width="2"/><g class="lab" data-lab stroke="${c.bg}" stroke-width="4" paint-order="stroke" stroke-linejoin="round" text-anchor="middle"><text x="${best[4]}" y="${best[1]+13}" fill="${c.t}">${nm}</text><text class="v" x="${best[4]}" y="${best[1]+31}" fill="${o.dark?'#fff':'#211b16'}">${n(p.v)}</text></g>`}}
+ else for(const p of new Set([E.a,E.lo,E.hi,E.z]))s+=`<circle cx="${X(p.d)}" cy="${Y(p.v)}" r="5" fill="${c.l}" stroke="${c.bg}" stroke-width="2"/>`
+ s+=`<g class="cur" style="display:none"><line y1="${o.bubble?T-6:8}" y2="${h-24}" stroke="${c.l}" stroke-width="1.5"/><circle r="7" fill="${c.l}" stroke="${c.bg}" stroke-width="3"/></g></svg><div class="bub"></div>`
+ el.innerHTML=s;el.style.height=h+'px'
+ const show=p=>{el.classList.toggle('on',!!p&&o.bubble);const g=$('.cur',el);g.style.display=p?'':'none';if(!p)return
+  const x=X(p.d);g.children[0].setAttribute('x1',x);g.children[0].setAttribute('x2',x);g.children[1].setAttribute('cx',x);g.children[1].setAttribute('cy',Y(p.v));el.setAttribute('aria-valuetext',`${day(p.d)}, ${n(p.v)}`);el.setAttribute('aria-valuenow',P.indexOf(p))
+  if(o.bubble){const b=$('.bub',el),inn=p.ls.filter(l=>l.a>0).reduce((a,l)=>a+l.a,0),ou=p.ls.filter(l=>l.a<0).reduce((a,l)=>a+l.a,0);b.innerHTML=`<i><span>${day(p.d)}</span><b>${n(p.v)}</b></i><i>${inn?`<span class="in">${sg(inn)}</span>`:''}${ou?`<span class="out">${sg(ou)}</span>`:''}${p.ls.length?'':'<span>no movement</span>'}</i>`;b.style.left=Math.min(Math.max(x-b.offsetWidth/2,0),w-b.offsetWidth)+'px'}}
+ el._show=show;el._P=P
+ const near=e=>{const x=e.clientX-el.getBoundingClientRect().left;return P.reduce((a,p)=>Math.abs(X(p.d)-x)<Math.abs(X(a.d)-x)?p:a)}
+ let hold=false
+ el.onpointerdown=e=>{hold=true;try{el.setPointerCapture(e.pointerId)}catch{}pick(near(e).d)}
+ el.onpointermove=e=>{if(hold||e.pointerType=='mouse')pick(near(e).d)}
+ el.onpointerup=el.onpointercancel=()=>{hold=false}
+ el.onpointerleave=e=>{if(e.pointerType=='mouse'&&!hold)pick(null)}
+ el.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(e.key=='Escape')pick(null);if(!k)return;e.preventDefault();const i=P.findIndex(p=>p.d==sel);pick(P[Math.min(Math.max(i<0?(k>0?0:P.length-1):i+k,0),P.length-1)].d)}
+ el.tabIndex=0;el.setAttribute('role','slider');el.setAttribute('aria-label','Balance, day by day');el.setAttribute('aria-valuemin',0);el.setAttribute('aria-valuemax',P.length-1)
+ show(P.find(p=>p.d==sel))}
+function pick(d){if(d==sel)return;sel=d;const el=$('.ch'),P=el._P,p=P.find(p=>p.d==d);el._show(p)
+ $$('tr[data-day]').forEach(r=>r.classList.toggle('sel',r.dataset.day==d))
+ $$('.four button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==d))
+ if($('.day'))$('.day').innerHTML=dayBox(p??P.at(-1))}
+const dayBox=p=>`<h3>${day(p.d)}</h3><div class="mu">Balance at the end of the day</div><div class="bal">Rp ${n(p.v)}</div>${p.ls.map(l=>`<div class="ln"><span>${l.what||'Not linked yet'}<small>${l.bank}</small></span><b class="${l.a>0?'in':'out'}">${sg(l.a)}</b></div>`).join('')||'<div class="ln mu">No movement that day</div>'}`
+const perSel=()=>`<span class="per"><select id="per" aria-label="Period">${Object.entries(PER).map(([k,v])=>`<option value="${k}" ${k==per?'selected':''}>${v}</option>`).join('')}</select>${ic(DOWN,16)}</span>`
+const bankTable=()=>{const L=lines(),I=L.filter(l=>l.a>0).reduce((a,l)=>a+l.a,0),O=L.filter(l=>l.a<0).reduce((a,l)=>a+l.a,0)
+ return`<div class="bx"><table><thead><tr><th>Date</th><th class="pc">Bank text</th><th class="phc">For</th><th class="r">In</th><th class="r">Out</th><th class="r pc">Balance</th><th class="pc">What is it for</th></tr></thead><tbody>${L.map(l=>`<tr data-day="${l.d}"><td class="mu">${day(l.d)}</td><td class="pc">${l.bank}</td><td class="phc">${l.what||'<span class="mu">Not linked</span>'}</td><td class="r in">${l.a>0?n(l.a):''}</td><td class="r out">${l.a<0?n(l.a):''}</td><td class="r pc">${n(l.b)}</td><td class="pc">${l.what||'<span class="mu">Not linked yet</span>'}</td></tr>`).join('')}</tbody></table></div>`}
+const kpis=(first=1)=>{const L=lines(),P=points(),z=P.at(-1);return`<div class="kp"><div class="f"><span>In the bank on ${day(z.d)}</span><b class="big">Rp ${n(z.v)}</b></div><div><span>In</span><b>${sg(L.filter(l=>l.a>0).reduce((a,l)=>a+l.a,0))}</b></div><div><span>Out</span><b>−${n(L.filter(l=>l.a<0).reduce((a,l)=>a+l.a,0))}</b></div></div>`}
+const BANK={
+ A:['Named points','Start, lowest, highest and end written on the curve',()=>[`<div class="band"><div class="rw">${perSel()}</div><div class="gA">${kpis()}<div class="ch"></div></div></div>`,{h:226,dark:1,bubble:1}]],
+ B:['Curve and movements','Under the curve: money in (green) and out (brown), day by day',()=>[`<div class="band"><div class="rw">${perSel()}${kpis()}</div></div><div class="bx card" style="overflow:visible"><div class="ch"></div></div>`,{h:300,bars:1,bubble:1}]],
+ C:['Four figures','Touch a figure, the curve goes to that day',()=>{const E=ext(points());return[`<div class="rw" style="margin-bottom:12px">${perSel()}<span class="mu">In ${sg(lines().filter(l=>l.a>0).reduce((a,l)=>a+l.a,0))} · Out −${n(lines().filter(l=>l.a<0).reduce((a,l)=>a+l.a,0))}</span></div><div class="four">${[['Start',E.a],['Lowest',E.lo],['Highest',E.hi],['End',E.z]].map(([k,p])=>`<button data-d="${p.d}" aria-pressed="false"><span>${k} · ${day(p.d)}</span><b>${n(p.v)}</b></button>`).join('')}</div><div class="bx card" style="overflow:visible"><div class="ch"></div></div>`,{h:210,bubble:1,labels:false}]}],
+ D:['Curve and day','The day you touch is explained next to it',()=>[`<div class="band"><div class="rw">${perSel()}${kpis()}</div></div><div class="gD"><div class="bx card" style="overflow:visible"><div class="ch"></div></div><div class="bx card day">${dayBox(points().at(-1))}</div></div>`,{h:236}]],
+ E:['Month by month','Every month in a row, touch one to open it',()=>{const M=Object.keys(PER).slice(0,3);return[`<div class="mo" style="grid-template-columns:repeat(${innerWidth<760?2:4},1fr)">${['all',...M].map(k=>{const L=LINES.filter(l=>k=='all'||l.d.startsWith(k)),s=L.reduce((a,l)=>a+l.a,0);return`<button data-per="${k}" aria-pressed="${k==per}"><b>${k=='all'?'All 3 months':PER[k].split(' ')[0]}</b><span>${sg(s)}</span></button>`}).join('')}</div><div class="bx card" style="overflow:visible"><div class="rw" style="margin-bottom:6px">${kpis()}</div><div class="ch"></div></div>`,{h:236,bubble:1}]}]}
+/* ---------- sample trips (invented) */
+let id=1;const C=(name,note,a)=>({id:id++,name,note,a}),Y=(d,name,a)=>({id:id++,d,name,a})
+let TR=[
+ {no:1,d:'2026-12-02',rt:'Bukit Raya - Simpang Lima',s:'Gravel · Client A',kg:35250,rp:120,ld:'2 Dec 08:10',ud:'2 Dec 15:40',km:142,c:[C('Trip money','',1900000)],p:[Y('2026-12-03','Client A',4230000)]},
+ {no:2,d:'2026-12-05',rt:'Batu Putih - Sungai Baru',s:'Gravel · Client B',kg:34500,rp:118,ld:'5 Dec 16:16',ud:'7 Dec 16:43',km:207,c:[C('Trip money','Transfer to the driver',2000000),C('Unloading','',250000)],p:[Y('2026-12-06','Client B',2500000),Y('2026-12-10','Client B',1000000)]},
+ {no:3,d:'2026-12-09',rt:'Bukit Raya - Tanjung Hulu',s:'Sand · Client A',kg:36000,rp:175,ld:'9 Dec 07:30',ud:'10 Dec 11:05',km:318,c:[C('Trip money','',3200000)],p:[Y('2026-12-12','Client A',6300000)]},
+ {no:4,d:'2026-12-14',rt:'Batu Putih - Simpang Lima',s:'Gravel · Client C',kg:33550,rp:117,ld:'14 Dec 09:20',ud:'14 Dec 18:15',km:121,c:[C('Trip money','',1800000)],p:[]},
+ {no:5,d:'2026-12-18',rt:'Bukit Raya - Sungai Baru',s:'Gravel · Client B',kg:35870,rp:145,ld:'18 Dec 06:50',ud:'19 Dec 10:30',km:236,c:[C('Trip money','',2600000)],p:[Y('2026-12-20','Client B',5201150)]}]
+let open=2,edit=null,ask=null,tab='p',ev=null
+const sum=a=>a.reduce((s,x)=>s+x.a,0),of=t=>{const total=t.kg*t.rp,cost=sum(t.c),paid=sum(t.p);return{total,cost,paid,gain:total-cost,left:Math.max(0,total-paid)}}
+const nm=(k,x)=>k=='p'?day(x.d):x.name,sub=(k,x)=>k=='p'?x.name:x.note
+function form(k,x){return`<form class="ed" data-k="${k}" data-id="${x?.id??''}">${k=='p'?`<label>Date<input type="date" name="d" value="${x?.d??'2026-12-24'}"></label>`:''}<label>${k=='p'?'From':'What'}<input name="name" value="${esc(x?.name??'')}"></label><label>Amount<input class="r" name="a" inputmode="numeric" value="${x?n(x.a):''}"></label><button type="button" class="btn" data-do="cancel">Cancel</button><button class="btn p">Save</button></form>`}
+function item(k,x,sign=''){if(edit==k+x.id)return form(k,x);if(ask==k+x.id)return`<div class="ask"><span>Delete ${n(x.a)}?</span><button class="btn" data-do="cancel">Cancel</button><button class="btn d" data-do="del" data-k="${k}" data-id="${x.id}">Delete</button></div>`
+ return`<div class="ln"><span>${esc(nm(k,x))}${sub(k,x)?`<small>${esc(sub(k,x))}</small>`:''}</span><b class="${k=='p'?'in':'out'}">${sign}${n(x.a)}</b>${acts(k,x)}</div>`}
+const acts=(k,x)=>`<span class="ac"><button data-do="edit" data-k="${k}" data-id="${x.id}" aria-label="Edit ${n(x.a)}">${ic(PEN,17)}</button><button data-do="ask" data-k="${k}" data-id="${x.id}" aria-label="Delete ${n(x.a)}">${ic(BIN,17,'#b3261e')}</button></span>`
+const adder=k=>edit==k+'new'?form(k):`<button class="add" data-do="new" data-k="${k}">+ ${k=='p'?'Add payment':'Add cost'}</button>`
+const foot=t=>`<div class="foot"><span>Loaded ${t.ld} → unloaded ${t.ud} · ${t.km} km</span></div>`
+const LINE={
+ 1:['Bill','Read it like a bill: price, minus costs, equals profit',t=>{const o=of(t);return`<div class="two"><div><div class="ln" style="border:0"><span>${n(t.kg)} kg × Rp ${t.rp}</span><b class="pad">${n(o.total)}</b></div>${t.c.map(x=>item('c',x,'− ')).join('')}${adder('c')}<div class="ln sum"><span>Profit</span><b class="pad" style="color:#006264">${o.gain<0?'−':''}${n(o.gain)}</b></div></div><div><div class="ln" style="border:0"><span>To receive</span><b class="pad">${n(o.total)}</b></div>${t.p.map(x=>item('p',x,'− ')).join('')}${adder('p')}<div class="ln sum"><span>${o.left?'Still owed':'All paid'}</span><b class="pad ${o.left?'out':'in'}">${n(o.left)}</b></div></div></div>${foot(t)}`}],
+ 2:['Story','What happened, in order. Touch a step to change it',t=>{const E=[{w:'Loaded',s:t.ld,k:0},...t.c.map(x=>({w:x.name,s:n(x.a),c:'#8a3f14',k:'c',x})),{w:'Unloaded',s:t.ud,k:0},...t.p.map(x=>({w:'Paid '+day(x.d),s:n(x.a),c:'#1f7a3d',k:'p',x}))],o=of(t);if(o.left)E.push({w:'Still owed',s:n(o.left),c:'#b8740a',k:'new'})
+  const cur=E.find(e=>e.x&&ev==e.k+e.x.id);return`<div class="tl">${E.map(e=>`<button ${e.x?`data-ev="${e.k+e.x.id}" aria-pressed="${ev==e.k+e.x.id}"`:e.k=='new'?'data-do="new" data-k="p"':'disabled style="color:inherit;cursor:default"'} ${e.c?`${e.x||e.k=='new'?`style="--c:${e.c}"`:''}`:''}><b>${esc(e.w)}</b><span>${e.s}</span></button>`).join('')}</div>${cur?item(cur.k,cur.x):''}<div class="two"><div>${adder('c')}</div><div>${adder('p')}</div></div>`}],
+ 3:['Tabs','One subject at a time, big and simple',t=>{const o=of(t);return`<div class="seg" style="width:fit-content;max-width:100%;margin-bottom:8px">${[['p','Payments',o.paid],['c','Costs',o.cost],['t','Trip',0]].map(([k,l,v])=>`<button data-tab="${k}" aria-pressed="${tab==k}">${l}${v?` <span class="pc ${k=='p'?'in':'out'}">${n(v)}</span>`:''}</button>`).join('')}</div><div style="max-width:640px">${tab=='t'?[['Loaded',t.ld],['Unloaded',t.ud],['Distance',t.km+' km']].map(x=>`<div class="ln"><span>${x[0]}</span><b>${x[1]}</b></div>`).join(''):(t[tab].map(x=>item(tab,x)).join('')||'<div class="ln mu">Nothing yet</div>')+(tab=='p'&&o.left?`<div class="ln sum"><span>Still owed</span><b class="out pad">${n(o.left)}</b></div>`:'')+adder(tab)}</div>`}],
+ 4:['Small sheet','Type directly in the cells, like Excel',t=>{const rw=(k,x)=>`<tr data-k="${k}" data-id="${x?.id??''}"><td class="${k=='c'?'pc':'dt'}">${k=='p'?`<input data-f="d" type="date" aria-label="Date" value="${x?.d??'2026-12-24'}">`:`<input data-f="note" aria-label="Note" placeholder="Note" value="${esc(x?.note??'')}">`}</td><td><input data-f="name" aria-label="Name" placeholder="${k=='p'?'From':'What'}" value="${esc(x?.name??'')}"></td><td class="am"><input data-f="a" class="r ${k=='p'?'in':'out'}" inputmode="numeric" aria-label="Amount" placeholder="Amount" value="${x?n(x.a):''}"></td><td style="width:44px">${x?`<button class="x" data-do="ask" data-k="${k}" data-id="${x.id}" aria-label="Delete ${n(x.a)}">${ic(BIN,17,'#b3261e')}</button>`:''}</td></tr>${x&&ask==k+x.id?`<tr><td colspan="4" style="padding:0 10px"><div class="ask" style="border:0"><span>Delete ${n(x.a)}?</span><button class="btn" data-do="cancel">Cancel</button><button class="btn d" data-do="del" data-k="${k}" data-id="${x.id}">Delete</button></div></td></tr>`:''}`,o=of(t)
+  return`<div class="two">${[['c','Costs',o.cost,'out'],['p','Payments',o.paid,'in']].map(([k,l,v,c])=>`<div><div class="h"><span>${l}</span><span class="${c}">${n(v)}</span></div><div class="ms"><table><tbody>${t[k].map(x=>rw(k,x)).join('')}${rw(k)}</tbody></table></div></div>`).join('')}</div>${foot(t)}`}],
+ 5:['Two bars','Where the price goes, and how much is paid',t=>{const o=of(t),pc=v=>Math.max(0,Math.min(100,v/o.total*100));return`<div class="two"><div><div class="h"><span>Price ${n(o.total)}</span><span style="color:#006264">Profit ${o.gain<0?'−':''}${n(o.gain)}</span></div><div class="bar"><span style="width:${pc(o.cost)}%;background:#8a3f14">Costs</span><span style="flex:1;background:#006264">Profit</span></div>${t.c.map(x=>item('c',x)).join('')}${adder('c')}</div><div><div class="h"><span>Paid ${n(o.paid)}</span><span class="${o.left?'out':'in'}">${o.left?'Owed '+n(o.left):'All paid'}</span></div><div class="bar">${o.paid?`<span style="width:${pc(o.paid)}%;background:#1f7a3d">Paid</span>`:''}${o.left?`<span style="flex:1;color:#211b16">${pc(o.left)>(innerWidth<760?25:14)?'Owed':''}</span>`:''}</div>${t.p.map(x=>item('p',x)).join('')}${adder('p')}</div></div>${foot(t)}`}]}
+const trips=v=>`<div class="bx tr"><table><thead><tr><th class="pc">No.</th><th>Date</th><th>Route</th><th class="r pc">Kg</th><th class="r pc">Rp/kg</th><th class="r pc">Total price</th><th class="r pc">Costs</th><th class="r">Profit</th><th class="pc">Status</th><th></th></tr></thead><tbody>${TR.map(t=>{const o=of(t),op=open==t.no;return`<tr class="row ${op?'open':''}" data-no="${t.no}"><td class="mu pc">${t.no}</td><td style="white-space:nowrap">${day(t.d)}</td><td><span class="rt">${t.rt}</span><small>${t.s}</small></td><td class="r pc">${n(t.kg)}</td><td class="r pc">${t.rp}</td><td class="r in pc">${n(o.total)}</td><td class="r out pc">${n(o.cost)}</td><td class="r" style="font-weight:700;color:#006264">${o.gain<0?'−':''}${n(o.gain)}<small class="ph">${o.left?'Not paid':'Paid'}</small></td><td class="pc"><span class="st ${o.left?'no':''}">${o.left?'Not paid':'Paid'}</span></td><td style="padding:0 6px 0 0;width:50px"><button class="chev" aria-expanded="${op}" aria-label="Open trip ${t.no}">${ic(DOWN,20)}</button></td></tr>${op?`<tr class="xp"><td colspan="10"><div class="xi">${LINE[v][2](t)}</div></td></tr>`:''}`}).join('')}</tbody></table></div>`
+/* ---------- page */
+let view='bank',vb='A',vl='1'
+{const m=location.hash.match(/^#(bank|line)-(\w)$/);if(m){view=m[1];if(view=='bank'&&BANK[m[2]])vb=m[2];if(view=='line'&&LINE[m[2]])vl=m[2]}}
+function draw(){const S=view=='bank'?BANK:LINE,v=view=='bank'?vb:vl
+ $('#tabs').innerHTML=[['bank','Bank'],['line','Open a trip']].map(([k,l])=>`<button data-view="${k}" aria-pressed="${view==k}">${l}</button>`).join('')
+ $('#vars').innerHTML=Object.keys(S).map(k=>`<button data-v="${k}" aria-pressed="${v==k}" title="${S[k][0]}">${k}<span class="pc"> ${S[k][0]}</span></button>`).join('')
+ $('#hint').textContent=(innerWidth<760?S[v][0]+': '+S[v][1][0].toLowerCase()+S[v][1].slice(1):S[v][1])+'. Sample data.'
+ history.replaceState(null,'',`#${view}-${v}`)
+ if(view=='bank'){const[h,o]=S[v][2]();$('#app').innerHTML=h+bankTable();if(innerWidth<760)o.h=Math.min(o.h,o.bars?280:220);$('.ch')._o=o;chart($('.ch'),o)}
+ else $('#app').innerHTML=trips(v)}
+function toast(t,undo){$('#toast').innerHTML=`<div class="toast" role="status">${t}${undo?'<button>Undo</button>':''}</div>`;const b=$('#toast button');if(b)b.onclick=()=>{undo();$('#toast').innerHTML='';draw()};clearTimeout(toast.x);toast.x=setTimeout(()=>$('#toast').innerHTML='',6000)}
+const T=()=>TR.find(t=>t.no==open),amt=s=>+String(s).replace(/\D/g,'')
+document.addEventListener('click',e=>{const b=e.target.closest('button'),D=b?.dataset
+ if(D?.view){view=D.view;sel=null;return draw()}
+ if(D?.v){view=='bank'?vb=D.v:vl=D.v;sel=null;edit=ask=ev=null;return draw()}
+ if(D?.per){per=D.per;sel=null;return draw()}
+ if(D?.d)return pick(D.d)
+ if(D?.tab){tab=D.tab;edit=ask=null;return draw()}
+ if(D?.ev){ev=ev==D.ev?null:D.ev;edit=ask=null;return draw()}
+ if(D?.do){const k=D.k;if(D.do=='cancel')edit=ask=null
+  if(D.do=='edit'){edit=k+D.id;ask=null}if(D.do=='ask'){ask=k+D.id;edit=null}if(D.do=='new'){edit=k+'new';ask=null;if(vl=='3')tab=k}
+  if(D.do=='del'){const t=T(),i=t[k].findIndex(x=>x.id==D.id),x=t[k].splice(i,1)[0];ask=ev=null;toast(n(x.a)+' deleted',()=>t[k].splice(i,0,x))}
+  draw();const f=$('form.ed');if(f&&(D.do=='edit'||D.do=='new')){f.a.focus({preventScroll:true});f.a.select();f.scrollIntoView({block:'nearest'})}return}
+ const r=e.target.closest('tr.row');if(r){open=open==r.dataset.no?null:+r.dataset.no;edit=ask=ev=null;return draw()}
+ const l=e.target.closest('tr[data-day]');if(l){pick(sel==l.dataset.day?null:l.dataset.day);$('.ch').scrollIntoView({block:'nearest',behavior:'smooth'})}})
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.k,a=amt(f.a.value),t=T();if(a<1000){f.a.classList.add('bad');return f.a.focus()}
+ let x=t[k].find(x=>x.id==f.dataset.id);if(!x)t[k].push(x=k=='p'?Y('','',0):C('','',0));x.a=a;x.name=f.elements.name.value||(k=='p'?'Client':'Cost');if(k=='p')x.d=f.elements.d.value||'2026-12-24';edit=null;draw();toast(n(a)+' saved')})
+document.addEventListener('change',e=>{if(e.target.id=='per'){per=e.target.value;sel=null;return draw()}
+ const f=e.target.dataset.f;if(!f)return;const r=e.target.closest('tr'),t=T(),k=r.dataset.k;let x=t[k].find(x=>x.id==r.dataset.id);const a=amt($('[data-f=a]',r).value)
+ if(f=='a'&&a<1000)return e.target.classList.add('bad');if(!x){if(a<1000)return;t[k].push(x=k=='p'?Y('','Client',a):C('Cost','',a))}
+ for(const i of $$('[data-f]',r))x[i.dataset.f]=i.dataset.f=='a'?a:i.value||x[i.dataset.f]||'';setTimeout(()=>{draw();toast('Saved')})})
+let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!=W){W=innerWidth;draw()}})
+draw()
+</script>
+</body>
+</html>
